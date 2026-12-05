@@ -1,4 +1,4 @@
-# BROMAX's Exofall 1.2.0 (Minecraft 1.21.1, NeoForge) - unreleased, in playtest
+# BROMAX's Exofall 1.2.0 (Minecraft 1.21.1, NeoForge)
 
 ## The Colony Meteor
 - A fifth meteor: an ant colony with red-clay spires, giant Capwood fungi, fungus gardens, a Warren with Brood Mound nests and a boss arena.
