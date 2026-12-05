@@ -77,6 +77,22 @@
           }
         ]
       }
+    },
+    "colony": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "exofall:colony_meteor"
+              }
+            }
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -84,7 +100,8 @@
       "swamp",
       "hive",
       "desert",
-      "rainforest"
+      "rainforest",
+      "colony"
     ]
   ]
 }

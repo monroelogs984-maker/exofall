@@ -1,3 +1,15 @@
+# BROMAX's Exofall 1.2.0 (Minecraft 1.21.1, NeoForge) - unreleased, in playtest
+
+## The Colony Meteor
+- A fifth meteor: an ant colony with red-clay spires, giant Capwood fungi, fungus gardens, a Warren with Brood Mound nests and a boss arena.
+- **Scent trails:** a Scentrunner can mark you and run for help. Kill it, wash the scent off in water, or use the soldiers' pursuit against them.
+- Six ants: Scentrunner, Gatehead, Mortar Mason, Cask Ant, Trapjaw and Burstling.
+- **Boss: the Red Marshal** (mandible sweep, marching columns, burrowing eruptions that follow your scent).
+
+## Gear and pets
+- Marchplate armour (stronger with pets or players beside you), the Trapjaw Pincer (hold and release to leap back), the Mute Gland.
+- Gatehead and Cask Ant pets (the Cask Ant carries 27 slots), Fungus Cake, Cask Nectar, Marchplate bug armour.
+
 # BROMAX's Exofall 1.1.0 (Minecraft 1.21.1, NeoForge)
 
 First public release (1.0.0 was an internal build). Balanced for late-game modpacks: an attrition mod where the meteors keep sending bugs until you're worn down.

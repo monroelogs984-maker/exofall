@@ -112,6 +112,31 @@ public final class MobRenderers {
         }
     }
 
+    /** Cask Ant: drawn upside-down while it hangs; the belly's nectar is only drawn while it is full. */
+    public static class CaskRenderer extends BugRenderer<com.bromax.exofall.entity.mob.colony.CaskAnt> {
+        public CaskRenderer(EntityRendererProvider.Context ctx) {
+            super(ctx, "cask_ant", 0.5f, true, true);
+        }
+
+        @Override
+        public void preRender(PoseStack pose, com.bromax.exofall.entity.mob.colony.CaskAnt a, BakedGeoModel model, @Nullable MultiBufferSource buffers,
+                              @Nullable VertexConsumer buffer, boolean isReRender, float partialTick, int light, int overlay, int colour) {
+            model.getBone("nectar").ifPresent(b -> b.setHidden(!a.full()));
+            super.preRender(pose, a, model, buffers, buffer, isReRender, partialTick, light, overlay, colour);
+        }
+
+        @Override
+        protected void applyRotations(com.bromax.exofall.entity.mob.colony.CaskAnt a, PoseStack pose, float age, float yaw, float partialTick, float nativeScale) {
+            if (a.hanging()) {
+                pose.translate(0, a.getBbHeight(), 0);
+                pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(180));
+                super.applyRotations(a, pose, age, -yaw, partialTick, nativeScale);
+            } else {
+                super.applyRotations(a, pose, age, yaw, partialTick, nativeScale);
+            }
+        }
+    }
+
     /** Roller: the boulder it pushes is only drawn while it has one. */
     public static class RollerRenderer extends BugRenderer<Roller> {
         public RollerRenderer(EntityRendererProvider.Context ctx) {

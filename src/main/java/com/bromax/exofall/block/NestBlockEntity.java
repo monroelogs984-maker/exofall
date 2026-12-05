@@ -36,7 +36,8 @@ public class NestBlockEntity extends BlockEntity {
 
     private static List<Entry> pool(MeteorStyle st) {
         return switch (st) {
-            case COLONY -> List.of(new Entry(ModEntities.LEAFCUTTER, 1)); // stand-in until the colony mobs exist
+            case COLONY -> List.of(new Entry(ModEntities.TRAPJAW, 30), new Entry(ModEntities.BURSTLING, 25),
+                    new Entry(ModEntities.GATEHEAD, 25), new Entry(ModEntities.SCENTRUNNER, 20));
             case SWAMP -> List.of(new Entry(ModEntities.BOGSPINNER, 30), new Entry(ModEntities.GLASSWING, 20),
                     new Entry(ModEntities.BLOODGNAT, 15), new Entry(ModEntities.REEDMANTIS, 15));
             case HIVE -> List.of(new Entry(ModEntities.COMBWASP, 30), new Entry(ModEntities.STINGER, 20),

@@ -1,0 +1,19 @@
+{
+  "name": "Mortar Mason",
+  "icon": "exofall:mortar_mason_spawn_egg",
+  "category": "exofall:creatures/colony",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "exofall:mortar_mason",
+      "scale": 0.7,
+      "text": "A neutral builder."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Leaves you alone until hurt, then throws up a mortar wall between you. Dig through it or go round. The walls crumble after a minute.",
+      "title": "Mortar Mason"
+    }
+  ]
+}

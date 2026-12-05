@@ -32,6 +32,12 @@
       "item": "exofall:veilpine_log",
       "text": "Rainforest. Blue-grey conifer.",
       "title": "Veilpine"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exofall:capwood_log",
+      "text": "Colony. The stalks of giant fungi.",
+      "title": "Capwood"
     }
   ]
 }

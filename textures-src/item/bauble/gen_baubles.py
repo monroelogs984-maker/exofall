@@ -205,6 +205,24 @@ def build_all():
         ("h", "honey", "contrast=0.7 depth=2"), ("c", "chain", "contrast=0.3 depth=1")], "#2e2010"
 
     # 6. Lantern Moth Pendant: a moth with broad slate wings and glowing cyan eyespots, hanging from a chain
+    c = Canvas()                       # Mute Gland: a plum-coloured scent gland on a knotted cord, sewn shut
+    c.line(8, 2, 14, 10, "c", 2)
+    c.line(23, 2, 17, 10, "c", 2)
+    c.ellipse(16, 20, 9.5, 8.5, "b")
+    c.ellipse(16, 11.5, 4.5, 2.8, "n")
+    c.ellipse(12.5, 17, 2.6, 2.0, "h")
+    for sx in (11, 14, 17, 20):
+        c.line(sx, 22, sx + 2, 25, "s", 1)
+        c.line(sx + 2, 22, sx, 25, "s", 1)
+    yield "mute_gland", c, {
+        "sac": "10 #1e0a1a #3a1432 #5a2048 #7c3060 #a04a7c",
+        "shine": "4 #b86a98 #e0a8c8",
+        "neck": "6 #2a1408 #5a3018 #8a5428",
+        "stitch": "4 #c8b088 #f4e8c8",
+        "cord": "6 #3a2410 #6a4a24 #9a7440"}, [
+        ("b", "sac", "contrast=0.7 depth=4"), ("h", "shine", "contrast=0.4 depth=1"), ("n", "neck", "contrast=0.5 depth=1"),
+        ("s", "stitch", "contrast=0.3 depth=1"), ("c", "cord", "contrast=0.3 depth=1")], "#14060e"
+
     c = Canvas()
     c.chain(12, 0, 15, 5, "c")
     c.chain(20, 0, 17, 5, "c")

@@ -26,6 +26,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *       against mobs that aren't targeting you (full set: +30%). Bosses see through it.</li>
  *   <li>Crystallized Honey, full set only: +15% movement speed and constant Regeneration I.</li>
  *   <li>Reinforced Carapace: each piece blocks 10% of projectile damage (full set: 40%).</li>
+ *   <li>Marchplate: each piece adds 2% damage per ally nearby (3 allies at most: full set +24%).</li>
  *   <li>Ancientstone: -2.5% speed per piece (an item attribute, see {@link ExofallArmorItem}).</li>
  * </ul>
  */
@@ -54,11 +55,23 @@ public final class ArmorEvents {
             int n = ExofallArmorItem.worn(target, ArmorSet.REINFORCED_CARAPACE);
             if (n > 0) event.setAmount(event.getAmount() * (float) (1 - com.bromax.exofall.config.ExofallConfig.CARAPACE_BLOCK.get() * n));
         }
+        if (src.getEntity() instanceof Player wearer && wearer != target) {
+            int n = ExofallArmorItem.worn(wearer, ArmorSet.MARCHPLATE);
+            if (n > 0) event.setAmount(event.getAmount() * (float) (1 + com.bromax.exofall.config.ExofallConfig.MARCH_PER_PIECE.get() * n * allies(wearer)));
+        }
         if (src.getEntity() instanceof LivingEntity attacker && src.getDirectEntity() == attacker
                 && target instanceof Mob mob && !isBoss(mob) && mob.getTarget() != attacker) {
             int n = ExofallArmorItem.worn(attacker, ArmorSet.MIREWEAVE);
             if (n > 0) event.setAmount(event.getAmount() * (float) (1 + com.bromax.exofall.config.ExofallConfig.MIRE_AMBUSH.get() * n));
         }
+    }
+
+    /** Marchplate: other players and the wearer's own tamed bugs within 12 blocks, up to the configured cap. */
+    public static int allies(Player p) {
+        int n = p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(12), e -> e != p && e.isAlive()
+                && (e instanceof Player other ? !other.isSpectator()
+                : e instanceof com.bromax.exofall.entity.mob.pet.Pet pet && pet.isTamedPet() && p.getUUID().equals(pet.petState().owner))).size();
+        return Math.min(n, com.bromax.exofall.config.ExofallConfig.MARCH_MAX_ALLIES.get());
     }
 
     @SubscribeEvent

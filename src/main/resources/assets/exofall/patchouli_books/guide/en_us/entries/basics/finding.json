@@ -11,7 +11,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Look for the crater rim from a hill, or the pale shell rising out of the ground. The shell is $(l:basics/stones)Shellrock$(/l): nothing but a $(l:basics/crustbreaker)Crustbreaker$(/l) can mine it, and explosions don't touch it.$(br2)Ops can find the nearest one with $(thing)/locate structure exofall:swamp_meteor$() (or hive, desert, rainforest)."
+      "text": "Look for the crater rim from a hill, or the pale shell rising out of the ground. The shell is $(l:basics/stones)Shellrock$(/l): nothing but a $(l:basics/crustbreaker)Crustbreaker$(/l) can mine it, and explosions don't touch it.$(br2)Ops can find the nearest one with $(thing)/locate structure exofall:swamp_meteor$() (or hive, desert, rainforest, colony)."
     }
   ]
 }

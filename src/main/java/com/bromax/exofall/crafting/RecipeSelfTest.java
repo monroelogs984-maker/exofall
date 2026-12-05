@@ -57,7 +57,7 @@ public final class RecipeSelfTest {
         for (var s : com.bromax.exofall.item.ArmorSet.values()) for (var p : s.pieces.values()) want.add(BuiltInRegistries.ITEM.getKey(p.get()).getPath());
         for (var item : List.of(ModItems.QUADBLADE_OF_THE_SANDS, ModItems.ROYAL_GRANDHAMMER, ModItems.GLASSWING_SCYTHE, ModItems.SERRATED_LONGSWORD,
                 ModItems.DIVEBELL_LOCKET, ModItems.EMBER_BEETLE_BROOCH, ModItems.LEAFCUTTER_CHARM, ModItems.STINGER_FANG_RING,
-                ModItems.NURSEMAIDS_WAX_CHARM, ModItems.LANTERN_MOTH_PENDANT)) want.add(BuiltInRegistries.ITEM.getKey(item.get()).getPath());
+                ModItems.NURSEMAIDS_WAX_CHARM, ModItems.LANTERN_MOTH_PENDANT, ModItems.TRAPJAW_PINCER, ModItems.MUTE_GLAND)) want.add(BuiltInRegistries.ITEM.getKey(item.get()).getPath());
         for (String w : want) if (!crafted.contains(w)) bad.add(w + " has no working recipe");
         out.add(all.size() + " shellrock recipes, " + crafted.size() + " craft correctly; " + want.size() + " gear items checked");
         var crust = rm.byKey(com.bromax.exofall.Exofall.id("crustbreaker"));
@@ -69,9 +69,10 @@ public final class RecipeSelfTest {
         var mobs = List.<EntityType<?>>of(com.bromax.exofall.registry.ModEntities.BOGSPINNER.get(), com.bromax.exofall.registry.ModEntities.MIRE_LEECH.get(),
                 com.bromax.exofall.registry.ModEntities.HONEYGUARD.get(), com.bromax.exofall.registry.ModEntities.PROPOLIS_SPITTER.get(),
                 com.bromax.exofall.registry.ModEntities.ANTLION.get(), com.bromax.exofall.registry.ModEntities.TOMB_SCORPION.get(),
-                com.bromax.exofall.registry.ModEntities.CANOPY_ASSASSIN.get(), com.bromax.exofall.registry.ModEntities.POUNCER.get());
+                com.bromax.exofall.registry.ModEntities.CANOPY_ASSASSIN.get(), com.bromax.exofall.registry.ModEntities.POUNCER.get(),
+                com.bromax.exofall.registry.ModEntities.TRAPJAW.get(), com.bromax.exofall.registry.ModEntities.BURSTLING.get());
         var drops = List.of(ModItems.BOGSILK_SPOOL, ModItems.LEECH_FANG, ModItems.HONEYGUARD_PLATE, ModItems.PROPOLIS_GLAND,
-                ModItems.ANTLION_MANDIBLE, ModItems.TOMB_STINGER, ModItems.ASSASSIN_HOOK, ModItems.POUNCER_SHELL);
+                ModItems.ANTLION_MANDIBLE, ModItems.TOMB_STINGER, ModItems.ASSASSIN_HOOK, ModItems.POUNCER_SHELL, ModItems.TRAPJAW_SPRING, ModItems.RESIN_SAC);
         StringBuilder rates = new StringBuilder("drop rate per player kill:");
         for (int i = 0; i < mobs.size(); i++) {
             var e = mobs.get(i).create(level);

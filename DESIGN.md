@@ -430,3 +430,8 @@ scent off, or ambush the soldiers).
 Rootlace / Sporepuff (slows tramplers) / Threadcap, Brood Mound nest, arena + Warren palettes, colony sigil items.
 Dungeon walk check PASS. Stand-ins: Brood Mounds spawn Leafcutters until step 2; no natural spawns; the sigil socket
 does nothing until the boss exists.
+
+**Steps 2-5 done (built together):** six ants + scent system (entity/mob/colony), Red Marshal, Marchplate, Trapjaw
+Pincer, Mute Gland, Cask Ant (27-slot pack) + Gatehead (tank) pets with Fungus Cake, sigil, loot, recipes,
+advancements, guide, config. Added beyond the pitch: Cask Nectar, Resin Sac / Trapjaw Spring / Marshal drops.
+Awaiting playtest.

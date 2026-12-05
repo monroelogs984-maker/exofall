@@ -1,0 +1,29 @@
+{
+  "type": "exofall:shellrock_crafting",
+  "group": "marchplate",
+  "pattern": [
+    "K   K",
+    "PKBKP",
+    "SPKPS",
+    "KPSPK",
+    " KPK "
+  ],
+  "key": {
+    "B": {
+      "item": "exofall:marshal_crest"
+    },
+    "K": {
+      "item": "exofall:capwood_planks"
+    },
+    "P": {
+      "item": "exofall:trapjaw_spring"
+    },
+    "S": {
+      "item": "exofall:resin_sac"
+    }
+  },
+  "result": {
+    "id": "exofall:marchplate_chestplate",
+    "count": 1
+  }
+}

@@ -150,7 +150,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone",
+          "name": "minecraft:clay_ball",
           "weight": 6,
           "functions": [
             {
@@ -165,7 +165,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "exofall:ribwood_sapling",
+          "name": "exofall:capwood_sapling",
           "weight": 4,
           "functions": [
             {
@@ -180,7 +180,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "exofall:nightbloom",
+          "name": "exofall:threadcap",
           "weight": 3,
           "functions": [
             {
@@ -192,6 +192,22 @@
               }
             }
           ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exofall:colony_sigil_fragment",
+          "weight": 1
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.2
         }
       ]
     }

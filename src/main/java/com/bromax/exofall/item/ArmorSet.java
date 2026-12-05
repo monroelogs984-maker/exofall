@@ -32,7 +32,9 @@ public enum ArmorSet {
     /** Rainforest: projectile protection. 22 armour / 14 toughness. */
     REINFORCED_CARAPACE("reinforced_carapace", new int[]{4, 7, 8, 3}, 3.5F, 0.1F, 43, 15, SoundEvents.ARMOR_EQUIP_TURTLE, () -> ModItems.POUNCER_SHELL.get()),
     /** Desert tank: 22 armour / 16 toughness (the most), 0.8 knockback resistance, -2.5% speed per piece. */
-    ANCIENTSTONE("ancientstone", new int[]{4, 7, 8, 3}, 4.0F, 0.2F, 74, 10, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> ModItems.TOMB_STINGER.get());
+    ANCIENTSTONE("ancientstone", new int[]{4, 7, 8, 3}, 4.0F, 0.2F, 74, 10, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> ModItems.TOMB_STINGER.get()),
+    /** Colony war gear: more damage with pets or other players close by. 20 armour / 3 toughness. */
+    MARCHPLATE("marchplate", new int[]{3, 6, 8, 3}, 3.0F, 0.1F, 40, 15, SoundEvents.ARMOR_EQUIP_IRON, () -> ModItems.TRAPJAW_SPRING.get());
 
     public static final DeferredRegister<ArmorMaterial> MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, Exofall.MOD_ID);
 

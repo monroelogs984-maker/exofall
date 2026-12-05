@@ -330,6 +330,7 @@ for reg in ("block", "item"):
         adds.setdefault("replaceable", []).extend(f"{NS}:{c}" for c in ("driftmoss",))
         adds.setdefault("sword_efficient", []).extend(f"{NS}:{c}" for c in list(CROSS) + list(DOUBLE) + list(PADS))
         adds.setdefault("mineable/pickaxe", []).append(f"{NS}:shellrock")
+        adds.setdefault("mineable/shovel", []).append(f"{NS}:ant_mortar")
     adds.setdefault("saplings", []).extend(f"{NS}:{s}" for s in SAPLINGS)
     if reg == "item":
         adds.setdefault("boats", []).extend(f"{NS}:{w}_boat" for w in BOAT_SRC)

@@ -41,6 +41,16 @@
     },
     {
       "type": "patchouli:spotlight",
+      "item": "exofall:marchplate_bug_armour",
+      "text": "The pet hits harder while you're close.",
+      "title": "Marchplate"
+    },
+    {
+      "type": "exofall:shellrock",
+      "recipe": "exofall:shellrock/marchplate_bug_armour"
+    },
+    {
+      "type": "patchouli:spotlight",
       "item": "exofall:ancientstone_bug_armour",
       "text": "The heaviest: the pet is hard to knock back.",
       "title": "Ancientstone"

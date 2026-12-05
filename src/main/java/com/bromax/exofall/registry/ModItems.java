@@ -143,6 +143,20 @@ public final class ModItems {
     public static final DeferredItem<DeferredSpawnEggItem> APEX_MANTIS_SPAWN_EGG = ITEMS.register("apex_mantis_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.APEX_MANTIS, 0x5AA040, 0xD8E87A, new Item.Properties()));
 
+    public static final DeferredItem<DeferredSpawnEggItem> SCENTRUNNER_SPAWN_EGG = ITEMS.register("scentrunner_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.SCENTRUNNER, 0xC8602A, 0xFFD060, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> GATEHEAD_SPAWN_EGG = ITEMS.register("gatehead_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.GATEHEAD, 0x6A2412, 0xD8A060, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> MORTAR_MASON_SPAWN_EGG = ITEMS.register("mortar_mason_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.MORTAR_MASON, 0x9A6A48, 0x5A3A28, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> CASK_ANT_SPAWN_EGG = ITEMS.register("cask_ant_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.CASK_ANT, 0x8A4A20, 0xFFB830, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> TRAPJAW_SPAWN_EGG = ITEMS.register("trapjaw_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.TRAPJAW, 0x4A1A10, 0xE04020, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> BURSTLING_SPAWN_EGG = ITEMS.register("burstling_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.BURSTLING, 0xB04A18, 0xFFE070, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> RED_MARSHAL_SPAWN_EGG = ITEMS.register("red_marshal_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.RED_MARSHAL, 0xA81810, 0x200806, new Item.Properties()));
 
     // ---- Boss drops: materials for each meteor's boss gear (crafted in the Shellrock Crafting Table)
     private static DeferredItem<Item> bossDrop(String id, net.minecraft.world.item.Rarity rarity) {
@@ -166,6 +180,10 @@ public final class ModItems {
                     .rarity(net.minecraft.world.item.Rarity.RARE).fireResistant()
                     .attributes(weapon(8.0, 1.3))));
 
+    // Red Marshal
+    public static final DeferredItem<Item> MARSHAL_CREST = bossDrop("marshal_crest", net.minecraft.world.item.Rarity.UNCOMMON);
+    public static final DeferredItem<Item> MARSHAL_MANDIBLE = bossDrop("marshal_mandible", net.minecraft.world.item.Rarity.RARE);
+
     // ---- Dungeon mob drops (uncommon, 1 in 3 per player kill): crafting materials for meteor gear
     private static DeferredItem<Item> mobDrop(String id) {
         return ITEMS.register(id, () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
@@ -180,11 +198,21 @@ public final class ModItems {
     public static final DeferredItem<Item> ASSASSIN_HOOK = mobDrop("assassin_hook");       // Canopy Assassin
     public static final DeferredItem<Item> POUNCER_SHELL = mobDrop("pouncer_shell");       // Pouncer
 
+    public static final DeferredItem<Item> TRAPJAW_SPRING = mobDrop("trapjaw_spring");     // Trapjaw
+    public static final DeferredItem<Item> RESIN_SAC = mobDrop("resin_sac");               // Burstling
+
+    /** Bottled from a Cask Ant: a quick sweet drink with a short burst of Speed. */
+    public static final DeferredItem<Item> CASK_NECTAR = ITEMS.register("cask_nectar", () -> new com.bromax.exofall.item.NectarItem(new Item.Properties()
+            .stacksTo(16).food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).alwaysEdible()
+                    .effect(() -> new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 600, 0), 1.0F)
+                    .usingConvertsTo(net.minecraft.world.item.Items.GLASS_BOTTLE).build())));
+
     // ---- Pet treats: one per breeding pair (entity/mob/pet/PetPair). Tame a wild parent (1 in 3), breed tamed adults.
     public static final DeferredItem<Item> SAPCANE_CANDY = ITEMS.register("sapcane_candy", () -> new com.bromax.exofall.item.TreatItem(new Item.Properties()));   // Glasswing + Mudgrub
     public static final DeferredItem<Item> NECTAR_DROP = ITEMS.register("nectar_drop", () -> new com.bromax.exofall.item.TreatItem(new Item.Properties()));       // Combwasp + Nursemaid
     public static final DeferredItem<Item> DUNE_PELLET = ITEMS.register("dune_pellet", () -> new com.bromax.exofall.item.TreatItem(new Item.Properties()));       // Golden Scarab + Shieldback
     public static final DeferredItem<Item> MISTCAP_MORSEL = ITEMS.register("mistcap_morsel", () -> new com.bromax.exofall.item.TreatItem(new Item.Properties())); // Bloommantis + Reedmantis
+    public static final DeferredItem<Item> FUNGUS_CAKE = ITEMS.register("fungus_cake", () -> new com.bromax.exofall.item.TreatItem(new Item.Properties()));       // Cask Ant + Gatehead
 
     // ---- Legendary boss weapons (3D models; uncraftable for now, Shellrock Crafting Table recipes come later)
     private static DeferredItem<com.bromax.exofall.item.ExofallWeaponItem> legendary(String id,
@@ -202,6 +230,9 @@ public final class ModItems {
     public static final DeferredItem<com.bromax.exofall.item.ExofallWeaponItem> SERRATED_LONGSWORD =
             legendary("serrated_longsword", com.bromax.exofall.item.ExofallWeaponItem.Kind.LONGSWORD, 9.5, 1.7);
 
+    public static final DeferredItem<com.bromax.exofall.item.ExofallWeaponItem> TRAPJAW_PINCER =
+            legendary("trapjaw_pincer", com.bromax.exofall.item.ExofallWeaponItem.Kind.PINCER, 26.5, 0.6);
+
     // ---- Baubles (Curios; uncraftable for now)
     private static DeferredItem<com.bromax.exofall.item.BaubleItem> bauble(com.bromax.exofall.item.BaubleItem.Kind kind) {
         return ITEMS.register(kind.name().toLowerCase(java.util.Locale.ROOT), () -> new com.bromax.exofall.item.BaubleItem(kind,
@@ -214,6 +245,7 @@ public final class ModItems {
     public static final DeferredItem<com.bromax.exofall.item.BaubleItem> STINGER_FANG_RING = bauble(com.bromax.exofall.item.BaubleItem.Kind.STINGER_FANG_RING);
     public static final DeferredItem<com.bromax.exofall.item.BaubleItem> NURSEMAIDS_WAX_CHARM = bauble(com.bromax.exofall.item.BaubleItem.Kind.NURSEMAIDS_WAX_CHARM);
     public static final DeferredItem<com.bromax.exofall.item.BaubleItem> LANTERN_MOTH_PENDANT = bauble(com.bromax.exofall.item.BaubleItem.Kind.LANTERN_MOTH_PENDANT);
+    public static final DeferredItem<com.bromax.exofall.item.BaubleItem> MUTE_GLAND = bauble(com.bromax.exofall.item.BaubleItem.Kind.MUTE_GLAND);
 
     /** Main-hand modifiers for a weapon that shows {@code damage} attack damage and {@code speed} attack speed. */
     private static net.minecraft.world.item.component.ItemAttributeModifiers weapon(double damage, double speed) {

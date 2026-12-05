@@ -47,6 +47,13 @@ public final class MobSetup {
         event.put(ModEntities.WAXEN_QUEEN.get(), com.bromax.exofall.entity.boss.WaxenQueen.createAttributes().build());
         event.put(ModEntities.DOZEN_LEGGED_WRATH.get(), com.bromax.exofall.entity.boss.DozenLeggedWrath.createAttributes().build());
         event.put(ModEntities.APEX_MANTIS.get(), com.bromax.exofall.entity.boss.ApexMantis.createAttributes().build());
+        event.put(ModEntities.SCENTRUNNER.get(), com.bromax.exofall.entity.mob.colony.Scentrunner.createAttributes().build());
+        event.put(ModEntities.GATEHEAD.get(), com.bromax.exofall.entity.mob.colony.Gatehead.createAttributes().build());
+        event.put(ModEntities.MORTAR_MASON.get(), com.bromax.exofall.entity.mob.colony.MortarMason.createAttributes().build());
+        event.put(ModEntities.CASK_ANT.get(), com.bromax.exofall.entity.mob.colony.CaskAnt.createAttributes().build());
+        event.put(ModEntities.TRAPJAW.get(), com.bromax.exofall.entity.mob.colony.Trapjaw.createAttributes().build());
+        event.put(ModEntities.BURSTLING.get(), com.bromax.exofall.entity.mob.colony.Burstling.createAttributes().build());
+        event.put(ModEntities.RED_MARSHAL.get(), com.bromax.exofall.entity.boss.RedMarshal.createAttributes().build());
     }
 
     /** Meteor interiors are lit by plants, so monsters ignore light; they only spawn in meteor biomes anyway. */
@@ -105,6 +112,18 @@ public final class MobSetup {
         event.register(ModEntities.CANOPY_ASSASSIN.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ModEntities.POUNCER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(ModEntities.SCENTRUNNER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(ModEntities.GATEHEAD.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(ModEntities.MORTAR_MASON.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anySolidGround, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(ModEntities.CASK_ANT.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anySolidGround, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(ModEntities.TRAPJAW.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(ModEntities.BURSTLING.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 

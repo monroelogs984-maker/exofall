@@ -53,8 +53,8 @@ cat("basics", "Getting Started", "Meteors, the pick that cracks them and the tab
 
 entry("basics", "welcome", "Welcome to Exofall", "minecraft:writable_book", [
     text("Huge meteors have fallen across the world. Each one is a sealed shell with a living world inside: alien "
-         "plants, alien woods and swarms of giant bugs. There are four kinds: $(l:meteors/swamp)Swamp$(/l), "
-         "$(l:meteors/hive)Hive$(/l), $(l:meteors/desert)Desert$(/l) and $(l:meteors/rainforest)Rainforest$(/l).", "Welcome"),
+         "plants, alien woods and swarms of giant bugs. There are five kinds: $(l:meteors/swamp)Swamp$(/l), "
+         "$(l:meteors/hive)Hive$(/l), $(l:meteors/desert)Desert$(/l), $(l:meteors/rainforest)Rainforest$(/l) and $(l:meteors/colony)Colony$(/l).", "Welcome"),
     text("Every meteor holds the same three dangers: the bugs of its interior, the $(l:warrens/warrens)Warrens$(/l) "
          "dug under its floor, and a boss sealed in the dome at its heart.$(br2)The meteors don't come in any order. "
          "Each one gives different gear: pick the one that suits how you play."),
@@ -70,7 +70,7 @@ entry("basics", "finding", "Finding a Meteor", "minecraft:compass", [
     text("Look for the crater rim from a hill, or the pale shell rising out of the ground. The shell is "
          "$(l:basics/stones)Shellrock$(/l): nothing but a $(l:basics/crustbreaker)Crustbreaker$(/l) can mine it, "
          "and explosions don't touch it.$(br2)Ops can find the nearest one with "
-         "$(thing)/locate structure exofall:swamp_meteor$() (or hive, desert, rainforest)."),
+         "$(thing)/locate structure exofall:swamp_meteor$() (or hive, desert, rainforest, colony)."),
 ], 1)
 
 entry("basics", "crustbreaker", "The Crustbreaker", E + "crustbreaker", [
@@ -145,6 +145,14 @@ entry("meteors", "rainforest", "Rainforest Meteor", E + "glowmoss_curtain", [
     spot(E + "glowmoss_curtain", "Glowing lichen curtain (light 7). You can climb it.", "Glowmoss Curtain"),
 ], 4)
 
+entry("meteors", "colony", "Colony Meteor", E + "threadcap", [
+    text("An ant colony: hollow red-clay spires, giant fungi that are cut as $(item)Capwood$(), glowing fungus gardens "
+         "and roots hanging from the ceiling.$(br2)The ants here hunt by $(l:warrens/scent)scent$(/l).", "Colony Meteor"),
+    spot(E + "rootlace", "Hanging roots. You can climb them.", "Rootlace"),
+    spot(E + "sporepuff", "Slows you for a moment if you walk into it without sneaking.", "Sporepuff"),
+    spot(E + "threadcap", "A glowing fungus.", "Threadcap"),
+], 4)
+
 entry("meteors", "woods", "Alien Woods", E + "stiltreed_planks", [
     text("Each meteor has its own wood with the full set: logs, planks, stairs, slabs, fences, gates, doors, "
          "trapdoors, buttons, pressure plates and boats. Strip logs with an axe.$(br2)Saplings only grow on "
@@ -153,6 +161,7 @@ entry("meteors", "woods", "Alien Woods", E + "stiltreed_planks", [
     spot(E + "combwood_log", "Hive. Wax-coated amber wood with a comb pattern.", "Combwood"),
     spot(E + "ribwood_log", "Desert. Pale, leafless and spiralling like a ribcage.", "Ribwood"),
     spot(E + "veilpine_log", "Rainforest. Blue-grey conifer.", "Veilpine"),
+    spot(E + "capwood_log", "Colony. The stalks of giant fungi.", "Capwood"),
 ], 5)
 
 # ================================================================ Creatures
@@ -161,6 +170,8 @@ cat("creatures/swamp", "Swamp Creatures", "Bugs of the Swamp meteor.", E + "glas
 cat("creatures/hive", "Hive Creatures", "Bugs of the Hive meteor.", E + "combwasp_spawn_egg", 1, "creatures")
 cat("creatures/desert", "Desert Creatures", "Bugs of the Desert meteor.", E + "shieldback_spawn_egg", 2, "creatures")
 cat("creatures/rainforest", "Rainforest Creatures", "Bugs of the Rainforest meteor.", E + "bloommantis_spawn_egg", 3, "creatures")
+
+cat("creatures/colony", "Colony Creatures", "Ants of the Colony meteor.", E + "gatehead_spawn_egg", 4, "creatures")
 
 def creature(c, eid, name, scale, short, detail, sort):
     entry(c, eid, name, E + f"{eid}_spawn_egg", [mob(E + eid, short, scale), text(detail, name)], sort)
@@ -253,6 +264,27 @@ creature("creatures/rainforest", "pouncer", "Pouncer", 0.6, "Jumping spider.",
          "$(thing)Tell:$() it crouches with its front legs raised and its eyes glint. Then it leaps at where you stood, "
          "so move.$(br2)Drops $(item)Pouncer Shell$().", 5)
 
+# colony
+creature("creatures/colony", "scentrunner", "Scentrunner", 0.8, "The scout.",
+         "$(thing)Tell:$() it stops and raises its antennae. If it still sees you 1.5 s later you are "
+         "$(l:warrens/scent)scented$(), and it runs. Kill it within 6 s: the scent fades and no soldiers come.", 0)
+creature("creatures/colony", "gatehead", "Gatehead", 0.6, "Soldier with a head like a gate.",
+         "Its head blocks hits from the front. $(thing)Tell:$() it lowers its head, then charges in a line. Sidestep; "
+         "if it hits a wall it's stunned.$(br2)Drops a $(l:bosses/arenas)Colony Sigil Fragment$(/l). A "
+         "$(l:pets/pets)pet parent$(/l).", 1)
+creature("creatures/colony", "mortar_mason", "Mortar Mason", 0.7, "A neutral builder.",
+         "Leaves you alone until hurt, then throws up a mortar wall between you. Dig through it or go round. The walls "
+         "crumble after a minute.", 2)
+creature("creatures/colony", "cask_ant", "Cask Ant", 0.8, "A living larder.",
+         "Harmless, hangs from ceilings. Use a glass bottle on it for $(item)Cask Nectar$(); it refills in 5 minutes."
+         "$(br2)A $(l:pets/pets)pet parent$(/l).", 3)
+creature("creatures/colony", "trapjaw", "Trapjaw", 0.7, "Dungeon ambusher.",
+         "$(thing)Tell:$() its jaws open wide and click three times. Then they snap and fling you. Step out of reach."
+         "$(br2)Drops $(item)Trapjaw Spring$().", 4)
+creature("creatures/colony", "burstling", "Burstling", 0.9, "Dungeon defender.",
+         "$(thing)Tell:$() it stops and swells, then bursts into sticky resin. Back away, or kill it first."
+         "$(br2)Drops $(item)Resin Sac$().", 5)
+
 # ================================================================ Warrens
 cat("warrens", "The Warrens", "The dungeons dug under every meteor.", E + "brood_comb", 3)
 
@@ -275,8 +307,15 @@ entry("warrens", "nests", "Nests", E + "mire_nest", [
     spot(E + "mire_nest", "Swamp: Bogspinners, Glasswings, Bloodgnats and Reedmantises.", "Mire Nest"),
     spot(E + "brood_comb", "Hive: Combwasps, Stingers, Propolis Spitters, Honeyguards and Waxmites.", "Brood Comb"),
     spot(E + "sand_burrow", "Desert: Tomb Scorpions, Sanddivers, Shieldbacks and Antlions.", "Sand Burrow"),
+    spot(E + "brood_mound", "Colony: Trapjaws, Burstlings, Gateheads and Scentrunners.", "Brood Mound"),
     spot(E + "rotwood_hollow", "Rainforest: Pouncers, Canopy Assassins, Twigwalkers, Bloommantises and Lantern Moths.", "Rotwood Hollow"),
 ], 1)
+
+entry("warrens", "scent", "Colony Scent", E + "scentrunner_spawn_egg", [
+    text("A Scentrunner can mark you. While you're $(thing)Scented$() you leave an orange trail, and soldier ants "
+         "come for you from far off.$(br2)$(li)Kill the scout before it gets away.$(li)Step into water to wash it "
+         "off.$(li)Or let the soldiers follow you into a fight you chose.$(li)The Mute Gland makes it fade fast.", "Scent"),
+], 2)
 
 entry("warrens", "loot", "Warren Loot", "minecraft:chest", [
     text("$(thing)Chests$() hold iron, gold, food, arrows, experience bottles, Glowmarl, saplings and things from "
@@ -288,7 +327,7 @@ entry("warrens", "loot", "Warren Loot", "minecraft:chest", [
 ], 2)
 
 # ================================================================ Bosses
-cat("bosses", "Bosses", "The four bosses, their arenas and the sigils that wake them.", E + "swamp_sigil", 4)
+cat("bosses", "Bosses", "The five bosses, their arenas and the sigils that wake them.", E + "swamp_sigil", 4)
 
 entry("bosses", "arenas", "Arenas and Sigils", E + "desert_sigil", [
     text("Each meteor's centre holds a sealed dome. Its door is shut by an unbreakable $(item)Sigil Seal$(), with a "
@@ -299,12 +338,13 @@ entry("bosses", "arenas", "Arenas and Sigils", E + "desert_sigil", [
          "the door opens. Beat it and the door opens. Another sigil wakes it again.", "The Fight"),
     spot(E + "desert_sigil", "Dropped whole by a wild $(l:creatures/desert/golden_scarab)Gold-Encrusted Scarab$(/l) "
          "when you kill it. Opens the Dozen-legged Wrath's arena.", "Desert Sigil"),
-    text("The other three sigils are crafted from $(thing)4 fragments$(). Fragments drop from every "
+    text("The other four sigils are crafted from $(thing)4 fragments$(). Fragments drop from every "
          "$(l:creatures/swamp/glasswing)Glasswing$(/l), $(l:creatures/hive/stinger)Stinger$(/l) and "
-         "$(l:creatures/rainforest/bloommantis)Bloommantis$(/l) you kill, and from Warren chests.", "Sigil Fragments"),
+         "$(l:creatures/rainforest/bloommantis)Bloommantis$(/l) and $(l:creatures/colony/gatehead)Gatehead$(/l) you kill, and from Warren chests.", "Sigil Fragments"),
     craft(E + "swamp_sigil"),
     craft(E + "hive_sigil"),
     craft(E + "rainforest_sigil"),
+    craft(E + "colony_sigil"),
 ], 0)
 
 def boss(eid, name, scale, short, pages_text, drops, sort):
@@ -342,6 +382,14 @@ boss("apex_mantis", "Apex Mantis", 0.25, "A great green mantis. Rainforest.", [
 ], "A $(item)Mantis Eye$() and the $(item)Mantis Greatclaw$(), always. The Greatclaw is a weak blade on purpose: "
    "it's the base of the $(l:gear/weapons)Serrated Longsword$(/l).", 4)
 
+boss("red_marshal", "The Red Marshal", 0.2, "A huge army ant. Colony.", [
+    "It draws its jaws wide, then $(thing)sweeps$() a broad arc. Orange $(thing)lines$() on the floor are about to "
+    "have a column of ants charge down them: step off. It calls Scentrunners.",
+    "At half health it $(thing)burrows$() and erupts where you've spent the most time. Keep moving, and leave the "
+    "churning ground.",
+], "3 to 5 $(item)Marshal Crests$() and a $(item)Marshal Mandible$(), always. They make the "
+   "$(l:gear/weapons)Trapjaw Pincer$(/l) and the $(l:gear/armour)Marchplate$(/l) armour.", 5)
+
 # ================================================================ Gear
 cat("gear", "Meteor Gear", "Armour, legendary weapons and baubles, crafted in the Shellrock table.", E + "mireweave_chestplate", 5)
 
@@ -356,6 +404,8 @@ entry("gear", "materials", "Crafting Materials", E + "bogsilk_spool", [
     spot(E + "tomb_stinger", "From Tomb Scorpions (desert).", "Tomb Stinger"),
     spot(E + "assassin_hook", "From Canopy Assassins (rainforest).", "Assassin Hook"),
     spot(E + "pouncer_shell", "From Pouncers (rainforest).", "Pouncer Shell"),
+    spot(E + "trapjaw_spring", "From Trapjaws (colony).", "Trapjaw Spring"),
+    spot(E + "resin_sac", "From Burstlings (colony).", "Resin Sac"),
 ], 0)
 
 def armour(eid, name, perk, sort):
@@ -363,7 +413,7 @@ def armour(eid, name, perk, sort):
     entry("gear", f"armour_{eid}", name, E + f"{eid}_chestplate", pages, sort)
 
 entry("gear", "armour", "Armour Sets", E + "ancientstone_chestplate", [
-    text("Four sets, one per meteor. They aren't steps on a ladder: each suits a different way to play. All of them "
+    text("Five sets, one per meteor. They aren't steps on a ladder: each suits a different way to play. All of them "
          "are around Netherite or better, can't burn, take enchantments and trims, and repair with their meteor's "
          "main crafting drop.", "Armour Sets"),
 ], 1)
@@ -377,6 +427,9 @@ armour("reinforced_carapace", "Reinforced Carapace", "Mantis-green chitin. A lit
 armour("ancientstone", "Ancientstone", "Carved desert stone: the tank set. The most armour and toughness, strong "
        "knockback resistance and twice Netherite's durability.$(br2)$(thing)Each piece$() makes you 2.5% slower.", 5)
 
+armour("marchplate", "Marchplate", "Army-ant war plate.$(br2)$(thing)Each piece$(): +2% damage for each other player "
+       "or pet of yours within 12 blocks, up to 3. A full set with company: +24%.", 6)
+
 entry("gear", "weapons", "Legendary Weapons", E + "glasswing_scythe", [
     text("One legendary weapon per meteor, made from its boss's drops. Each has its own effect.", "Legendary Weapons"),
     spot(E + "glasswing_scythe", "Swamp. Fast, and each hit launches the target 2 blocks up (4 s cooldown, not bosses).", "Glasswing Scythe"),
@@ -387,7 +440,9 @@ entry("gear", "weapons", "Legendary Weapons", E + "glasswing_scythe", [
     table("quadblade_of_the_sands"),
     spot(E + "serrated_longsword", "Rainforest. The fastest. Hits stack Bleeding: 1 damage a second per stack, up to 3.", "Serrated Longsword"),
     table("serrated_longsword"),
-], 6)
+    spot(E + "trapjaw_pincer", "Colony. Slow and heavy. Hold use, release: you snap backward out of reach.", "Trapjaw Pincer"),
+    table("trapjaw_pincer"),
+], 7)
 
 entry("gear", "baubles", "Baubles", E + "divebell_locket", [
     text("Trinkets worn in Curios slots (necklace, body, charm, ring). The two necklaces share one slot, and so do "
@@ -404,13 +459,15 @@ entry("gear", "baubles", "Baubles", E + "divebell_locket", [
     table("nursemaids_wax_charm"),
     spot(E + "stinger_fang_ring", "Ring. Fully charged hits poison for 2 s.", "Stinger Fang Ring"),
     table("stinger_fang_ring"),
-], 7)
+    spot(E + "mute_gland", "Necklace. Colony scent fades far faster, and mobs notice you from less far.", "Mute Gland"),
+    table("mute_gland"),
+], 8)
 
 # ================================================================ Pets
 cat("pets", "Pets", "Taming and breeding the meteors' bugs.", E + "sapcane_candy", 6)
 
 entry("pets", "pets", "Taming and Breeding", E + "sapcane_candy", [
-    text("Eight bugs can be tamed, in four pairs. Each pair shares a $(thing)treat$().$(br2)Feed a wild one its treat: "
+    text("Ten bugs can be tamed, in five pairs. Each pair shares a $(thing)treat$().$(br2)Feed a wild one its treat: "
          "each treat has a 1 in 3 chance to tame it (hearts) or not (smoke). Tamed bugs never attack you or other tamed "
          "bugs, and they never despawn.", "Taming"),
     text("Feed two tamed adults of the same kind and they'll find each other and have a tamed baby. Babies are half "
@@ -420,6 +477,7 @@ entry("pets", "pets", "Taming and Breeding", E + "sapcane_candy", [
     craft(E + "nectar_drop", "Hive: Combwasp and Nursemaid."),
     craft(E + "dune_pellet", "Desert: Gold-Encrusted Scarab and Shieldback."),
     craft(E + "mistcap_morsel", "Rainforest: Bloommantis and Reedmantis."),
+    craft(E + "fungus_cake", "Colony: Cask Ant and Gatehead."),
 ], 0)
 
 entry("pets", "pet_jobs", "Pets at Work", E + "dune_pellet", [
@@ -429,11 +487,11 @@ entry("pets", "pet_jobs", "Pets at Work", E + "dune_pellet", [
          "Your Pet"),
     text("$(thing)Fighters$() attack whatever hurts you and whatever you hit, and fight back when hurt (not while "
          "staying).$(br2)$(li)Glasswing: its dive, aimed for you."
-         "$(li)Combwasp: poison stings.$(li)Shieldback: monsters near it that go for you switch to it instead."
+         "$(li)Combwasp: poison stings.$(li)Shieldback and Gatehead: monsters near it that go for you switch to it instead."
          "$(li)Reedmantis and Bloommantis: the first hit on each new target deals double.", "Fighters"),
     text("$(thing)Helpers$() never fight.$(br2)$(li)$(thing)Nursemaid$(): flies to you or your hurt pets and "
          "heals with wax.$(li)$(thing)Mudgrub$(): every few minutes it digs up something from soft ground (clay, slime, "
-         "nuggets, sometimes Bubble Sacs or Bogsilk).$(li)$(thing)Gold-Encrusted Scarab$(): senses nearby ores, gold "
+         "nuggets, sometimes Bubble Sacs or Bogsilk).$(li)$(thing)Cask Ant$(): carries 27 slots for you. Sneak and use an empty hand.$(li)$(thing)Gold-Encrusted Scarab$(): senses nearby ores, gold "
          "first, and tells you where. Now and then it digs up gold.", "Helpers"),
 ], 1)
 
@@ -446,6 +504,8 @@ entry("pets", "bug_armour", "Bug Armour", E + "ancientstone_bug_armour", [
     table("crystallized_honey_bug_armour"),
     spot(E + "reinforced_carapace_bug_armour", "The pet takes less damage from projectiles.", "Reinforced Carapace"),
     table("reinforced_carapace_bug_armour"),
+    spot(E + "marchplate_bug_armour", "The pet hits harder while you're close.", "Marchplate"),
+    table("marchplate_bug_armour"),
     spot(E + "ancientstone_bug_armour", "The heaviest: the pet is hard to knock back.", "Ancientstone"),
     table("ancientstone_bug_armour"),
 ], 2)

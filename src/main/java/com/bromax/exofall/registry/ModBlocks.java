@@ -150,6 +150,10 @@ public final class ModBlocks {
             () -> new HangingPlantBlock(plant(MapColor.COLOR_CYAN).lightLevel(s -> 7).sound(SoundType.MOSS_CARPET), true));
 
     // Colony
+    /** The Mortar Mason's temporary wall. */
+    public static final DeferredBlock<com.bromax.exofall.block.MortarBlock> ANT_MORTAR = BLOCKS.register("ant_mortar",
+            () -> new com.bromax.exofall.block.MortarBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties
+                    .ofFullCopy(net.minecraft.world.level.block.Blocks.PACKED_MUD).strength(0.6F)));
     public static final DeferredBlock<HangingPlantBlock> ROOTLACE = BLOCKS.register("rootlace",
             () -> new HangingPlantBlock(plant(MapColor.COLOR_BROWN).sound(SoundType.HANGING_ROOTS), true));
     public static final DeferredBlock<PuffballBlock> SPOREPUFF = BLOCKS.register("sporepuff",

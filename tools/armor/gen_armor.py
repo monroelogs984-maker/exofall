@@ -164,7 +164,25 @@ def ancientstone(c, R):
         idx -= 2  # chip
     return R["base"][max(0, min(n - 1, int(round(idx))))]
 
+def marchplate(c, R):
+    """Marchplate: red army-ant plate in horizontal marching bands, dark iron rims, an orange pheromone stripe down
+    the front of each piece."""
+    n = len(R["base"])
+    if c.edge:
+        return R["iron"][max(0, min(len(R["iron"]) - 1, int(1 + c.lum * 3)))]
+    p = c.fy % 3
+    idx = 0.8 + c.lum * (n - 2.8) + (1.0 if p == 0 else -1.4 if p == 2 else 0)
+    if not c.icon and c.face == "front" and c.fw >= 4 and c.fx in (c.fw // 2 - 1, c.fw // 2):
+        return R["scent"][3 if p == 0 else 2 if p == 1 else 0]
+    if c.icon and c.x in (7, 8) and c.lum > 0.3:
+        return R["scent"][3 if c.y % 3 == 0 else 2]
+    return R["base"][max(0, min(n - 1, int(round(idx))))]
+
 SETS = {
+    "marchplate": (marchplate, {
+        "base": gradramp(10, "#1e0604", "#380c08", "#56120c", "#781a10", "#9a2616", "#bc3a20", "#d85a34", "#f08a58"),
+        "iron": gradramp(5, "#141012", "#262022", "#3c3436", "#584e4e"),
+        "scent": gradramp(4, "#8a3a04", "#c86408", "#f89418", "#ffc860")}),
     "mireweave": (mireweave, {
         "base": gradramp(10, "#100e0a", "#1c1a12", "#2a2818", "#3a3820", "#4a4828", "#5c5a32", "#6e6c3e"),
         "bind": gradramp(6, "#2a3414", "#44521e", "#62722a", "#82903a", "#a2ac52"),
@@ -292,6 +310,7 @@ def bug_shell_source():
     return img
 
 BUG_ICON_DETAIL = {
+    "marchplate": lambda R: [(x, 7, R["scent"][2 if x % 2 else 3]) for x in range(2, 14)],
     "crystallized_honey": lambda R: [(7, 6, R["gem"][4]), (8, 6, R["gem"][3]), (7, 7, R["gem"][2]), (8, 7, R["gem"][1]), (7, 5, (255, 250, 220))],
     "ancientstone": lambda R: [(x, 9, R["turq"][2 if x % 2 else 1]) for x in range(2, 14)] + [(7, 6, R["gold"][4]), (8, 6, R["gold"][3])],
     "mireweave": lambda R: [(x, y, R["bind"][2]) for x, y in ((3, 5), (4, 6), (5, 7), (6, 8), (10, 8), (11, 7), (12, 6))] + [(8, 8, R["clasp"][3])],

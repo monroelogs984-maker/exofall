@@ -1,8 +1,9 @@
 {
   "replace": false,
   "values": [
+    "exofall:ant_mortar",
+    "exofall:brood_mound",
     "exofall:mire_nest",
-    "exofall:sand_burrow",
-    "exofall:brood_mound"
+    "exofall:sand_burrow"
   ]
 }

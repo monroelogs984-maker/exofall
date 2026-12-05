@@ -34,6 +34,7 @@ SETS = {
     "mireweave":           dict(P="exofall:bogsilk_spool",  S="exofall:leech_fang",       B="exofall:bog_eye",          K="exofall:sapcane"),
     "crystallized_honey":  dict(P="exofall:propolis_gland", S="exofall:honeyguard_plate", B="exofall:royal_honey_drop", K="exofall:royal_amber"),
     "reinforced_carapace": dict(P="exofall:pouncer_shell",  S="exofall:assassin_hook",    B="exofall:mantis_eye",       K="exofall:shellrock"),
+    "marchplate":          dict(P="exofall:trapjaw_spring", S="exofall:resin_sac",        B="exofall:marshal_crest",    K="exofall:capwood_planks"),
     "ancientstone":        dict(P="exofall:tomb_stinger",   S="exofall:antlion_mandible", B="exofall:terror_leg",       K="exofall:polished_chitinstone"),
 }
 
@@ -66,7 +67,20 @@ OTHER = {
                             "L    "],
                            dict(H="exofall:assassin_hook", C="exofall:mantis_greatclaw", E="exofall:mantis_eye",
                                 S="exofall:pouncer_shell", L="exofall:veilpine_log")),
+    "trapjaw_pincer": (["H   H",
+                        "H C H",
+                        " SRS ",
+                        "  L  ",
+                        "  L  "],
+                       dict(H="exofall:marshal_crest", C="exofall:marshal_mandible", S="exofall:trapjaw_spring",
+                            R="exofall:resin_sac", L="exofall:capwood_log")),
     # baubles
+    "mute_gland": ([" SSS ",
+                    "  G  ",
+                    " RRR ",
+                    " RTR ",
+                    "  G  "],
+                   dict(S="minecraft:string", G="minecraft:gold_ingot", R="exofall:resin_sac", T="exofall:trapjaw_spring")),
     "divebell_locket": ([" C C ",
                          "C   C",
                          " GBG ",

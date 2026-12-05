@@ -100,6 +100,13 @@ public final class ExofallCommands {
                     src.sendSuccess(() -> Component.literal(list.size() + " boss(es) fighting"), true);
                     return list.size();
                 })))
+                // /exofall colonytest: the ants, the scent trail and the Red Marshal (testing)
+                .then(Commands.literal("colonytest").executes(ctx -> {
+                    var src = ctx.getSource();
+                    for (String line : com.bromax.exofall.entity.mob.colony.ColonySelfTest.run(src.getLevel(), BlockPos.containing(src.getPosition())))
+                        src.sendSuccess(() -> Component.literal(line), false);
+                    return 1;
+                }))
                 // /exofall weapontest: checks every legendary weapon's on-hit effect against husks (testing)
                 .then(Commands.literal("weapontest").executes(ctx -> {
                     var src = ctx.getSource();

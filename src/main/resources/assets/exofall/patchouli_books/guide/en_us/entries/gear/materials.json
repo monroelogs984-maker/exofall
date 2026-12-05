@@ -56,6 +56,18 @@
       "item": "exofall:pouncer_shell",
       "text": "From Pouncers (rainforest).",
       "title": "Pouncer Shell"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exofall:trapjaw_spring",
+      "text": "From Trapjaws (colony).",
+      "title": "Trapjaw Spring"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exofall:resin_sac",
+      "text": "From Burstlings (colony).",
+      "title": "Resin Sac"
     }
   ]
 }

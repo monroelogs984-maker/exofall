@@ -37,6 +37,12 @@ public final class ExofallConfig {
     public static final ModConfigSpec.IntValue LONGSWORD_BLEED_STACKS = BUILDER
             .comment("Serrated Longsword: most Bleeding stacks one target can have.")
             .defineInRange("longswordMaxBleedStacks", 3, 1, 10);
+    public static final ModConfigSpec.DoubleValue PINCER_LEAP = BUILDER
+            .comment("Trapjaw Pincer: backward launch speed of the charged snap. 0 = no launch.")
+            .defineInRange("pincerLeapSpeed", 1.35, 0.0, 3.0);
+    public static final ModConfigSpec.IntValue PINCER_COOLDOWN = BUILDER
+            .comment("Trapjaw Pincer: ticks between snaps.")
+            .defineInRange("pincerCooldownTicks", 70, 0, 1200);
     static { BUILDER.pop(); }
 
     static { BUILDER.comment("Meteor armour set perks (per piece unless it says full set)").push("armour"); }
@@ -55,6 +61,12 @@ public final class ExofallConfig {
     public static final ModConfigSpec.BooleanValue HONEY_REGEN = BUILDER
             .comment("Crystallized Honey, full set: constant Regeneration I.")
             .define("honeyFullSetRegeneration", true);
+    public static final ModConfigSpec.DoubleValue MARCH_PER_PIECE = BUILDER
+            .comment("Marchplate: each piece adds this much damage for every ally nearby (0.02 = +2%).")
+            .defineInRange("marchplateDamagePerPiecePerAlly", 0.02, 0.0, 0.25);
+    public static final ModConfigSpec.IntValue MARCH_MAX_ALLIES = BUILDER
+            .comment("Marchplate: most allies that count.")
+            .defineInRange("marchplateMaxAllies", 3, 1, 16);
     public static final ModConfigSpec.DoubleValue ANCIENTSTONE_SLOW = BUILDER
             .comment("Ancientstone: each piece slows you by this fraction (0.025 = -2.5%).")
             .defineInRange("ancientstoneSlowPerPiece", 0.025, 0.0, 0.25);
@@ -67,6 +79,15 @@ public final class ExofallConfig {
     public static final ModConfigSpec.IntValue MOTH_DARK = BUILDER
             .comment("Lantern Moth Pendant: works where the light level is below this.")
             .defineInRange("lanternMothBelowLight", 7, 1, 16);
+    public static final ModConfigSpec.IntValue MUTE_SCENT_FACTOR = BUILDER
+            .comment("Mute Gland: colony scent lasts this many times shorter.")
+            .defineInRange("muteGlandScentDivisor", 4, 1, 20);
+    public static final ModConfigSpec.DoubleValue MUTE_SIGHT = BUILDER
+            .comment("Mute Gland: how far mobs notice the wearer, as a fraction of normal.")
+            .defineInRange("muteGlandSight", 0.75, 0.1, 1.0);
+    public static final ModConfigSpec.IntValue SCENT_TICKS = BUILDER
+            .comment("How long (ticks) a Scentrunner's mark lasts.")
+            .defineInRange("colonyScentTicks", 900, 100, 12000);
     static { BUILDER.pop(); }
 
     static { BUILDER.pop(); }
@@ -197,6 +218,9 @@ public final class ExofallConfig {
     public static final ModConfigSpec.IntValue PET_HONEY_REGEN_INTERVAL = BUILDER
             .comment("Crystallized Honey: the pet heals 1 health every this many ticks. 0 = off.")
             .defineInRange("honeyRegenIntervalTicks", 60, 0, 1200);
+    public static final ModConfigSpec.DoubleValue PET_MARCH_DAMAGE = BUILDER
+            .comment("Marchplate bug armour: the pet's damage multiplier while its owner is within 12 blocks.")
+            .defineInRange("marchplateBugArmourDamage", 1.25, 1.0, 4.0);
     public static final ModConfigSpec.DoubleValue PET_CARAPACE_PROJECTILE = BUILDER
             .comment("Reinforced Carapace: the pet takes this fraction of projectile damage.")
             .defineInRange("carapaceProjectileTaken", 0.6, 0.0, 1.0);

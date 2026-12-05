@@ -1,0 +1,88 @@
+size 16 16
+gradramp mud 6 #4a2418 #8a4a30 #b4704a #d29a6c
+layer m
+key m mud.3
+grid 0 0
+mmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmm
+end
+layer d
+px 1 0 mud.4
+px 3 0 mud.1
+px 6 0 mud.1
+px 8 0 mud.1
+px 10 0 mud.1
+px 11 0 mud.1
+px 14 0 mud.1
+px 5 1 mud.1
+px 8 1 mud.4
+px 9 1 mud.1
+px 12 1 mud.4
+px 1 2 mud.1
+px 2 2 mud.1
+px 3 2 mud.4
+px 3 3 mud.1
+px 6 3 mud.4
+px 8 3 mud.1
+px 6 4 mud.1
+px 14 4 mud.1
+px 0 5 mud.4
+px 1 5 mud.1
+px 2 5 mud.1
+px 4 5 mud.1
+px 8 5 mud.1
+px 3 6 mud.4
+px 4 6 mud.4
+px 10 6 mud.1
+px 3 7 mud.1
+px 10 7 mud.1
+px 12 7 mud.1
+px 13 7 mud.1
+px 14 7 mud.4
+px 15 7 mud.4
+px 1 8 mud.1
+px 2 8 mud.1
+px 3 8 mud.4
+px 4 8 mud.1
+px 6 8 mud.1
+px 9 8 mud.4
+px 13 8 mud.1
+px 2 9 mud.1
+px 3 9 mud.1
+px 7 9 mud.4
+px 8 9 mud.1
+px 11 9 mud.4
+px 13 9 mud.1
+px 4 10 mud.4
+px 3 11 mud.1
+px 4 11 mud.1
+px 0 12 mud.4
+px 1 12 mud.4
+px 8 12 mud.1
+px 14 12 mud.4
+px 7 13 mud.4
+px 8 13 mud.1
+px 9 13 mud.4
+px 12 13 mud.4
+px 2 14 mud.4
+px 3 14 mud.1
+px 11 14 mud.4
+px 2 15 mud.4
+px 13 15 mud.1
+px 15 15 mud.4
+line 0 4 15 4 mud.1
+line 0 10 15 10 mud.1

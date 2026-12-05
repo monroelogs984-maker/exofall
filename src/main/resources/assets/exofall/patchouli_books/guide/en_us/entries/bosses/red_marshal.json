@@ -1,0 +1,28 @@
+{
+  "name": "The Red Marshal",
+  "icon": "exofall:red_marshal_spawn_egg",
+  "category": "exofall:bosses",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "exofall:red_marshal",
+      "scale": 0.2,
+      "text": "A huge army ant. Colony."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It draws its jaws wide, then $(thing)sweeps$() a broad arc. Orange $(thing)lines$() on the floor are about to have a column of ants charge down them: step off. It calls Scentrunners.",
+      "title": "The Red Marshal"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "At half health it $(thing)burrows$() and erupts where you've spent the most time. Keep moving, and leave the churning ground."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "3 to 5 $(item)Marshal Crests$() and a $(item)Marshal Mandible$(), always. They make the $(l:gear/weapons)Trapjaw Pincer$(/l) and the $(l:gear/armour)Marchplate$(/l) armour.",
+      "title": "Drops"
+    }
+  ]
+}

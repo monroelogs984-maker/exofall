@@ -1,0 +1,30 @@
+{
+ "loader": "neoforge:separate_transforms",
+ "gui_light": "front",
+ "base": {
+  "parent": "exofall:item/trapjaw_pincer_3d"
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "loader": "neoforge:item_layers",
+   "textures": {
+    "layer0": "exofall:item/weapon_icon/trapjaw_pincer"
+   }
+  },
+  "ground": {
+   "parent": "minecraft:item/generated",
+   "loader": "neoforge:item_layers",
+   "textures": {
+    "layer0": "exofall:item/weapon_icon/trapjaw_pincer"
+   }
+  },
+  "fixed": {
+   "parent": "minecraft:item/generated",
+   "loader": "neoforge:item_layers",
+   "textures": {
+    "layer0": "exofall:item/weapon_icon/trapjaw_pincer"
+   }
+  }
+ }
+}

@@ -58,6 +58,11 @@ public final class PetEvents {
                     sl.sendParticles(ParticleTypes.CRIT, victim.getX(), victim.getY() + victim.getBbHeight() * 0.6, victim.getZ(), 12, 0.3, 0.3, 0.3, 0.2);
             }
         }
+        // Marchplate bug armour: hits harder while the owner is close
+        if (attacker instanceof Mob m && tamed(m) && PetGoals.armour(m) == ArmorSet.MARCHPLATE) {
+            Player owner = Pets.owner(m, (Pet) m);
+            if (owner != null && m.distanceToSqr(owner) < 12 * 12) event.setAmount(event.getAmount() * ExofallConfig.PET_MARCH_DAMAGE.get().floatValue());
+        }
         // Reinforced Carapace bug armour: projectile resistance
         if (tamed(victim) && victim instanceof Mob mob && PetGoals.armour(mob) == ArmorSet.REINFORCED_CARAPACE && src.is(DamageTypeTags.IS_PROJECTILE)) {
             event.setAmount(event.getAmount() * ExofallConfig.PET_CARAPACE_PROJECTILE.get().floatValue());

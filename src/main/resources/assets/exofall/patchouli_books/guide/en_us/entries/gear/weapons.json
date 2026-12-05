@@ -2,7 +2,7 @@
   "name": "Legendary Weapons",
   "icon": "exofall:glasswing_scythe",
   "category": "exofall:gear",
-  "sortnum": 6,
+  "sortnum": 7,
   "pages": [
     {
       "type": "patchouli:text",
@@ -48,6 +48,16 @@
     {
       "type": "exofall:shellrock",
       "recipe": "exofall:shellrock/serrated_longsword"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exofall:trapjaw_pincer",
+      "text": "Colony. Slow and heavy. Hold use, release: you snap backward out of reach.",
+      "title": "Trapjaw Pincer"
+    },
+    {
+      "type": "exofall:shellrock",
+      "recipe": "exofall:shellrock/trapjaw_pincer"
     }
   ]
 }

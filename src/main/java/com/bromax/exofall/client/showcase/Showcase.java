@@ -376,7 +376,9 @@ public final class Showcase {
         casts.put(MeteorStyle.RAINFOREST, List.of(new Cast(ModEntities.BLOOMMANTIS.get(), 7, -2.5, 0), new Cast(ModEntities.POUNCER.get(), 9, 2.5, 0),
                 new Cast(ModEntities.TWIGWALKER.get(), 12, -4, 0), new Cast(ModEntities.LANTERN_MOTH.get(), 8, 0.5, 2.5f), new Cast(ModEntities.LANTERN_MOTH.get(), 10, -1, 3.2f),
                 new Cast(ModEntities.LEAFCUTTER.get(), 6, 2, 0), new Cast(ModEntities.LEAFCUTTER.get(), 6.6, 2.8, 0)));
-        casts.put(MeteorStyle.COLONY, List.of());
+        casts.put(MeteorStyle.COLONY, List.of(new Cast(ModEntities.GATEHEAD.get(), 7, -2.5, 0), new Cast(ModEntities.TRAPJAW.get(), 8, 2.5, 0),
+                new Cast(ModEntities.SCENTRUNNER.get(), 6, 0.5, 0), new Cast(ModEntities.MORTAR_MASON.get(), 11, -5, 0), new Cast(ModEntities.BURSTLING.get(), 6, 3.2, 0),
+                new Cast(ModEntities.CASK_ANT.get(), 8, -0.5, 1.5f)));
         for (MeteorStyle st : MeteorStyle.values()) {
             shots.add(new Shot("interior_" + st.getSerializedName(), c -> {
                 MeteorPiece m = c.meteors.get(st);
@@ -400,12 +402,23 @@ public final class Showcase {
         }, 120, 90, c -> {
             if (c.clipTick == 10 && !c.actors.isEmpty()) trigger(c.actors.getFirst(), "combo");
         }));
+        // the Red Marshal in its arena, sweeping
+        shots.add(new Shot("boss_red_marshal", c -> {
+            MeteorPiece m = c.meteors.get(MeteorStyle.COLONY);
+            BlockPos ac = ArenaGen.centre(m);
+            for (Entity e : c.level.getEntitiesOfClass(com.bromax.exofall.entity.boss.ExofallBoss.class, new AABB(ac).inflate(30))) e.discard();
+            Vec3 boss = Vec3.atBottomCenterOf(ac);
+            Vec3 eye = boss.add(5.8, 2.4, 3.6);
+            actor(c, ModEntities.RED_MARSHAL.get(), boss.x, boss.z, ac.getY() + 2, eye, 0);
+            return new Camera(eye, boss.add(0, 1.8, 0));
+        }, 120, 0, null));
         // tamed pets in bug armour
         shots.add(new Shot("pets_bug_armour", c -> {
             MeteorPiece m = c.meteors.get(MeteorStyle.RAINFOREST);
             Camera cam = clearView(c, m, 110);
             Object[][] pets = {{ModEntities.SHIELDBACK.get(), ArmorSet.ANCIENTSTONE, 4.6, -1.9, 0f}, {ModEntities.BLOOMMANTIS.get(), ArmorSet.REINFORCED_CARAPACE, 5.2, 1.4, 0f},
-                    {ModEntities.COMBWASP.get(), ArmorSet.CRYSTALLIZED_HONEY, 3.8, 2.6, 1.6f}, {ModEntities.GLASSWING.get(), ArmorSet.MIREWEAVE, 6.4, -0.2, 2.6f}};
+                    {ModEntities.COMBWASP.get(), ArmorSet.CRYSTALLIZED_HONEY, 3.8, 2.6, 1.6f}, {ModEntities.GLASSWING.get(), ArmorSet.MIREWEAVE, 6.4, -0.2, 2.6f},
+                    {ModEntities.GATEHEAD.get(), ArmorSet.MARCHPLATE, 5.8, -4.2, 0f}};
             for (Object[] p : pets) {
                 Vec3 at = ahead(cam, (double) p[2], (double) p[3]);
                 Mob mob = actor(c, (EntityType<?>) p[0], at.x, at.z, (int) cam.eye().y, cam.eye(), (float) p[4]);
@@ -414,23 +427,23 @@ public final class Showcase {
             }
             return cam;
         }, 160, 0, null));
-        // the four armour sets and legendaries on stands
+        // the five armour sets and legendaries on stands
         shots.add(new Shot("gear", c -> {
             MeteorPiece m = c.meteors.get(MeteorStyle.DESERT);
             Camera cam = clearView(c, m, 200);
             Vec3 eye = cam.eye();
             ArmorSet[] sets = ArmorSet.values();
-            var weapons = List.of(ModItems.GLASSWING_SCYTHE.get(), ModItems.ROYAL_GRANDHAMMER.get(), ModItems.QUADBLADE_OF_THE_SANDS.get(), ModItems.SERRATED_LONGSWORD.get());
+            var weapons = List.of(ModItems.GLASSWING_SCYTHE.get(), ModItems.ROYAL_GRANDHAMMER.get(), ModItems.QUADBLADE_OF_THE_SANDS.get(), ModItems.SERRATED_LONGSWORD.get(), ModItems.TRAPJAW_PINCER.get());
             Vec3 mid = ahead(cam, 4.2, 0);
             int fy = floorAt(c.level, (int) Math.floor(mid.x), (int) Math.floor(mid.z), (int) eye.y);
             // a level Polished Chitinstone pad from under the camera to behind the stands, air above it
-            for (int dx = -6; dx <= 6; dx++) for (int dz = -6; dz <= 3; dz++) {
+            for (double dx = -6; dx <= 6; dx += 0.5) for (double dz = -6; dz <= 3; dz += 0.5) {   // half steps: no holes when the camera is diagonal
                 BlockPos p = BlockPos.containing(ahead(cam, 4.2 + dz, dx)).atY(fy - 1);
                 c.level.setBlockAndUpdate(p, com.bromax.exofall.registry.ModBlocks.POLISHED_CHITINSTONE.get().defaultBlockState());
                 for (int up = 1; up <= 10; up++) c.level.setBlock(p.above(up), Blocks.AIR.defaultBlockState(), 2 | 16);
             }
-            for (int i = 0; i < 4; i++) {
-                Vec3 at = ahead(cam, 4.2, -2.7 + i * 1.8);
+            for (int i = 0; i < sets.length; i++) {
+                Vec3 at = ahead(cam, 4.6, -3.2 + i * 1.6);
                 ArmorStand st = EntityType.ARMOR_STAND.create(c.level);
                 st.moveTo(at.x, fy, at.z, 0, 0);
                 Vec3 d = eye.subtract(st.position());

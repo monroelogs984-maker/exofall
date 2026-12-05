@@ -1,0 +1,7 @@
+{
+  "name": "Colony Creatures",
+  "description": "Ants of the Colony meteor.",
+  "icon": "exofall:gatehead_spawn_egg",
+  "sortnum": 4,
+  "parent": "exofall:creatures"
+}

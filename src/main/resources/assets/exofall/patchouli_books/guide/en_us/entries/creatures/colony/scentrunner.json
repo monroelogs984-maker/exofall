@@ -1,0 +1,19 @@
+{
+  "name": "Scentrunner",
+  "icon": "exofall:scentrunner_spawn_egg",
+  "category": "exofall:creatures/colony",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "exofall:scentrunner",
+      "scale": 0.8,
+      "text": "The scout."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Tell:$() it stops and raises its antennae. If it still sees you 1.5 s later you are $(l:warrens/scent)scented$(), and it runs. Kill it within 6 s: the scent fades and no soldiers come.",
+      "title": "Scentrunner"
+    }
+  ]
+}

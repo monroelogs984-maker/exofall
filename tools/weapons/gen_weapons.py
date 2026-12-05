@@ -193,7 +193,39 @@ def gradramp_green_wrap():
     return gradramp(6, "#0e1a0e", "#1c3018", "#2c4822", "#3e602c")
 
 
-BUILDERS = {"quadblade_of_the_sands": quadblade, "royal_grandhammer": grandhammer, "glasswing_scythe": scythe,
+# ---- Trapjaw Pincer (colony) -----------------------------------------------------------------------------------------
+def pincer():
+    from model3d import gradramp
+    red = gradramp(8, "#1e0804", "#40100a", "#6a1c10", "#942c18", "#bc4424", "#dc6c3c")
+    horn = gradramp(8, "#4a2c10", "#7a5024", "#aa7c40", "#d4ac6c", "#f0d8a8", "#fff4dc")
+    m = Model("trapjaw_pincer", density=2)
+    mats = {
+        "shell": M.chitin(red, base=0.55),
+        "jaw": M.estoc(horn, grad=(8, 27, 1.0)),
+        "gold": M.metal(M.GOLD, base=0.55, streak=0.7),
+        "gem": M.gem(M.AMBER),
+        "wrap": M.leather_wrap(M.LEATHER, pitch=1.3),
+    }
+    sq(m, 0, 0, 1.3, -7, -5.4, "shell", tag="pommel")
+    sq(m, 0, 0, 0.75, -5.4, 4, "wrap", tag="grip")
+    # the head: a block of ant chitin with the spring coil and two eyes
+    m.add(-3.4, 3.4, 4, 9, -1.7, 1.7, "shell", tag="head")
+    m.add(-1.0, 1.0, 5.4, 7.4, 1.7, 2.2, "gem", tag="eye_s")
+    m.add(-1.0, 1.0, 5.4, 7.4, -2.2, -1.7, "gem", tag="eye_n")
+    for u in (4.4, 6.2, 8.0):
+        m.add(-3.7, 3.7, u, u + 0.6, -1.9, 1.9, "gold", tag="coil")
+    # two long jaws bowing out, then hooking back in with a tooth each
+    for s in (1, -1):
+        m.add(s * 1.6, s * 3.4, 9, 13, -0.8, 0.8, "jaw", tag="jaw_root")
+        m.add(s * 3.0, s * 4.8, 12.5, 20, -0.7, 0.7, "jaw", tag="jaw_mid")
+        m.add(s * 2.2, s * 3.9, 19.5, 24, -0.6, 0.6, "jaw", tag="jaw_up")
+        m.add(s * 0.6, s * 2.8, 23.5, 25.4, -0.5, 0.5, "jaw", tag="jaw_tip")
+        m.add(s * 1.2, s * 3.1, 16.4, 17.6, -0.5, 0.5, "jaw", tag="tooth")
+        m.add(s * 0.4, s * 1.8, 9.6, 10.6, -0.5, 0.5, "jaw", tag="tooth_low")
+    return m, mats
+
+
+BUILDERS = {"trapjaw_pincer": pincer, "quadblade_of_the_sands": quadblade, "royal_grandhammer": grandhammer, "glasswing_scythe": scythe,
             "serrated_longsword": longsword}
 
 

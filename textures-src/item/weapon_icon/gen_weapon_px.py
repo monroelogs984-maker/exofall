@@ -7,6 +7,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GRAD = "grad=0,31,31,0,0.35"
 
 SPRITES = {
+    "trapjaw_pincer": ("#1e0804", [
+        ("gem", "#FF0000", "8 #3a1804 #7a3a06 #c06810 #f09a20 #ffcc60", "contrast=0.8 depth=1"),
+        ("gold", "#00FF00", "12 #3c2406 #7c4c0e #c08418 #eeb434 #ffe07a #fff8d8", "contrast=0.7 depth=1"),
+        ("jaw", "#0000FF", "12 #4a2c10 #7a5024 #aa7c40 #d4ac6c #f0d8a8 #fff4dc", "contrast=0.6 depth=1 " + GRAD),
+        ("shell", "#FFFF00", "12 #1e0804 #40100a #6a1c10 #942c18 #bc4424 #dc6c3c", "contrast=0.6 depth=2"),
+        ("wrap", "#FF00FF", "10 #1e0f0a #3c2014 #5e3620 #7e4e2e", "contrast=0.5 depth=1"),
+    ]),
     "quadblade_of_the_sands": ("#2a1208", [
         ("wrap", "#FF00FF", "12 #1e0f0a #3c2014 #5e3620 #7e4e2e", "contrast=0.5 depth=1"),
         ("bronze", "#00FF00", "12 #2a1006 #6a3410 #a85c1c #d88a2c #f0b450", "contrast=0.7 depth=2"),

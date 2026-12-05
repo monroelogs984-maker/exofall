@@ -28,7 +28,7 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
  * attacks are in {@link BaubleEvents}. Slots come from the item tags in data/curios/tags/item.
  */
 public class BaubleItem extends Item implements ICurioItem {
-    public enum Kind { DIVEBELL_LOCKET, EMBER_BEETLE_BROOCH, LEAFCUTTER_CHARM, STINGER_FANG_RING, NURSEMAIDS_WAX_CHARM, LANTERN_MOTH_PENDANT }
+    public enum Kind { DIVEBELL_LOCKET, EMBER_BEETLE_BROOCH, LEAFCUTTER_CHARM, STINGER_FANG_RING, NURSEMAIDS_WAX_CHARM, LANTERN_MOTH_PENDANT, MUTE_GLAND }
 
     /** Lantern Moth Pendant: hostiles this close are outlined while the wearer stands in the dark. */
     // Lantern Moth range and light level: config/ExofallConfig "gear.baubles"

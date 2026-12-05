@@ -83,6 +83,13 @@ public final class ExofallClient {
         event.registerEntityRenderer(ModEntities.WAXEN_QUEEN.get(), ctx -> new MobRenderers.BugRenderer<>(ctx, "waxen_queen", 1.4f, true, true));
         event.registerEntityRenderer(ModEntities.DOZEN_LEGGED_WRATH.get(), ctx -> new MobRenderers.BugRenderer<>(ctx, new MobRenderers.WrathModel(), 1.2f, false, true));
         event.registerEntityRenderer(ModEntities.APEX_MANTIS.get(), ctx -> new MobRenderers.BugRenderer<>(ctx, "apex_mantis", 1.3f, true, true));
+        event.registerEntityRenderer(ModEntities.SCENTRUNNER.get(), ctx -> new MobRenderers.BugRenderer<>(ctx, "scentrunner", 0.4f, false, true));
+        event.registerEntityRenderer(ModEntities.GATEHEAD.get(), ctx -> new MobRenderers.BugRenderer<>(ctx, "gatehead", 0.8f, false, false));
+        event.registerEntityRenderer(ModEntities.MORTAR_MASON.get(), ctx -> new MobRenderers.BugRenderer<>(ctx, "mortar_mason", 0.6f, false, false));
+        event.registerEntityRenderer(ModEntities.TRAPJAW.get(), ctx -> new MobRenderers.BugRenderer<>(ctx, "trapjaw", 0.6f, false, false));
+        event.registerEntityRenderer(ModEntities.BURSTLING.get(), ctx -> new MobRenderers.BugRenderer<>(ctx, "burstling", 0.4f, false, true));
+        event.registerEntityRenderer(ModEntities.RED_MARSHAL.get(), ctx -> new MobRenderers.BugRenderer<>(ctx, "red_marshal", 1.5f, false, true));
+        event.registerEntityRenderer(ModEntities.CASK_ANT.get(), MobRenderers.CaskRenderer::new);
         event.registerEntityRenderer(ModEntities.BOSS_GLOB.get(), ctx -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(ctx, 1.6f, false));
     }
 

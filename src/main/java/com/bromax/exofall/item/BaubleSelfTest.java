@@ -60,7 +60,7 @@ public final class BaubleSelfTest {
         return out;
     }
 
-    private static void equip(FakePlayer fp, String slot, Item item) {
+    static void equip(FakePlayer fp, String slot, Item item) {
         CuriosApi.getCuriosInventory(fp).flatMap(h -> h.getStacksHandler(slot))
                 .ifPresent(s -> s.getStacks().setStackInSlot(0, new ItemStack(item)));
         // FakePlayer.tick() does nothing; Curios applies equip changes from the entity tick events
@@ -90,6 +90,11 @@ public final class BaubleSelfTest {
         public boolean isInvulnerableTo(net.minecraft.world.damagesource.DamageSource source) {
             return false;
         }
+    }
+
+    /** Mute Gland check for the colony test. */
+    public static void wearNecklace(FakePlayer fp, Item item) {
+        equip(fp, "necklace", item);
     }
 
     private BaubleSelfTest() {}

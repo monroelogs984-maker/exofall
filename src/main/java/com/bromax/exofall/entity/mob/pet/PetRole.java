@@ -18,7 +18,9 @@ public enum PetRole {
     /** Digs up swamp loot. */
     MUDGRUB(false),
     /** Senses ores, digs up gold. */
-    GOLDEN_SCARAB(false);
+    GOLDEN_SCARAB(false),
+    /** Carries 27 slots for its owner (see CaskAnt). */
+    CASK_ANT(false);
 
     public final boolean fighter;
 
@@ -29,7 +31,8 @@ public enum PetRole {
     public static PetRole of(EntityType<?> t) {
         if (t == ModEntities.GLASSWING.get()) return GLASSWING;
         if (t == ModEntities.COMBWASP.get()) return COMBWASP;
-        if (t == ModEntities.SHIELDBACK.get()) return SHIELDBACK;
+        if (t == ModEntities.SHIELDBACK.get() || t == ModEntities.GATEHEAD.get()) return SHIELDBACK;
+        if (t == ModEntities.CASK_ANT.get()) return CASK_ANT;
         if (t == ModEntities.REEDMANTIS.get() || t == ModEntities.BLOOMMANTIS.get()) return MANTIS;
         if (t == ModEntities.NURSEMAID.get()) return NURSEMAID;
         if (t == ModEntities.MUDGRUB.get()) return MUDGRUB;

@@ -70,6 +70,13 @@ MOBS = {
     "twigwalker":       ("standard", 40, 12, 2, {}),
     "leafcutter":       ("fodder",   18,  8, 4, {}),                       # neutral, columns of 4-6
     "lantern_moth":     ("prey",      8,  0, 0, {}),
+    # colony
+    "scentrunner":      ("support",  24,  4, 0, {}),                       # marks you, calls two soldiers
+    "gatehead":         ("elite",    95, 16, 10, {"charge (wind-up)": 26}),
+    "mortar_mason":     ("standard", 40,  8, 4, {}),                       # neutral
+    "cask_ant":         ("prey",     30,  0, 2, {}),
+    "trapjaw":          ("standard", 55,  8, 4, {"snap (3 clicks)": 22}),
+    "burstling":        ("standard", 22,  0, 0, {"burst (swells 1.5 s)": 18}),
 }
 
 # ---------------------------------------------------------------- bosses: health, armour 12-14 / toughness 6, moves
@@ -82,6 +89,7 @@ BOSSES = {
                                      "camouflage reveal (telegraphed)": 55}),
     "dozen_legged_wrath": (1000, 14, {"bite (+Poison II)": 40, "body sweep (each)": 28, "charge (telegraphed)": 50,
                                       "burrow eruption (telegraphed)": 44}),
+    "red_marshal":        (1100, 12, {"mandible sweep": 36, "marching column": 26, "burrow eruption (telegraphed)": 40}),
 }
 BOSS_UPTIME = 0.55   # share of a fight you can actually swing (it moves, guards, submerges, burrows)
 ENRAGED = 1.15
@@ -94,6 +102,7 @@ WEAPONS = {   # name: (speed, budget modifier, damage)
     "royal_grandhammer":      (0.5, 0.90, 32.0),   # 10% lifesteal = sustain, the strongest perk in an attrition mod
     "glasswing_scythe":       (1.2, 1.00, 14.5),   # launch (utility)
     "serrated_longsword":     (1.7, 0.90, 9.5),    # stacking bleed adds damage
+    "trapjaw_pincer":         (0.6, 0.90, 26.5),   # escape leap
 }
 
 def main():

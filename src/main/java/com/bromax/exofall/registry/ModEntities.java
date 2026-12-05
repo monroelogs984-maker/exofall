@@ -130,5 +130,28 @@ public final class ModEntities {
             () -> EntityType.Builder.<com.bromax.exofall.entity.mob.SpitGlob>of(com.bromax.exofall.entity.mob.SpitGlob::new, MobCategory.MISC)
                     .sized(0.3F, 0.3F).clientTrackingRange(6).updateInterval(5).noSummon().build("exofall:spit_glob"));
 
+    // ---- Colony meteor
+    public static final DeferredHolder<EntityType<?>, EntityType<com.bromax.exofall.entity.mob.colony.Scentrunner>> SCENTRUNNER = ENTITIES.register("scentrunner",
+            () -> EntityType.Builder.of(com.bromax.exofall.entity.mob.colony.Scentrunner::new, MobCategory.MONSTER)
+                    .sized(0.9F, 0.8F).eyeHeight(0.6F).clientTrackingRange(10).build("exofall:scentrunner"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.bromax.exofall.entity.mob.colony.Gatehead>> GATEHEAD = ENTITIES.register("gatehead",
+            () -> EntityType.Builder.of(com.bromax.exofall.entity.mob.colony.Gatehead::new, MobCategory.MONSTER)
+                    .sized(1.4F, 1.3F).eyeHeight(0.8F).clientTrackingRange(10).build("exofall:gatehead"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.bromax.exofall.entity.mob.colony.MortarMason>> MORTAR_MASON = ENTITIES.register("mortar_mason",
+            () -> EntityType.Builder.of(com.bromax.exofall.entity.mob.colony.MortarMason::new, MobCategory.CREATURE)
+                    .sized(1.1F, 1.0F).eyeHeight(0.7F).clientTrackingRange(10).build("exofall:mortar_mason"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.bromax.exofall.entity.mob.colony.CaskAnt>> CASK_ANT = ENTITIES.register("cask_ant",
+            () -> EntityType.Builder.of(com.bromax.exofall.entity.mob.colony.CaskAnt::new, MobCategory.CREATURE)
+                    .sized(0.9F, 1.0F).eyeHeight(0.6F).clientTrackingRange(10).build("exofall:cask_ant"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.bromax.exofall.entity.mob.colony.Trapjaw>> TRAPJAW = ENTITIES.register("trapjaw",
+            () -> EntityType.Builder.of(com.bromax.exofall.entity.mob.colony.Trapjaw::new, MobCategory.MONSTER)
+                    .sized(1.2F, 0.9F).eyeHeight(0.6F).clientTrackingRange(10).build("exofall:trapjaw"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.bromax.exofall.entity.mob.colony.Burstling>> BURSTLING = ENTITIES.register("burstling",
+            () -> EntityType.Builder.of(com.bromax.exofall.entity.mob.colony.Burstling::new, MobCategory.MONSTER)
+                    .sized(0.8F, 0.8F).eyeHeight(0.5F).clientTrackingRange(10).build("exofall:burstling"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.bromax.exofall.entity.boss.RedMarshal>> RED_MARSHAL = ENTITIES.register("red_marshal",
+            () -> EntityType.Builder.of(com.bromax.exofall.entity.boss.RedMarshal::new, MobCategory.MONSTER)
+                    .sized(2.8F, 2.9F).eyeHeight(2.0F).clientTrackingRange(16).fireImmune().build("exofall:red_marshal"));
+
     private ModEntities() {}
 }

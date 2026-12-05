@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "exofall:threadcap"
+    },
+    {
+      "item": "exofall:sporepuff"
+    }
+  ],
+  "result": {
+    "id": "exofall:fungus_cake",
+    "count": 4
+  }
+}

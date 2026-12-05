@@ -29,6 +29,12 @@
     },
     {
       "type": "patchouli:spotlight",
+      "item": "exofall:brood_mound",
+      "text": "Colony: Trapjaws, Burstlings, Gateheads and Scentrunners.",
+      "title": "Brood Mound"
+    },
+    {
+      "type": "patchouli:spotlight",
       "item": "exofall:rotwood_hollow",
       "text": "Rainforest: Pouncers, Canopy Assassins, Twigwalkers, Bloommantises and Lantern Moths.",
       "title": "Rotwood Hollow"

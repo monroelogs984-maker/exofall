@@ -1,0 +1,19 @@
+{
+  "name": "Trapjaw",
+  "icon": "exofall:trapjaw_spawn_egg",
+  "category": "exofall:creatures/colony",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "exofall:trapjaw",
+      "scale": 0.7,
+      "text": "Dungeon ambusher."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Tell:$() its jaws open wide and click three times. Then they snap and fling you. Step out of reach.$(br2)Drops $(item)Trapjaw Spring$().",
+      "title": "Trapjaw"
+    }
+  ]
+}

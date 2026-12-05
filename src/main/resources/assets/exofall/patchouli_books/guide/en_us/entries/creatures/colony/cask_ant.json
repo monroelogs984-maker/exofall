@@ -1,0 +1,19 @@
+{
+  "name": "Cask Ant",
+  "icon": "exofall:cask_ant_spawn_egg",
+  "category": "exofall:creatures/colony",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "exofall:cask_ant",
+      "scale": 0.8,
+      "text": "A living larder."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Harmless, hangs from ceilings. Use a glass bottle on it for $(item)Cask Nectar$(); it refills in 5 minutes.$(br2)A $(l:pets/pets)pet parent$(/l).",
+      "title": "Cask Ant"
+    }
+  ]
+}

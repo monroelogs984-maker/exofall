@@ -22,7 +22,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "The other three sigils are crafted from $(thing)4 fragments$(). Fragments drop from every $(l:creatures/swamp/glasswing)Glasswing$(/l), $(l:creatures/hive/stinger)Stinger$(/l) and $(l:creatures/rainforest/bloommantis)Bloommantis$(/l) you kill, and from Warren chests.",
+      "text": "The other four sigils are crafted from $(thing)4 fragments$(). Fragments drop from every $(l:creatures/swamp/glasswing)Glasswing$(/l), $(l:creatures/hive/stinger)Stinger$(/l) and $(l:creatures/rainforest/bloommantis)Bloommantis$(/l) and $(l:creatures/colony/gatehead)Gatehead$(/l) you kill, and from Warren chests.",
       "title": "Sigil Fragments"
     },
     {
@@ -36,6 +36,10 @@
     {
       "type": "patchouli:crafting",
       "recipe": "exofall:rainforest_sigil"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exofall:colony_sigil"
     }
   ]
 }

@@ -120,6 +120,33 @@
           }
         ]
       }
+    },
+    "marchplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "equipment": {
+                "head": {
+                  "items": "exofall:marchplate_helmet"
+                },
+                "chest": {
+                  "items": "exofall:marchplate_chestplate"
+                },
+                "legs": {
+                  "items": "exofall:marchplate_leggings"
+                },
+                "feet": {
+                  "items": "exofall:marchplate_boots"
+                }
+              }
+            }
+          }
+        ]
+      }
     }
   },
   "parent": "exofall:armour",
@@ -128,7 +155,8 @@
       "mireweave",
       "crystallized_honey",
       "reinforced_carapace",
-      "ancientstone"
+      "ancientstone",
+      "marchplate"
     ]
   ]
 }

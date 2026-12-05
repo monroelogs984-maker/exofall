@@ -25,6 +25,10 @@ public final class ModEffects {
                     .addAttributeModifier(Attributes.MOVEMENT_SPEED, Exofall.id("effect.sandbound"), -0.10,
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
+    /** Colony scent: soldier ants hunt you from far off. Washed off by water. Effect logic in entity/mob/colony/Scent. */
+    public static final DeferredHolder<MobEffect, MobEffect> SCENTED = EFFECTS.register("scented",
+            () -> new MobEffect(MobEffectCategory.HARMFUL, 0xFF7A20) {});
+
     /** Bleed damage: ignores the post-hit immunity window (so it never eats the next sword hit), no knockback. */
     public static final ResourceKey<DamageType> BLEED_DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE, Exofall.id("bleed"));
 

@@ -2,7 +2,7 @@
   "name": "Baubles",
   "icon": "exofall:divebell_locket",
   "category": "exofall:gear",
-  "sortnum": 7,
+  "sortnum": 8,
   "pages": [
     {
       "type": "patchouli:text",
@@ -68,6 +68,16 @@
     {
       "type": "exofall:shellrock",
       "recipe": "exofall:shellrock/stinger_fang_ring"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exofall:mute_gland",
+      "text": "Necklace. Colony scent fades far faster, and mobs notice you from less far.",
+      "title": "Mute Gland"
+    },
+    {
+      "type": "exofall:shellrock",
+      "recipe": "exofall:shellrock/mute_gland"
     }
   ]
 }

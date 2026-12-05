@@ -19,7 +19,7 @@ import net.neoforged.neoforge.common.Tags;
 
 /** Exofall's legendary boss weapons. Each kind has one on-hit effect; lifesteal lives in {@link WeaponEvents}. */
 public class ExofallWeaponItem extends SwordItem {
-    public enum Kind { QUADBLADE, GRANDHAMMER, SCYTHE, LONGSWORD }
+    public enum Kind { QUADBLADE, GRANDHAMMER, SCYTHE, LONGSWORD, PINCER }
 
     // perk values (launch, lifesteal, Sandbound time) are in the config: config/ExofallConfig "gear.weapons"
 
@@ -37,7 +37,7 @@ public class ExofallWeaponItem extends SwordItem {
                 case QUADBLADE -> target.addEffect(new MobEffectInstance(ModEffects.SANDBOUND, com.bromax.exofall.config.ExofallConfig.QUADBLADE_SLOW_TICKS.get(), 0), attacker);
                 case LONGSWORD -> BleedingEffect.addStack(target, attacker);
                 case SCYTHE -> launch(target, attacker);
-                case GRANDHAMMER -> { }
+                case GRANDHAMMER, PINCER -> { }
             }
         }
         return super.hurtEnemy(stack, target, attacker);
@@ -54,6 +54,43 @@ public class ExofallWeaponItem extends SwordItem {
         target.setDeltaMovement(v.x, Math.max(v.y, speed), v.z);
         target.hasImpulse = true;
         target.hurtMarked = true;
+    }
+
+    // ---- Trapjaw Pincer: hold use for 0.75 s, release to snap yourself backward
+
+    private static final int CHARGE = 15;
+
+    @Override
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(net.minecraft.world.level.Level level, Player player, net.minecraft.world.InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (kind != Kind.PINCER || player.getCooldowns().isOnCooldown(this)) return net.minecraft.world.InteractionResultHolder.pass(stack);
+        player.startUsingItem(hand);
+        player.playSound(net.minecraft.sounds.SoundEvents.CROSSBOW_LOADING_START.value(), 1.0f, 0.7f);
+        return net.minecraft.world.InteractionResultHolder.consume(stack);
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack, LivingEntity user) {
+        return kind == Kind.PINCER ? 72000 : super.getUseDuration(stack, user);
+    }
+
+    @Override
+    public net.minecraft.world.item.UseAnim getUseAnimation(ItemStack stack) {
+        return kind == Kind.PINCER ? net.minecraft.world.item.UseAnim.BOW : super.getUseAnimation(stack);
+    }
+
+    @Override
+    public void releaseUsing(ItemStack stack, net.minecraft.world.level.Level level, LivingEntity user, int left) {
+        if (kind != Kind.PINCER || !(user instanceof Player p) || getUseDuration(stack, user) - left < CHARGE) return;
+        double power = com.bromax.exofall.config.ExofallConfig.PINCER_LEAP.get();
+        Vec3 look = p.getLookAngle();
+        Vec3 flat = new Vec3(look.x, 0, look.z).normalize();
+        p.setDeltaMovement(-flat.x * power, 0.55, -flat.z * power);
+        p.hasImpulse = true;
+        p.hurtMarked = true;
+        p.fallDistance = 0;
+        p.getCooldowns().addCooldown(this, com.bromax.exofall.config.ExofallConfig.PINCER_COOLDOWN.get());
+        level.playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.ANVIL_LAND, net.minecraft.sounds.SoundSource.PLAYERS, 0.7f, 1.9f);
     }
 
     @Override
@@ -73,6 +110,7 @@ public class ExofallWeaponItem extends SwordItem {
             case GRANDHAMMER -> "royal_grandhammer";
             case SCYTHE -> "glasswing_scythe";
             case LONGSWORD -> "serrated_longsword";
+            case PINCER -> "trapjaw_pincer";
         };
     }
 }

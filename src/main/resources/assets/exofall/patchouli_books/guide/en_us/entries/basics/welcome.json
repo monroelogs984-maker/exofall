@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Huge meteors have fallen across the world. Each one is a sealed shell with a living world inside: alien plants, alien woods and swarms of giant bugs. There are four kinds: $(l:meteors/swamp)Swamp$(/l), $(l:meteors/hive)Hive$(/l), $(l:meteors/desert)Desert$(/l) and $(l:meteors/rainforest)Rainforest$(/l).",
+      "text": "Huge meteors have fallen across the world. Each one is a sealed shell with a living world inside: alien plants, alien woods and swarms of giant bugs. There are five kinds: $(l:meteors/swamp)Swamp$(/l), $(l:meteors/hive)Hive$(/l), $(l:meteors/desert)Desert$(/l), $(l:meteors/rainforest)Rainforest$(/l) and $(l:meteors/colony)Colony$(/l).",
       "title": "Welcome"
     },
     {
