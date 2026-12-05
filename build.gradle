@@ -20,7 +20,13 @@ runs {
         systemProperty 'neoforge.logging.console.level', 'info'
         modSource project.sourceSets.main
     }
-    client {}
+    client {
+        // CurseForge art capture: ./gradlew runClient -PexofallShowcase [-PexofallShowcaseOnly=<shot name part>]
+        if (project.hasProperty('exofallShowcase')) {
+            systemProperty 'exofall.showcase', 'true'
+            if (project.hasProperty('exofallShowcaseOnly')) systemProperty 'exofall.showcase.only', project.property('exofallShowcaseOnly')
+        }
+    }
     server {}
 }
 

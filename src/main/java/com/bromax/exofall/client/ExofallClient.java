@@ -12,6 +12,11 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 @EventBusSubscriber(modid = Exofall.MOD_ID, value = Dist.CLIENT)
 public final class ExofallClient {
+    @SubscribeEvent
+    public static void setup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+        com.bromax.exofall.client.showcase.Showcase.register();   // dev-only, needs -Dexofall.showcase
+    }
+
     /** Logs how many quads each legendary weapon bakes to, in hand and in the GUI (0 = invisible model). */
     @SubscribeEvent
     public static void checkWeaponModels(net.neoforged.neoforge.client.event.ModelEvent.BakingCompleted event) {
