@@ -376,6 +376,7 @@ public final class Showcase {
         casts.put(MeteorStyle.RAINFOREST, List.of(new Cast(ModEntities.BLOOMMANTIS.get(), 7, -2.5, 0), new Cast(ModEntities.POUNCER.get(), 9, 2.5, 0),
                 new Cast(ModEntities.TWIGWALKER.get(), 12, -4, 0), new Cast(ModEntities.LANTERN_MOTH.get(), 8, 0.5, 2.5f), new Cast(ModEntities.LANTERN_MOTH.get(), 10, -1, 3.2f),
                 new Cast(ModEntities.LEAFCUTTER.get(), 6, 2, 0), new Cast(ModEntities.LEAFCUTTER.get(), 6.6, 2.8, 0)));
+        casts.put(MeteorStyle.COLONY, List.of());
         for (MeteorStyle st : MeteorStyle.values()) {
             shots.add(new Shot("interior_" + st.getSerializedName(), c -> {
                 MeteorPiece m = c.meteors.get(st);

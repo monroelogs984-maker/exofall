@@ -9,12 +9,13 @@ import net.minecraft.util.StringRepresentable;
 
 import java.util.function.Supplier;
 
-/** The four meteor kinds. Each owns an interior generator; shell and biome handling are shared. */
+/** The meteor kinds. Each owns an interior generator; shell and biome handling are shared. */
 public enum MeteorStyle implements StringRepresentable {
     SWAMP("swamp", SwampInterior::new),
     HIVE("hive", HiveInterior::new),
     DESERT("desert", DesertInterior::new),
-    RAINFOREST("rainforest", RainforestInterior::new);
+    RAINFOREST("rainforest", RainforestInterior::new),
+    COLONY("colony", com.bromax.exofall.world.interior.ColonyInterior::new);
 
     public static final Codec<MeteorStyle> CODEC = StringRepresentable.fromEnum(MeteorStyle::values);
 

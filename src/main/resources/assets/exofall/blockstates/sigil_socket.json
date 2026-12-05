@@ -59,6 +59,21 @@
     "facing=west,kind=rainforest": {
       "model": "exofall:block/sigil_socket",
       "y": 270
+    },
+    "facing=north,kind=colony": {
+      "model": "exofall:block/sigil_socket"
+    },
+    "facing=east,kind=colony": {
+      "model": "exofall:block/sigil_socket",
+      "y": 90
+    },
+    "facing=south,kind=colony": {
+      "model": "exofall:block/sigil_socket",
+      "y": 180
+    },
+    "facing=west,kind=colony": {
+      "model": "exofall:block/sigil_socket",
+      "y": 270
     }
   }
 }

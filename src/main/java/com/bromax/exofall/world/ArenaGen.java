@@ -149,6 +149,7 @@ public final class ArenaGen {
             case HIVE -> s(Blocks.HONEYCOMB_BLOCK);
             case DESERT -> s(Blocks.SAND);
             case RAINFOREST -> s(Blocks.MOSS_BLOCK);
+            case COLONY -> s(Blocks.PACKED_MUD);
         };
     }
 
@@ -170,6 +171,11 @@ public final class ArenaGen {
             case DESERT -> {
                 if (dy == -1 && r >= 12.5 && r < 14) return s(ModBlocks.POLISHED_CHITINSTONE.get());
                 if (dy >= -2) return m.noiseB(x * 0.12, 4.4, z * 0.12) > 0.3 ? s(Blocks.RED_SAND) : s(Blocks.SAND);
+                return s(ModBlocks.CHITINSTONE_BRICKS.get());
+            }
+            case COLONY -> {
+                if (dy == -1 && r >= 12.5 && r < 14) return s(Blocks.BROWN_TERRACOTTA);
+                if (dy == -1) return m.noiseB(x * 0.12, 4.4, z * 0.12) > 0.3 ? s(Blocks.TERRACOTTA) : s(Blocks.PACKED_MUD);
                 return s(ModBlocks.CHITINSTONE_BRICKS.get());
             }
             default -> {
@@ -207,6 +213,12 @@ public final class ArenaGen {
                 if (dy <= 5 && p <= 1.3 * 1.3) return s(Blocks.BONE_BLOCK);
                 if (dy == 6 && p <= 2.3 * 2.3) return s(Blocks.BONE_BLOCK);
             }
+            case COLONY -> {
+                double p = ringPillar(dx, dz, 6, 10.5, 0);
+                if (dy <= 2 && p <= 2.0 * 2.0) return s(Blocks.TERRACOTTA);
+                if (dy <= 6 && p <= 1.1 * 1.1) return s(dy % 3 == 2 ? Blocks.BROWN_TERRACOTTA : Blocks.TERRACOTTA);
+                if (underRoof && m.hash(x, y, z, 83) < 0.06) return s(ModBlocks.ROOTLACE.get());
+            }
             case RAINFOREST -> {
                 double p = ringPillar(dx, dz, 5, 10, 18);
                 if (dy <= 8 && p <= 1.0) return ModBlocks.VEILPINE.log.get().defaultBlockState();
@@ -239,6 +251,7 @@ public final class ArenaGen {
             case HIVE -> h < 0.35 ? s(Blocks.HONEYCOMB_BLOCK) : s(ModBlocks.CHITINSTONE_BRICKS.get());
             case DESERT -> dy % 4 == 0 ? s(ModBlocks.POLISHED_CHITINSTONE.get()) : s(ModBlocks.CHITINSTONE_BRICKS.get());
             case RAINFOREST -> h < 0.25 ? s(Blocks.MOSSY_STONE_BRICKS) : s(ModBlocks.CHITINSTONE_BRICKS.get());
+            case COLONY -> h < 0.3 ? s(Blocks.TERRACOTTA) : h < 0.45 ? s(Blocks.BROWN_TERRACOTTA) : s(ModBlocks.CHITINSTONE_BRICKS.get());
         };
     }
 
@@ -248,6 +261,7 @@ public final class ArenaGen {
             case HIVE -> s(Blocks.SHROOMLIGHT);
             case DESERT -> s(Blocks.OCHRE_FROGLIGHT);
             case RAINFOREST -> s(Blocks.PEARLESCENT_FROGLIGHT);
+            case COLONY -> s(Blocks.SHROOMLIGHT);
         };
     }
 

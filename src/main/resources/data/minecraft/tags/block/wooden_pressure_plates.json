@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "exofall:capwood_pressure_plate",
     "exofall:combwood_pressure_plate",
     "exofall:ribwood_pressure_plate",
     "exofall:stiltreed_pressure_plate",

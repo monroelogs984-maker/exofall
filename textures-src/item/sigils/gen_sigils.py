@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes and builds the four meteor sigils and three sigil fragments (16x16 items).
+"""Writes and builds the meteor sigils and sigil fragments (16x16 items).
 
 One shared tablet (cool violet meteor stone, raised rim) with a glowing emblem per meteor:
 swamp = water drop, hive = comb cell, desert = venom fangs, rainforest = mantis blade.
@@ -38,6 +38,7 @@ EMBLEMS = {
     'swamp': ('#5ad8c0', ['...E...', '...E...', '..EEE..', '.EEEEE.', '.EE.EEE', '.EEEEE.', '..EEE..']),
     'hive': ('#ffc040', ['..EEE..', '.E...E.', 'E..E..E', 'E.EEE.E', 'E..E..E', '.E...E.', '..EEE..']),
     'desert': ('#ff6a3a', ['E.....E', 'E.....E', 'EE...EE', '.EE.EE.', '..E.E..', '.......', '...E...']),
+    'colony': ('#ff5c48', ['E.....E', '.E...E.', '..EEE..', '.EEEEE.', '.E.E.E.', '..EEE..', '.E...E.']),
     'rainforest': ('#9ae04a', ['....EEE', '...EEEE', '..EEEE.', '.EEEE..', '.EEE...', 'EE.....', 'E......']),
 }
 

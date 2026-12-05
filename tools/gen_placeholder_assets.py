@@ -65,6 +65,7 @@ wood("stiltreed", "mangrove", "azalea_leaves")
 wood("combwood", "acacia")
 wood("ribwood", "birch")
 wood("veilpine", "warped", "spruce_leaves", stem=True)
+wood("capwood", "crimson", "cherry_leaves", stem=True)
 
 CLONES.update({
     "shellrock": ("obsidian", None),
@@ -90,18 +91,20 @@ CROSS = {
     "weepvine": "minecraft:block/twisting_vines_plant", "nectar_bell": "minecraft:block/lily_of_the_valley",
     "waxcap": "minecraft:block/brown_mushroom", "dunespine": "minecraft:block/crimson_fungus",
     "nightbloom": "minecraft:block/blue_orchid", "rattlegrass": "minecraft:block/dead_bush",
-    "mistcap": "minecraft:block/warped_fungus", "glowmoss_curtain": "minecraft:block/cave_vines_plant_lit",
+    "mistcap": "minecraft:block/warped_fungus", "rootlace": "minecraft:block/hanging_roots",
+    "sporepuff": "minecraft:block/brown_mushroom", "threadcap": "minecraft:block/red_mushroom",
+    "capwood_sapling": "minecraft:block/cherry_sapling", "glowmoss_curtain": "minecraft:block/cave_vines_plant_lit",
     "stiltreed_sapling": "minecraft:block/mangrove_propagule", "combwood_sapling": "minecraft:block/acacia_sapling",
     "ribwood_sapling": "minecraft:block/birch_sapling", "veilpine_sapling": "minecraft:block/spruce_sapling",
 }
-SAPLINGS = ["stiltreed_sapling", "combwood_sapling", "ribwood_sapling", "veilpine_sapling"]
+SAPLINGS = ["stiltreed_sapling", "combwood_sapling", "ribwood_sapling", "veilpine_sapling", "capwood_sapling"]
 # extra loot: (block, item, chance) rolled on top of the normal drop, not with shears/silk touch
-EXTRA_DROPS = {"stiltreed_leaves": ("stiltreed_sapling", 0.05), "veilpine_leaves": ("veilpine_sapling", 0.05),
+EXTRA_DROPS = {"stiltreed_leaves": ("stiltreed_sapling", 0.05), "veilpine_leaves": ("veilpine_sapling", 0.05), "capwood_leaves": ("capwood_sapling", 0.05),
                "nectar_bell": ("combwood_sapling", 0.08), "rattlegrass": ("ribwood_sapling", 0.08)}
 DOUBLE = {"sapcane": ("minecraft:block/tall_seagrass_bottom", "minecraft:block/tall_seagrass_top"),
           "umbrella_fern": ("minecraft:block/lilac_bottom", "minecraft:block/lilac_top")}
 PADS = {"bladderpad": "minecraft:block/big_dripleaf_top", "driftmoss": "minecraft:block/moss_block"}
-CLIMBABLE = ["weepvine", "glowmoss_curtain"]
+CLIMBABLE = ["weepvine", "glowmoss_curtain", "rootlace"]
 
 IDMAP = {f"minecraft:{v}": f"{NS}:{k}" for k, (v, _) in CLONES.items()}
 IDMAP.update(LOG_TAGS)
@@ -289,7 +292,7 @@ for src in ("chitinstone", "polished_chitinstone", "chitinstone_bricks"):
           "ingredient": {"item": f"{NS}:{src}"}, "result": {"id": f"{NS}:chitinstone_pillar", "count": 1}})
 
 # ---------------------------------------------------------------- boats
-BOAT_SRC = {"stiltreed": "mangrove", "combwood": "acacia", "ribwood": "birch", "veilpine": "oak"}
+BOAT_SRC = {"stiltreed": "mangrove", "combwood": "acacia", "ribwood": "birch", "veilpine": "oak", "capwood": "cherry"}
 for w, v in BOAT_SRC.items():
     for chest in (False, True):
         iid = f"{w}_chest_boat" if chest else f"{w}_boat"

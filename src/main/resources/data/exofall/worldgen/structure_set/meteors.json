@@ -15,6 +15,10 @@
     {
       "structure": "exofall:rainforest_meteor",
       "weight": 1
+    },
+    {
+      "structure": "exofall:colony_meteor",
+      "weight": 1
     }
   ],
   "placement": {

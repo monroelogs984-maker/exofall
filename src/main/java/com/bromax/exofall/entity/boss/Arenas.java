@@ -21,12 +21,14 @@ import org.jetbrains.annotations.Nullable;
 
 /** Sigil socket logic: opening the seal and waking the boss. */
 public final class Arenas {
+    @Nullable
     public static EntityType<? extends ExofallBoss> bossFor(MeteorStyle style) {
         return switch (style) {
             case SWAMP -> ModEntities.TERROR_OF_THE_BOG.get();
             case HIVE -> ModEntities.WAXEN_QUEEN.get();
             case DESERT -> ModEntities.DOZEN_LEGGED_WRATH.get();
             case RAINFOREST -> ModEntities.APEX_MANTIS.get();
+            case COLONY -> null; // the Red Marshal is not built yet
         };
     }
 
@@ -42,7 +44,8 @@ public final class Arenas {
             if (player != null) player.displayClientMessage(Component.translatable("block.exofall.sigil_socket.awake"), true);
             return false;
         }
-        ExofallBoss boss = bossFor(kind).create(level);
+        EntityType<? extends ExofallBoss> type = bossFor(kind);
+        ExofallBoss boss = type == null ? null : type.create(level);
         if (boss == null) return false;
         float yaw = door.toYRot();
         boss.moveTo(centre.getX() + 0.5, centre.getY(), centre.getZ() + 0.5, yaw, 0);

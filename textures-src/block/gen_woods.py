@@ -73,6 +73,9 @@ def bark(w, seed):
                 ry = y % 4
                 v = [7.8, 6.4, 5.0, 2.0][ry] + (n2.at(x / 2.0, y / 2.0) - 0.5) * 1.6
                 if (x == 4 or x == 11) and ry in (1, 2) and n1.at(x, y / 3.0) > 0.5: v = 3.0
+            elif w == "capwood":   # soft vertical fibres with a few pale flecks
+                v = 5.4 + (n1.at(x * 2.2, y / 7.0) - 0.5) * 4.2 + (0.8 if x % 5 == 2 else -0.8 if x % 5 == 4 else 0)
+                if n2.at(x / 1.3, y / 1.3) > 0.8: v += 2.0
             else:  # veilpine: tall irregular bark scales between broken vertical fissures
                 edges = [0, 3, 7, 12, 16]
                 c = max(i for i in range(4) if edges[i] <= x)
@@ -159,6 +162,14 @@ def leaves(w, seed):
                 g[y][x] = (lf, cl(v + 1.2))
                 g[y][(x - d) % 16] = (lf, cl(v - 1.0))
                 if k < 4: g[y][(x + d) % 16] = (lf, cl(v - 0.4))
+    elif w == "capwood":
+        # cap flesh: solid rust skin, mottled, with raised cream warts
+        for y in range(N):
+            for x in range(N):
+                g[y][x] = (lf, cl(3.4 + (mass.at(x / 2.0, y / 2.0) - 0.5) * 4.0 + (0.5 if r.random() < 0.12 else 0)))
+        for (wx, wy) in ((2, 3), (9, 1), (13, 7), (5, 9), (11, 13), (1, 13)):
+            for (ox, oy, i) in ((0, 0, 5), (1, 0, 4), (0, 1, 4), (1, 1, 2)):
+                g[(wy + oy) % 16][(wx + ox) % 16] = ("capwood_bark", i + 4)
     else:
         # veilpine: dense sprays of short needles, a few lichen glints
         for y in range(N):
@@ -244,8 +255,8 @@ def door_item(w, top, bot):
     g[0][3] = g[0][12] = g[15][3] = g[15][12] = None
     return g
 
-WOODS = ["stiltreed", "combwood", "ribwood", "veilpine"]
-LEAVES = {"stiltreed", "veilpine"}
+WOODS = ["stiltreed", "combwood", "ribwood", "veilpine", "capwood"]
+LEAVES = {"stiltreed", "veilpine", "capwood"}
 
 if __name__ == "__main__":
     for k, w in enumerate(WOODS):
@@ -254,6 +265,7 @@ if __name__ == "__main__":
         if w == "veilpine": rs["lichen"] = 4
         rl = dict(rs)
         if w in LEAVES: rl[f"{w}_leaf"] = S; rl["lichen"] = 4
+        if w == "capwood": rs["capwood_bark"] = S
         write_px_multi(os.path.join(HERE, f"{w}_planks.px"), f"{w} planks", rs, planks(w, seed))
         write_px_multi(os.path.join(HERE, f"{w}_log.px"), f"{w} bark", rs, bark(w, seed + 1))
         write_px_multi(os.path.join(HERE, f"{w}_log_top.px"), f"{w} log top", rs, log_top(w, seed + 2))

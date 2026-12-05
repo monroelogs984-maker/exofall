@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "exofall:capwood_stairs",
     "exofall:combwood_stairs",
     "exofall:ribwood_stairs",
     "exofall:stiltreed_stairs",

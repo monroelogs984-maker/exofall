@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "#exofall:capwood_logs",
     "#exofall:combwood_logs",
     "#exofall:ribwood_logs",
     "#exofall:stiltreed_logs",

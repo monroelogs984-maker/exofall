@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "exofall:block/capwood_planks",
+    "side": "exofall:block/capwood_planks",
+    "top": "exofall:block/capwood_planks"
+  }
+}

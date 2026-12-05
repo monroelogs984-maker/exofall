@@ -415,3 +415,18 @@ through that armour) and bosses died in ~25 s with heavy hits worth ~5% health.
 - Armour (my numbers): Carapace toughness 4 -> 3.5/piece, Ancientstone 24 armour/6 toughness -> 22/4 per piece
   (armour above 20 + toughness 24 made it take ~20% of every mob hit). Still above netherite ("9/10-damage-sword tier").
 - Pets: wild stats are late-game now, so tamed multipliers dropped to x1.5 health / x1.0 damage; pet heal 4.
+
+## Colony meteor (1.2.0, pitch locked 2026-12-05, Glenn: "make it")
+Fifth meteor, `exofall:colony_meteor`. Hook: **scent trails** (a scout marks you and runs for help; kill it, wash the
+scent off, or ambush the soldiers).
+- Mobs: Scentrunner (scout), Gatehead (shield-headed soldier), Mortar Mason (neutral, walls paths), Cask Ant (passive,
+  hanging, nectar), dungeon: Trapjaw (click tell, snaps and flings), Burstling (swells, bursts into resin).
+- Boss: the Red Marshal (mandible sweep, marching columns on lit pheromone lines, enraged burrow at your scent).
+- Gear: Marchplate armour (more damage with pets/players near), Trapjaw Pincer (charge to snap backward), Mute Gland
+  bauble (scent fades fast). Pets: Cask Ant (carries items) + Gatehead (defender).
+- Order: 1 structure+blocks, 2 mobs+scent, 3 boss+arena, 4 dungeon, 5 gear/pets/guide/balance.
+
+**Step 1 done:** ColonyInterior (hollow clay spires, Capwood fungi, Glowmarl gardens, Rootlace), Capwood wood set,
+Rootlace / Sporepuff (slows tramplers) / Threadcap, Brood Mound nest, arena + Warren palettes, colony sigil items.
+Dungeon walk check PASS. Stand-ins: Brood Mounds spawn Leafcutters until step 2; no natural spawns; the sigil socket
+does nothing until the boss exists.

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "exofall:capwood_fence",
     "exofall:combwood_fence",
     "exofall:ribwood_fence",
     "exofall:stiltreed_fence",

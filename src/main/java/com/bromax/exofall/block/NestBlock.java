@@ -78,6 +78,7 @@ public class NestBlock extends BaseEntityBlock {
             case HIVE -> ParticleTypes.DRIPPING_HONEY;
             case DESERT -> ParticleTypes.WHITE_ASH;
             case RAINFOREST -> ParticleTypes.SPORE_BLOSSOM_AIR;
+            case COLONY -> ParticleTypes.WHITE_ASH;
         };
         double x = pos.getX() + r.nextDouble(), y = pos.getY() + (style == MeteorStyle.HIVE ? 0.05 : 0.6 + r.nextDouble() * 0.5),
                 z = pos.getZ() + r.nextDouble();

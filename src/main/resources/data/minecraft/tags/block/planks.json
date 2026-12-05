@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "exofall:capwood_planks",
     "exofall:combwood_planks",
     "exofall:ribwood_planks",
     "exofall:stiltreed_planks",

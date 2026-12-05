@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "exofall:capwood_boat",
     "exofall:combwood_boat",
     "exofall:ribwood_boat",
     "exofall:stiltreed_boat",

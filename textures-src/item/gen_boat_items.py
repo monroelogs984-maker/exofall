@@ -52,7 +52,7 @@ def cells(w, art):
         g.append(out)
     return g
 
-for w in ("stiltreed", "combwood", "ribwood", "veilpine"):
+for w in ("stiltreed", "combwood", "ribwood", "veilpine", "capwood"):
     rs = {f"{w}_bark": 10, f"{w}_inner": 10}
     write_px_multi(os.path.join(HERE, f"{w}_boat.px"), f"{w} boat item", rs, cells(w, BOAT))
     write_px_multi(os.path.join(HERE, f"{w}_chest_boat.px"), f"{w} chest boat item", rs, cells(w, CHEST))

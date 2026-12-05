@@ -10,7 +10,8 @@ public enum BoatWood {
     STILTREED("stiltreed", () -> ModItems.BOATS.get("stiltreed_boat").get(), () -> ModItems.BOATS.get("stiltreed_chest_boat").get()),
     COMBWOOD("combwood", () -> ModItems.BOATS.get("combwood_boat").get(), () -> ModItems.BOATS.get("combwood_chest_boat").get()),
     RIBWOOD("ribwood", () -> ModItems.BOATS.get("ribwood_boat").get(), () -> ModItems.BOATS.get("ribwood_chest_boat").get()),
-    VEILPINE("veilpine", () -> ModItems.BOATS.get("veilpine_boat").get(), () -> ModItems.BOATS.get("veilpine_chest_boat").get());
+    VEILPINE("veilpine", () -> ModItems.BOATS.get("veilpine_boat").get(), () -> ModItems.BOATS.get("veilpine_chest_boat").get()),
+    CAPWOOD("capwood", () -> ModItems.BOATS.get("capwood_boat").get(), () -> ModItems.BOATS.get("capwood_chest_boat").get());
 
     public final String name;
     private final Supplier<Item> boat, chestBoat;

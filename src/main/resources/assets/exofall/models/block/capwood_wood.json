@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "exofall:block/capwood_log",
+    "side": "exofall:block/capwood_log"
+  }
+}

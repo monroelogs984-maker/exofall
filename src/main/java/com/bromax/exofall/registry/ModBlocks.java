@@ -80,6 +80,8 @@ public final class ModBlocks {
                 Properties.ofFullCopy(Blocks.SANDSTONE).strength(4.0F, 6.0F).sound(SoundType.SAND).mapColor(MapColor.SAND))));
         NESTS.put(com.bromax.exofall.world.MeteorStyle.RAINFOREST, BLOCKS.register("rotwood_hollow", () -> new NestBlock(com.bromax.exofall.world.MeteorStyle.RAINFOREST,
                 Properties.ofFullCopy(Blocks.STRIPPED_MANGROVE_WOOD).strength(4.0F, 6.0F).sound(SoundType.NETHER_WOOD).mapColor(MapColor.TERRACOTTA_GREEN))));
+        NESTS.put(com.bromax.exofall.world.MeteorStyle.COLONY, BLOCKS.register("brood_mound", () -> new NestBlock(com.bromax.exofall.world.MeteorStyle.COLONY,
+                Properties.ofFullCopy(Blocks.PACKED_MUD).strength(4.0F, 6.0F).sound(SoundType.MUD).mapColor(MapColor.TERRACOTTA_ORANGE))));
     }
 
     // ---- boss arenas ----
@@ -100,7 +102,8 @@ public final class ModBlocks {
     public static final WoodSet COMBWOOD = new WoodSet(BLOCKS, "combwood", Blocks.ACACIA_PLANKS, false);
     public static final WoodSet RIBWOOD = new WoodSet(BLOCKS, "ribwood", Blocks.BIRCH_PLANKS, false);
     public static final WoodSet VEILPINE = new WoodSet(BLOCKS, "veilpine", Blocks.WARPED_PLANKS, true);
-    public static final List<WoodSet> WOODS = List.of(STILTREED, COMBWOOD, RIBWOOD, VEILPINE);
+    public static final WoodSet CAPWOOD = new WoodSet(BLOCKS, "capwood", Blocks.CRIMSON_PLANKS, true);
+    public static final List<WoodSet> WOODS = List.of(STILTREED, COMBWOOD, RIBWOOD, VEILPINE, CAPWOOD);
 
     // ---- plants ----
 
@@ -146,12 +149,21 @@ public final class ModBlocks {
     public static final DeferredBlock<HangingPlantBlock> GLOWMOSS_CURTAIN = BLOCKS.register("glowmoss_curtain",
             () -> new HangingPlantBlock(plant(MapColor.COLOR_CYAN).lightLevel(s -> 7).sound(SoundType.MOSS_CARPET), true));
 
+    // Colony
+    public static final DeferredBlock<HangingPlantBlock> ROOTLACE = BLOCKS.register("rootlace",
+            () -> new HangingPlantBlock(plant(MapColor.COLOR_BROWN).sound(SoundType.HANGING_ROOTS), true));
+    public static final DeferredBlock<PuffballBlock> SPOREPUFF = BLOCKS.register("sporepuff",
+            () -> new PuffballBlock(plant(MapColor.TERRACOTTA_WHITE).sound(SoundType.FUNGUS)));
+    public static final DeferredBlock<AlienPlantBlock> THREADCAP = BLOCKS.register("threadcap",
+            () -> new AlienPlantBlock(plant(MapColor.COLOR_ORANGE).lightLevel(s -> 8).sound(SoundType.FUNGUS)));
+
     // Saplings (only grow on meteor soil)
     public static final DeferredBlock<AlienSaplingBlock> STILTREED_SAPLING = sapling("stiltreed_sapling", AlienSaplingBlock.Species.STILTREED);
     public static final DeferredBlock<AlienSaplingBlock> COMBWOOD_SAPLING = sapling("combwood_sapling", AlienSaplingBlock.Species.COMBWOOD);
     public static final DeferredBlock<AlienSaplingBlock> RIBWOOD_SAPLING = sapling("ribwood_sapling", AlienSaplingBlock.Species.RIBWOOD);
     public static final DeferredBlock<AlienSaplingBlock> VEILPINE_SAPLING = sapling("veilpine_sapling", AlienSaplingBlock.Species.VEILPINE);
 
+    public static final DeferredBlock<AlienSaplingBlock> CAPWOOD_SAPLING = sapling("capwood_sapling", AlienSaplingBlock.Species.CAPWOOD);
     private static DeferredBlock<AlienSaplingBlock> sapling(String id, AlienSaplingBlock.Species species) {
         return BLOCKS.register(id, () -> new AlienSaplingBlock(species, Properties.ofFullCopy(Blocks.OAK_SAPLING)));
     }
@@ -202,6 +214,8 @@ public final class ModBlocks {
         ward("ochre_froglight", () -> Blocks.OCHRE_FROGLIGHT, RotatedPillarBlock::new);
         ward("pearlescent_froglight", () -> Blocks.PEARLESCENT_FROGLIGHT, RotatedPillarBlock::new);
         ward("shroomlight", () -> Blocks.SHROOMLIGHT);
+        ward("terracotta", () -> Blocks.TERRACOTTA);
+        ward("brown_terracotta", () -> Blocks.BROWN_TERRACOTTA);
     }
 
     private ModBlocks() {}

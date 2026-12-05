@@ -50,6 +50,6 @@ def paint(w, chest):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     out.save(path)
 
-for w in ("stiltreed", "combwood", "ribwood", "veilpine"):
+for w in ("stiltreed", "combwood", "ribwood", "veilpine", "capwood"):
     paint(w, False)
     paint(w, True)

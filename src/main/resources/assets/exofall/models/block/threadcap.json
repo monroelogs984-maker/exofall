@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "exofall:block/threadcap"
+  },
+  "render_type": "minecraft:cutout"
+}

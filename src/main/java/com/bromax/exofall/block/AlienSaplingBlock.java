@@ -32,7 +32,7 @@ public class AlienSaplingBlock extends BushBlock implements BonemealableBlock {
     public static final IntegerProperty STAGE = BlockStateProperties.STAGE;
     private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 12, 14);
 
-    public enum Species { STILTREED, COMBWOOD, RIBWOOD, VEILPINE }
+    public enum Species { STILTREED, COMBWOOD, RIBWOOD, VEILPINE, CAPWOOD }
 
     public static final MapCodec<AlienSaplingBlock> CODEC = simpleCodec(p -> new AlienSaplingBlock(Species.STILTREED, p));
     private final Species species;
@@ -101,6 +101,7 @@ public class AlienSaplingBlock extends BushBlock implements BonemealableBlock {
             case COMBWOOD -> combwood(blocks, base, random);
             case RIBWOOD -> ribwood(blocks, base, random);
             case VEILPINE -> veilpine(blocks, base, random);
+            case CAPWOOD -> capwood(blocks, base, random);
         }
         for (BlockPos p : blocks.keySet()) {
             if (p.equals(base)) continue;
@@ -182,6 +183,19 @@ public class AlienSaplingBlock extends BushBlock implements BonemealableBlock {
                 int ry = top + (k <= 3 ? 1 : k == 4 ? 0 : -1);
                 out.put(b.offset((int) Math.round(Math.cos(c) * k), ry, (int) Math.round(Math.sin(c) * k)), log(w));
             }
+        }
+    }
+
+    /** Bare fungus stalk under a wide dome cap. Mirrors ColonyInterior. */
+    private static void capwood(Map<BlockPos, BlockState> out, BlockPos b, RandomSource r) {
+        WoodSet w = ModBlocks.CAPWOOD;
+        int top = 6 + r.nextInt(6), c = 3 + r.nextInt(2);
+        for (int y = 0; y <= top; y++) out.put(b.above(y), log(w));
+        for (int dx = -c; dx <= c; dx++) for (int dz = -c; dz <= c; dz++) {
+            int r2 = dx * dx + dz * dz;
+            if (r2 > 0 && r2 <= c * c + 1 && r2 > (c - 2) * (c - 2)) out.putIfAbsent(b.offset(dx, top, dz), leaves(w));
+            if (r2 <= c * c - 1) out.putIfAbsent(b.offset(dx, top + 1, dz), leaves(w));
+            if (r2 <= (c - 2) * (c - 2) + 1) out.putIfAbsent(b.offset(dx, top + 2, dz), leaves(w));
         }
     }
 

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "exofall:capwood_slab",
     "exofall:combwood_slab",
     "exofall:ribwood_slab",
     "exofall:stiltreed_slab",

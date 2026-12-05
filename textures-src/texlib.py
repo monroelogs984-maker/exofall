@@ -25,6 +25,10 @@ PALETTES = {
     "veilpine_bark": ["#1a2230", "#2a3546", "#3d4a5d", "#536175", "#6c7b8e", "#8796a8"],
     "veilpine_inner": ["#4e5d70", "#6a7a8e", "#8798ab", "#a5b4c4", "#c1ced9", "#dbe5ec"],
     "veilpine_leaf": ["#1c2733", "#2c3a49", "#405062", "#56687b", "#6f8294", "#8b9daf"],
+    # colony: pale fibrous fungus stalk, cream flesh, rust-red cap
+    "capwood_bark": ["#4a3a30", "#6e594a", "#947c68", "#b8a28a", "#d6c3a8", "#efe0c4"],
+    "capwood_inner": ["#4e2c20", "#6c4030", "#8a563c", "#a6704c", "#be8c62", "#d4aa7e"],
+    "capwood_leaf": ["#3a0e08", "#62180c", "#8e2a12", "#b8441c", "#d6682c", "#ec9448"],
     "lichen": ["#1f7f86", "#3fb5b0", "#7fe6d4", "#c8fff0"],
 }
 

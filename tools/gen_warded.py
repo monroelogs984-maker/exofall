@@ -26,7 +26,8 @@ WARDED = {
     "mossy_stone_bricks": "minecraft:mossy_stone_bricks", "veilpine_log": "exofall:veilpine_log",
     "veilpine_leaves": "exofall:veilpine_leaves", "verdant_froglight": "minecraft:verdant_froglight",
     "ochre_froglight": "minecraft:ochre_froglight", "pearlescent_froglight": "minecraft:pearlescent_froglight",
-    "shroomlight": "minecraft:shroomlight",
+    "shroomlight": "minecraft:shroomlight", "terracotta": "minecraft:terracotta",
+    "brown_terracotta": "minecraft:brown_terracotta",
 }
 # Vanilla sets these render types in code, so a copy needs them in its model.
 RENDER = {"honey_block": "minecraft:translucent"}

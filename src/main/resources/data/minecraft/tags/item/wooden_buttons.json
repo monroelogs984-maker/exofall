@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "exofall:capwood_button",
     "exofall:combwood_button",
     "exofall:ribwood_button",
     "exofall:stiltreed_button",

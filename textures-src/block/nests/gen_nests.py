@@ -34,6 +34,8 @@ STYLES = {
                     gradramp(4, "#140c06", "#22160c", "#332212", "#4a321c"), (255, 176, 48), "strata"),
     "rotwood_hollow": (gradramp(10, "#141a1c", "#20282a", "#2e3836", "#3e4a44", "#505c50", "#66705e", "#80886e"),
                        gradramp(4, "#05080a", "#0a1014", "#10181c", "#182226"), (110, 240, 220), "grain"),
+    "brood_mound": (gradramp(10, "#3e1a0e", "#5c2814", "#7c3a1c", "#9a5028", "#b46838", "#c8824c", "#daa064"),
+                    gradramp(4, "#120604", "#200c06", "#32160a", "#481e0e"), (244, 232, 208), "noise"),
 }
 
 def texture(name, holes, seed, top):

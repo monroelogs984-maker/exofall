@@ -126,6 +126,7 @@ public final class DungeonGen {
             case HIVE -> ModBlocks.COMBWOOD;
             case DESERT -> ModBlocks.RIBWOOD;
             case RAINFOREST -> ModBlocks.VEILPINE;
+            case COLONY -> ModBlocks.CAPWOOD;
         };
     }
 
@@ -137,6 +138,7 @@ public final class DungeonGen {
             case DESERT -> Math.floorMod(y, 4) == 0 ? s(ModBlocks.POLISHED_CHITINSTONE.get())
                     : h < 0.15 ? s(Blocks.SMOOTH_SANDSTONE) : s(ModBlocks.CHITINSTONE_BRICKS.get());
             case RAINFOREST -> h < 0.4 ? s(Blocks.MOSSY_STONE_BRICKS) : h < 0.5 ? s(Blocks.MOSSY_COBBLESTONE) : s(ModBlocks.CHITINSTONE_BRICKS.get());
+            case COLONY -> h < 0.35 ? s(Blocks.PACKED_MUD) : h < 0.6 ? s(Blocks.TERRACOTTA) : s(ModBlocks.CHITINSTONE_BRICKS.get());
         };
     }
 
@@ -152,6 +154,7 @@ public final class DungeonGen {
             case HIVE -> h < 0.6 ? s(Blocks.HONEYCOMB_BLOCK) : s(ModBlocks.CHITINSTONE_BRICKS.get());
             case DESERT -> h < 0.5 ? s(Blocks.SMOOTH_SANDSTONE) : h < 0.75 ? s(Blocks.SANDSTONE) : s(Blocks.SAND);
             case RAINFOREST -> h < 0.5 ? s(Blocks.MOSS_BLOCK) : h < 0.8 ? s(Blocks.MOSSY_COBBLESTONE) : s(Blocks.ROOTED_DIRT);
+            case COLONY -> h < 0.5 ? s(Blocks.PACKED_MUD) : h < 0.8 ? s(Blocks.TERRACOTTA) : s(Blocks.COARSE_DIRT);
         };
     }
 
@@ -161,6 +164,7 @@ public final class DungeonGen {
             case HIVE -> s(Blocks.HONEYCOMB_BLOCK);
             case DESERT -> s(Blocks.SAND);
             case RAINFOREST -> s(Blocks.MOSS_BLOCK);
+            case COLONY -> s(Blocks.PACKED_MUD);
         };
     }
 
@@ -170,6 +174,7 @@ public final class DungeonGen {
             case HIVE -> h < 0.5 ? s(Blocks.GRAVEL) : s(Blocks.HONEYCOMB_BLOCK);
             case DESERT -> h < 0.6 ? s(Blocks.SAND) : s(Blocks.GRAVEL);
             case RAINFOREST -> h < 0.5 ? s(Blocks.GRAVEL) : s(Blocks.COARSE_DIRT);
+            case COLONY -> h < 0.5 ? s(Blocks.GRAVEL) : s(Blocks.COARSE_DIRT);
         };
     }
 
