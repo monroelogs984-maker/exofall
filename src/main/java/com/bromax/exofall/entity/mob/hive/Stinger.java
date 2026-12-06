@@ -25,8 +25,8 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 /**
  * Hive soldier. Slow, heavy sting with a long, obvious wind-up: it stops, curls its abdomen
@@ -52,9 +52,9 @@ public class Stinger extends FlyingBug implements Enemy, HiveMob {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(WINDING, false);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(WINDING, false);
     }
 
     @Override

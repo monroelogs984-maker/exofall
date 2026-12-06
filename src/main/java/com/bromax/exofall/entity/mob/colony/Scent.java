@@ -13,10 +13,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.event.TickEvent;
 import org.joml.Vector3f;
 
 /**
@@ -28,23 +28,24 @@ public final class Scent {
     public static final DustParticleOptions TRAIL = new DustParticleOptions(new Vector3f(1.0f, 0.45f, 0.1f), 1.1f);
 
     public static boolean marked(LivingEntity e) {
-        return e.hasEffect(ModEffects.SCENTED);
+        return e.hasEffect(ModEffects.SCENTED.get());
     }
 
     public static void mark(LivingEntity e) {
         int ticks = ExofallConfig.SCENT_TICKS.get();
         if (BaubleEvents.wearing(e, ModItems.MUTE_GLAND.get())) ticks /= ExofallConfig.MUTE_SCENT_FACTOR.get();
-        e.addEffect(new MobEffectInstance(ModEffects.SCENTED, Math.max(20, ticks), 0, false, false, true));
+        e.addEffect(new MobEffectInstance(ModEffects.SCENTED.get(), Math.max(20, ticks), 0, false, false, true));
         e.level().playSound(null, e.blockPosition(), SoundEvents.HONEY_BLOCK_SLIDE, SoundSource.HOSTILE, 1.2f, 0.6f);
         if (e instanceof Player p) p.displayClientMessage(Component.translatable("message.exofall.scented"), true);
     }
 
     @SubscribeEvent
-    public static void tick(PlayerTickEvent.Post event) {
-        Player p = event.getEntity();
+    public static void tick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        Player p = event.player;
         if (!(p.level() instanceof ServerLevel level) || !marked(p)) return;
         if (p.isInWater()) {
-            p.removeEffect(ModEffects.SCENTED);
+            p.removeEffect(ModEffects.SCENTED.get());
             level.sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH, p.getX(), p.getY() + 0.6, p.getZ(), 30, 0.4, 0.4, 0.4, 0.1);
             level.playSound(null, p.blockPosition(), SoundEvents.BUCKET_EMPTY, SoundSource.PLAYERS, 0.7f, 1.4f);
             p.displayClientMessage(Component.translatable("message.exofall.scent_washed"), true);

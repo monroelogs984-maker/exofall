@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "exofall:chitinstone"
+  },
+  "result": "exofall:chitinstone_brick_stairs",
+  "count": 1
+}

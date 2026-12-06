@@ -22,7 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.minecraftforge.event.TickEvent;
 
 /** /exofall colonytest: the six ants, the scent trail and the Red Marshal, ticked by hand on a pad 60 blocks up. */
 public final class ColonySelfTest {
@@ -73,18 +73,18 @@ public final class ColonySelfTest {
             fp.removeAllEffects();
 
             Scent.mark(fp);
-            int plain = fp.getEffect(ModEffects.SCENTED).getDuration();
+            int plain = fp.getEffect(ModEffects.SCENTED.get()).getDuration();
             level.setBlockAndUpdate(o.above(), Blocks.WATER.defaultBlockState());
             place(fp, o, 0, 0);
             fp.refreshFluids();
-            Scent.tick(new PlayerTickEvent.Post(fp));
+            Scent.tick(new net.minecraftforge.event.TickEvent.PlayerTickEvent(net.minecraftforge.event.TickEvent.Phase.END, fp));
             boolean washed = !Scent.marked(fp);
             level.setBlockAndUpdate(o.above(), Blocks.AIR.defaultBlockState());
             fp.refreshFluids();
             BaubleSelfTest.TestPlayer wearer = new BaubleSelfTest.TestPlayer(level);   // fresh: nothing in its slots yet
             BaubleSelfTest.wearNecklace(wearer, ModItems.MUTE_GLAND.get());
             Scent.mark(wearer);
-            var mark = wearer.getEffect(ModEffects.SCENTED);
+            var mark = wearer.getEffect(ModEffects.SCENTED.get());
             out.add("scent: " + plain + " ticks, washed by water " + washed + "; Mute Gland worn "
                     + com.bromax.exofall.item.BaubleEvents.wearing(wearer, ModItems.MUTE_GLAND.get()) + ", " + (mark == null ? -1 : mark.getDuration()) + " ticks");
 
@@ -177,7 +177,7 @@ public final class ColonySelfTest {
     private static <T extends Mob> T spawn(ServerLevel level, EntityType<T> type, BlockPos p) {
         T m = type.create(level);
         m.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, 0, 0);
-        m.finalizeSpawn(level, level.getCurrentDifficultyAt(p), MobSpawnType.COMMAND, null);
+        m.finalizeSpawn(level, level.getCurrentDifficultyAt(p), MobSpawnType.COMMAND, null, null);
         level.addFreshEntity(m);
         m.setOnGround(true);
         return m;

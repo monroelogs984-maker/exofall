@@ -38,8 +38,8 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 /**
  * Desert ambusher. Lies buried in sand, invisible. Anything that walks within ~3.5 blocks gets
@@ -67,9 +67,9 @@ public class Sanddiver extends Bug implements Enemy, Hideable {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(BURROWED, false);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(BURROWED, false);
     }
 
     public boolean isBurrowed() {
@@ -103,9 +103,9 @@ public class Sanddiver extends Bug implements Enemy, Hideable {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData data) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData data, @org.jetbrains.annotations.Nullable net.minecraft.nbt.CompoundTag tag) {
         if (level.getBlockState(blockPosition().below()).is(BlockTags.SAND)) setBurrowed(true);
-        return super.finalizeSpawn(level, difficulty, reason, data);
+        return super.finalizeSpawn(level, difficulty, reason, data, tag);
     }
 
     @Override

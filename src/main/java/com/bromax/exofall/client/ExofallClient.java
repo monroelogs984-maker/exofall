@@ -5,26 +5,26 @@ import com.bromax.exofall.entity.BoatWood;
 import com.bromax.exofall.registry.ModEntities;
 import net.minecraft.client.model.BoatModel;
 import net.minecraft.client.model.ChestBoatModel;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 
-@EventBusSubscriber(modid = Exofall.MOD_ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = Exofall.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class ExofallClient {
     @SubscribeEvent
-    public static void setup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+    public static void setup(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent event) {
         com.bromax.exofall.client.showcase.Showcase.register();   // dev-only, needs -Dexofall.showcase
     }
 
     /** Logs how many quads each legendary weapon bakes to, in hand and in the GUI (0 = invisible model). */
     @SubscribeEvent
-    public static void checkWeaponModels(net.neoforged.neoforge.client.event.ModelEvent.BakingCompleted event) {
+    public static void checkWeaponModels(net.minecraftforge.client.event.ModelEvent.BakingCompleted event) {
         var rand = net.minecraft.util.RandomSource.create(0);
         for (var w : java.util.List.of(com.bromax.exofall.registry.ModItems.QUADBLADE_OF_THE_SANDS,
                 com.bromax.exofall.registry.ModItems.ROYAL_GRANDHAMMER, com.bromax.exofall.registry.ModItems.GLASSWING_SCYTHE,
                 com.bromax.exofall.registry.ModItems.SERRATED_LONGSWORD)) {
-            var model = event.getModels().get(net.minecraft.client.resources.model.ModelResourceLocation.inventory(w.getId()));
+            var model = event.getModels().get(new net.minecraft.client.resources.model.ModelResourceLocation(w.getId(), "inventory"));
             if (model == null) {
                 com.bromax.exofall.Exofall.LOGGER.error("Exofall weapon model missing: {}", w.getId());
                 continue;
@@ -42,8 +42,9 @@ public final class ExofallClient {
     }
 
     @SubscribeEvent
-    public static void screens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
-        event.register(com.bromax.exofall.registry.ModRecipes.SHELLROCK_TABLE_MENU.get(), ShellrockTableScreen::new);
+    public static void screens(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent event) {
+        event.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(
+                com.bromax.exofall.registry.ModRecipes.SHELLROCK_TABLE_MENU.get(), ShellrockTableScreen::new));
     }
 
     @SubscribeEvent

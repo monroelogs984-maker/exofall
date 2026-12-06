@@ -5,8 +5,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.bromax.exofall.port.DeferredHolder;
+import com.bromax.exofall.port.DeferredRegister;
 
 public final class ModCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> TABS =
@@ -22,7 +22,7 @@ public final class ModCreativeTabs {
                     .build());
 
     /** Tab order: gear, crafting materials, treats and sigils, building blocks, plants, nests, spawn eggs, warded blocks. */
-    private static int group(net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.item.Item, ? extends net.minecraft.world.item.Item> h) {
+    private static int group(com.bromax.exofall.port.DeferredHolder<net.minecraft.world.item.Item, ? extends net.minecraft.world.item.Item> h) {
         String id = h.getId().getPath();
         var item = h.get();
         if (id.startsWith("warded_")) return 9;

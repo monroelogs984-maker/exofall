@@ -9,8 +9,8 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.bromax.exofall.port.DeferredHolder;
+import com.bromax.exofall.port.DeferredRegister;
 
 /** Status effects used by Exofall's weapons. */
 public final class ModEffects {
@@ -22,8 +22,8 @@ public final class ModEffects {
     /** Quadblade of the Sands: -10% movement speed. */
     public static final DeferredHolder<MobEffect, MobEffect> SANDBOUND = EFFECTS.register("sandbound",
             () -> new MobEffect(MobEffectCategory.HARMFUL, 0xC8A060) {}
-                    .addAttributeModifier(Attributes.MOVEMENT_SPEED, Exofall.id("effect.sandbound"), -0.10,
-                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+                    .addAttributeModifier(Attributes.MOVEMENT_SPEED, com.bromax.exofall.port.Attr.uuid(Exofall.id("effect.sandbound")).toString(), -0.10,
+                            AttributeModifier.Operation.MULTIPLY_TOTAL));
 
     /** Colony scent: soldier ants hunt you from far off. Washed off by water. Effect logic in entity/mob/colony/Scent. */
     public static final DeferredHolder<MobEffect, MobEffect> SCENTED = EFFECTS.register("scented",

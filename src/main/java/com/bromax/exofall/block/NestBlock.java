@@ -3,8 +3,6 @@ package com.bromax.exofall.block;
 import com.bromax.exofall.registry.ModBlockEntities;
 import com.bromax.exofall.registry.ModBlocks;
 import com.bromax.exofall.world.MeteorStyle;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -26,8 +24,6 @@ import org.jetbrains.annotations.Nullable;
  * (see {@link NestBlockEntity}). Found in the Warrens and in the shacks above them. Breaking it drops experience.
  */
 public class NestBlock extends BaseEntityBlock {
-    public static final MapCodec<NestBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            MeteorStyle.CODEC.fieldOf("style").forGetter(b -> b.style), propertiesCodec()).apply(i, NestBlock::new));
 
     private final MeteorStyle style;
 
@@ -44,13 +40,9 @@ public class NestBlock extends BaseEntityBlock {
         return ModBlocks.NESTS.get(style).get().defaultBlockState();
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
@@ -65,8 +57,8 @@ public class NestBlock extends BaseEntityBlock {
     }
 
     @Override
-    public int getExpDrop(BlockState state, LevelAccessor level, BlockPos pos, @Nullable BlockEntity be, @Nullable Entity breaker, ItemStack tool) {
-        return 15 + level.getRandom().nextInt(15) + level.getRandom().nextInt(15);
+    public int getExpDrop(BlockState state, net.minecraft.world.level.LevelReader level, RandomSource random, BlockPos pos, int fortune, int silkTouch) {
+        return 15 + random.nextInt(15) + random.nextInt(15);
     }
 
     /** Something always stirring in the holes. */

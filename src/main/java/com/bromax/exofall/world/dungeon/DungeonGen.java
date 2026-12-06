@@ -435,13 +435,13 @@ public final class DungeonGen {
 
     // ------------------------------------------------------------------------------------------------ loot
 
-    public static ResourceKey<LootTable> lootFor(MeteorPiece m, BlockPos pos, BlockState placed) {
+    public static net.minecraft.resources.ResourceLocation lootFor(MeteorPiece m, BlockPos pos, BlockState placed) {
         Prop p = Dungeon.of(m).props.get(pos.asLong());
         String st = m.style().getSerializedName();
         String name;
         if (placed.is(Blocks.BARREL)) name = "chests/warren_supplies";
         else if (p != null && p.vault()) name = "chests/warren_vault_" + st;
         else name = "chests/warren_" + st;
-        return ResourceKey.create(Registries.LOOT_TABLE, com.bromax.exofall.Exofall.id(name));
+        return com.bromax.exofall.Exofall.id(name);
     }
 }

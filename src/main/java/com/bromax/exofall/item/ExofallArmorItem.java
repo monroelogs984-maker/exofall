@@ -4,14 +4,16 @@ import com.bromax.exofall.Exofall;
 import com.google.common.base.Suppliers;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import com.google.common.collect.ImmutableMultimap;
+import com.google.common.collect.Multimap;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -21,17 +23,18 @@ public class ExofallArmorItem extends ArmorItem {
     /** Default per-piece slowdown; the live value is config gear.armour.ancientstoneSlowPerPiece (applied in GearScaling). */
     public static final double ANCIENTSTONE_SLOW = -0.025;
     private final ArmorSet set;
-    private final Supplier<ItemAttributeModifiers> modifiers;
+    private final Supplier<Multimap<Attribute, AttributeModifier>> modifiers;
 
     public ExofallArmorItem(ArmorSet set, Type type, Properties props) {
         super(set.material(), type, props);
         this.set = set;
         this.modifiers = Suppliers.memoize(() -> {
-            ItemAttributeModifiers base = super.getDefaultAttributeModifiers();
+            Multimap<Attribute, AttributeModifier> base = super.getDefaultAttributeModifiers(type.getSlot());
             if (set != ArmorSet.ANCIENTSTONE) return base;
-            return base.withModifierAdded(Attributes.MOVEMENT_SPEED,
-                    new AttributeModifier(Exofall.id("ancientstone_" + type.getName()), ANCIENTSTONE_SLOW, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),
-                    EquipmentSlotGroup.bySlot(type.getSlot()));
+            return ImmutableMultimap.<Attribute, AttributeModifier>builder().putAll(base)
+                    .put(Attributes.MOVEMENT_SPEED, com.bromax.exofall.port.Attr.mod(Exofall.id("ancientstone_" + type.getName()),
+                            ANCIENTSTONE_SLOW, AttributeModifier.Operation.MULTIPLY_TOTAL))
+                    .build();
         });
     }
 
@@ -40,8 +43,9 @@ public class ExofallArmorItem extends ArmorItem {
     }
 
     @Override
-    public ItemAttributeModifiers getDefaultAttributeModifiers() {
-        return modifiers.get();
+    @SuppressWarnings("deprecation")
+    public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
+        return slot == type.getSlot() ? modifiers.get() : super.getDefaultAttributeModifiers(slot);
     }
 
     /** How many pieces of {@code set} the entity wears. */
@@ -52,7 +56,7 @@ public class ExofallArmorItem extends ArmorItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, @org.jetbrains.annotations.Nullable net.minecraft.world.level.Level level, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable("item.exofall." + set.id + ".perk").withStyle(ChatFormatting.GRAY));
     }
 }

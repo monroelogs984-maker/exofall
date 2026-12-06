@@ -5,7 +5,6 @@ import com.bromax.exofall.entity.mob.BugSounds;
 import com.bromax.exofall.entity.mob.HiveMob;
 import java.util.Comparator;
 import java.util.EnumSet;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -78,7 +77,7 @@ public class Waxmite extends Bug implements Enemy, HiveMob {
             if (getTarget() != null || --searchDelay > 0) return false;   // polled every other tick
             searchDelay = 10;
             food = level().getEntitiesOfClass(ItemEntity.class, getBoundingBox().inflate(12),
-                            i -> i.isAlive() && i.getItem().has(DataComponents.FOOD))
+                            i -> i.isAlive() && i.getItem().isEdible())
                     .stream().min(Comparator.comparingDouble(Waxmite.this::distanceToSqr)).orElse(null);
             return food != null;
         }

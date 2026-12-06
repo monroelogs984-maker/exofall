@@ -4,8 +4,8 @@ import com.bromax.exofall.registry.ModBlocks;
 import com.bromax.exofall.registry.WoodSet;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.event.level.BlockEvent;
+import net.minecraftforge.common.ToolActions;
+import net.minecraftforge.event.level.BlockEvent;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -15,7 +15,7 @@ public final class Stripping {
     private static Map<Block, Block> map;
 
     public static void onToolModify(BlockEvent.BlockToolModificationEvent event) {
-        if (event.getItemAbility() != ItemAbilities.AXE_STRIP) return;
+        if (event.getToolAction() != ToolActions.AXE_STRIP) return;
         if (map == null) {
             Map<Block, Block> m = new HashMap<>();
             for (WoodSet w : ModBlocks.WOODS) {

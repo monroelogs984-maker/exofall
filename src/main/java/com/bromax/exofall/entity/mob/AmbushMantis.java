@@ -26,8 +26,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 /**
  * A mantis that hides in cover and ambushes. When calm it walks into nearby cover (Sapcane, alien
@@ -61,9 +61,9 @@ public abstract class AmbushMantis extends Bug implements Enemy {
     protected abstract boolean isPrey(LivingEntity e);
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(STATE, ROAM);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(STATE, ROAM);
     }
 
     public byte ambushState() {

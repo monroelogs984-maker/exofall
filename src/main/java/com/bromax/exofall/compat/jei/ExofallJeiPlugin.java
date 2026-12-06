@@ -26,7 +26,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 
 /**
  * JEI page for the Shellrock Crafting Table's 5x5 recipes, with the "+" button filling the table from your inventory.
@@ -34,8 +33,8 @@ import net.minecraft.world.item.crafting.RecipeHolder;
  */
 @JeiPlugin
 public class ExofallJeiPlugin implements IModPlugin {
-    public static final RecipeType<RecipeHolder<ShellrockRecipe>> SHELLROCK =
-            RecipeType.createRecipeHolderType(Exofall.id("shellrock_crafting"));
+    public static final RecipeType<ShellrockRecipe> SHELLROCK =
+            new RecipeType<>(Exofall.id("shellrock_crafting"), ShellrockRecipe.class);
 
     @Override
     public ResourceLocation getPluginUid() {
@@ -69,7 +68,7 @@ public class ExofallJeiPlugin implements IModPlugin {
     }
 
     /** 5x5 grid, an arrow, the result. Every grid cell gets a slot (empty ones too) so "+" maps cell for cell. */
-    static final class Category implements IRecipeCategory<RecipeHolder<ShellrockRecipe>> {
+    static final class Category implements IRecipeCategory<ShellrockRecipe> {
         private static final int W = 150, H = 92, CELL = 18, OUT_X = 128, OUT_Y = 37;
         private final IDrawable icon;
         private final IDrawableStatic arrow;
@@ -79,15 +78,14 @@ public class ExofallJeiPlugin implements IModPlugin {
             this.arrow = gui.getRecipeArrow();
         }
 
-        @Override public RecipeType<RecipeHolder<ShellrockRecipe>> getRecipeType() { return SHELLROCK; }
+        @Override public RecipeType<ShellrockRecipe> getRecipeType() { return SHELLROCK; }
         @Override public Component getTitle() { return Component.translatable("block.exofall.shellrock_crafting_table"); }
         @Override public IDrawable getIcon() { return icon; }
         @Override public int getWidth() { return W; }
         @Override public int getHeight() { return H; }
 
         @Override
-        public void setRecipe(IRecipeLayoutBuilder b, RecipeHolder<ShellrockRecipe> holder, IFocusGroup focuses) {
-            ShellrockRecipe r = holder.value();
+        public void setRecipe(IRecipeLayoutBuilder b, ShellrockRecipe r, IFocusGroup focuses) {
             int g = ShellrockTableMenu.GRID;
             for (int y = 0; y < g; y++) {
                 for (int x = 0; x < g; x++) {
@@ -98,11 +96,11 @@ public class ExofallJeiPlugin implements IModPlugin {
                     }
                 }
             }
-            b.addSlot(RecipeIngredientRole.OUTPUT, OUT_X, OUT_Y).setOutputSlotBackground().addItemStack(r.getResultItem(null));
+            b.addSlot(RecipeIngredientRole.OUTPUT, OUT_X, OUT_Y).setOutputSlotBackground().addItemStack(r.result());
         }
 
         @Override
-        public void draw(RecipeHolder<ShellrockRecipe> r, IRecipeSlotsView slots, GuiGraphics g, double mx, double my) {
+        public void draw(ShellrockRecipe r, IRecipeSlotsView slots, GuiGraphics g, double mx, double my) {
             arrow.draw(g, 96, 37);
         }
     }

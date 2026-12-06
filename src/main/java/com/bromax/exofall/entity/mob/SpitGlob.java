@@ -58,8 +58,8 @@ public class SpitGlob extends ThrowableItemProjectile {
     }
 
     @Override
-    protected double getDefaultGravity() {
-        return 0.03;
+    protected float getGravity() {
+        return (float) (0.03);
     }
 
     @Override

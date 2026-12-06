@@ -3,13 +3,11 @@ package com.bromax.exofall.block;
 import com.bromax.exofall.entity.boss.Arenas;
 import com.bromax.exofall.item.SigilItem;
 import com.bromax.exofall.world.MeteorStyle;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -26,17 +24,11 @@ import net.minecraft.world.phys.BlockHitResult;
  * and wakes the boss, which lies dormant in the arena until someone walks in. Unbreakable.
  */
 public class SigilSocketBlock extends HorizontalDirectionalBlock {
-    public static final MapCodec<SigilSocketBlock> CODEC = simpleCodec(SigilSocketBlock::new);
     public static final EnumProperty<MeteorStyle> KIND = EnumProperty.create("kind", MeteorStyle.class);
 
     public SigilSocketBlock(Properties props) {
         super(props);
         registerDefaultState(stateDefinition.any().setValue(FACING, net.minecraft.core.Direction.NORTH).setValue(KIND, MeteorStyle.SWAMP));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -50,24 +42,25 @@ public class SigilSocketBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
-                                              InteractionHand hand, BlockHitResult hit) {
-        if (!(stack.getItem() instanceof SigilItem sigil)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (level.isClientSide) return ItemInteractionResult.SUCCESS;
+    @SuppressWarnings("deprecation")
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
+                                 InteractionHand hand, BlockHitResult hit) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!(stack.getItem() instanceof SigilItem sigil)) return useWithoutItem(state, level, pos, player, hit);
+        if (level.isClientSide) return InteractionResult.SUCCESS;
         MeteorStyle kind = state.getValue(KIND);
         if (sigil.style() != kind) {
             player.displayClientMessage(Component.translatable("block.exofall.sigil_socket.wrong", SigilItem.nameFor(kind)), true);
-            return ItemInteractionResult.FAIL;
+            return InteractionResult.FAIL;
         }
         if (Arenas.awaken((ServerLevel) level, pos, state, player)) {
             if (!player.getAbilities().instabuild) stack.shrink(1);
-            return ItemInteractionResult.CONSUME;
+            return InteractionResult.CONSUME;
         }
-        return ItemInteractionResult.FAIL;
+        return InteractionResult.FAIL;
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+    private InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide) {
             player.displayClientMessage(Component.translatable("block.exofall.sigil_socket.hint", SigilItem.nameFor(state.getValue(KIND))), true);
         }

@@ -15,14 +15,14 @@ import net.minecraft.world.entity.Marker;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.client.event.InputEvent;
+import net.minecraftforge.client.event.MovementInputUpdateEvent;
+import net.minecraftforge.client.event.RenderGuiEvent;
+import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -84,7 +84,8 @@ public final class BossCinematic {
     }
 
     @SubscribeEvent
-    public static void tick(ClientTickEvent.Post event) {
+    public static void tick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
         if (cam == null) return;
         Minecraft mc = Minecraft.getInstance();
         ExofallBoss b = boss();
@@ -125,7 +126,7 @@ public final class BossCinematic {
     }
 
     @SubscribeEvent
-    public static void hideHud(RenderGuiLayerEvent.Pre event) {
+    public static void hideHud(RenderGuiOverlayEvent.Pre event) {
         if (cam != null) event.setCanceled(true);
     }
 
@@ -135,7 +136,7 @@ public final class BossCinematic {
         ExofallBoss b = boss();
         if (b == null) return;
         GuiGraphics g = event.getGuiGraphics();
-        float pt = event.getPartialTick().getGameTimeDeltaPartialTick(true);
+        float pt = event.getPartialTick();
         double p = (age + pt) / total;
         int w = g.guiWidth(), h = g.guiHeight();
         double bars = Math.min(ease(p / 0.12), ease((1 - p) / 0.1));

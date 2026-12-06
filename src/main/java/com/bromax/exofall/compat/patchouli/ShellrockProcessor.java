@@ -19,24 +19,24 @@ public class ShellrockProcessor implements IComponentProcessor {
 
     @Override
     public void setup(Level level, IVariableProvider vars) {
-        String id = vars.get("recipe", level.registryAccess()).asString();
-        recipe = level.getRecipeManager().byKey(ResourceLocation.parse(id))
-                .map(h -> h.value() instanceof ShellrockRecipe r ? r : null).orElse(null);
+        String id = vars.get("recipe").asString();
+        recipe = level.getRecipeManager().byKey(new ResourceLocation(id))
+                .map(h -> h instanceof ShellrockRecipe r ? r : null).orElse(null);
     }
 
     @Override
     public IVariable process(Level level, String key) {
         var reg = level.registryAccess();
-        if (recipe == null) return key.equals("title") ? IVariable.wrap("Missing recipe", reg) : IVariable.from(ItemStack.EMPTY, reg);
-        if (key.equals("out")) return IVariable.from(recipe.getResultItem(reg), reg);
-        if (key.equals("title")) return IVariable.wrap(recipe.getResultItem(reg).getHoverName().getString(), reg);
+        if (recipe == null) return key.equals("title") ? IVariable.wrap("Missing recipe") : IVariable.from(ItemStack.EMPTY);
+        if (key.equals("out")) return IVariable.from(recipe.getResultItem(reg));
+        if (key.equals("title")) return IVariable.wrap(recipe.getResultItem(reg).getHoverName().getString());
         if (key.startsWith("s")) {
             int i = Integer.parseInt(key.substring(1)), gx = i % 5, gy = i / 5;
             int ox = (5 - recipe.width()) / 2, oy = (5 - recipe.height()) / 2;
             int x = gx - ox, y = gy - oy;
-            if (x < 0 || y < 0 || x >= recipe.width() || y >= recipe.height()) return IVariable.from(ItemStack.EMPTY, reg);
+            if (x < 0 || y < 0 || x >= recipe.width() || y >= recipe.height()) return IVariable.from(ItemStack.EMPTY);
             Ingredient ing = recipe.ingredients().get(x + y * recipe.width());
-            return ing.isEmpty() ? IVariable.from(ItemStack.EMPTY, reg) : IVariable.from(ing, reg);
+            return ing.isEmpty() ? IVariable.from(ItemStack.EMPTY) : IVariable.from(ing);
         }
         return null;
     }

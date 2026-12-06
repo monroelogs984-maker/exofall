@@ -38,8 +38,8 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 /**
  * Passive living larder: hangs from ceilings with a belly full of nectar. A glass bottle takes a Cask Nectar (it
@@ -65,10 +65,10 @@ public class CaskAnt extends Bug {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(HANGING, false);
-        builder.define(FULL, true);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(HANGING, false);
+        this.entityData.define(FULL, true);
     }
 
     public boolean hanging() {
@@ -100,8 +100,8 @@ public class CaskAnt extends Bug {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData data) {
-        SpawnGroupData d = super.finalizeSpawn(level, difficulty, reason, data);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData data, @org.jetbrains.annotations.Nullable net.minecraft.nbt.CompoundTag tag) {
+        SpawnGroupData d = super.finalizeSpawn(level, difficulty, reason, data, tag);
         BlockPos p = blockPosition();
         for (int i = 1; i <= MAX_CEILING; i++) {
             BlockPos q = p.above(i);
@@ -191,7 +191,7 @@ public class CaskAnt extends Bug {
         NonNullList<ItemStack> items = NonNullList.withSize(pack.getContainerSize(), ItemStack.EMPTY);
         for (int i = 0; i < items.size(); i++) items.set(i, pack.getItem(i));
         CompoundTag t = new CompoundTag();
-        ContainerHelper.saveAllItems(t, items, registryAccess());
+        ContainerHelper.saveAllItems(t, items);
         tag.put("Pack", t);
     }
 
@@ -202,7 +202,7 @@ public class CaskAnt extends Bug {
         refill = tag.getInt("Refill");
         entityData.set(FULL, refill == 0);
         NonNullList<ItemStack> items = NonNullList.withSize(pack.getContainerSize(), ItemStack.EMPTY);
-        ContainerHelper.loadAllItems(tag.getCompound("Pack"), items, registryAccess());
+        ContainerHelper.loadAllItems(tag.getCompound("Pack"), items);
         for (int i = 0; i < items.size(); i++) pack.setItem(i, items.get(i));
     }
 }

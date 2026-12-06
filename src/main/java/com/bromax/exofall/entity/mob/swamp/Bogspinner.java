@@ -34,9 +34,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.WebBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 /**
  * Swamp fishing spider. While nothing is around it strings Bogsilk Webs across nearby openings
@@ -49,7 +49,7 @@ public class Bogspinner extends Bug implements Enemy {
     private static final RawAnimation WINDUP = RawAnimation.begin().thenPlayAndHold("attack.windup");
     private static final RawAnimation SHOOT = RawAnimation.begin().thenPlay("attack.shoot");
     private static final BugSounds SOUNDS = BugSounds.of(SoundEvents.SPIDER_AMBIENT, SoundEvents.SPIDER_HURT, SoundEvents.SPIDER_DEATH, SoundEvents.SPIDER_STEP, 0.8f);
-    private static final ResourceLocation WEB_BITE = ResourceLocation.fromNamespaceAndPath("exofall", "web_bite");
+    private static final ResourceLocation WEB_BITE = new ResourceLocation("exofall", "web_bite");
 
     static final int WINDUP_TICKS = 15, SHOT_COOLDOWN = 120, SPIN_EVERY = 400, MAX_WEBS = 3;
 
@@ -65,9 +65,9 @@ public class Bogspinner extends Bug implements Enemy {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(WINDING, false);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(WINDING, false);
     }
 
     @Override
@@ -97,11 +97,11 @@ public class Bogspinner extends Bug implements Enemy {
     public boolean doHurtTarget(Entity target) {
         AttributeInstance dmg = getAttribute(Attributes.ATTACK_DAMAGE);
         boolean webbed = level().getBlockState(target.blockPosition()).getBlock() instanceof WebBlock;
-        if (webbed && dmg != null) dmg.addOrReplacePermanentModifier(new AttributeModifier(WEB_BITE, 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        if (webbed && dmg != null) com.bromax.exofall.port.Attr.replacePermanent(dmg, com.bromax.exofall.port.Attr.mod(WEB_BITE, 0.5, AttributeModifier.Operation.MULTIPLY_TOTAL));
         try {
             return super.doHurtTarget(target);
         } finally {
-            if (dmg != null) dmg.removeModifier(WEB_BITE);
+            if (dmg != null) com.bromax.exofall.port.Attr.remove(dmg, WEB_BITE);
         }
     }
 

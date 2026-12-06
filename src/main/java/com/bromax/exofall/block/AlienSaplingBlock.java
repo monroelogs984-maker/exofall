@@ -2,7 +2,6 @@ package com.bromax.exofall.block;
 
 import com.bromax.exofall.registry.ModBlocks;
 import com.bromax.exofall.registry.WoodSet;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -34,7 +33,6 @@ public class AlienSaplingBlock extends BushBlock implements BonemealableBlock {
 
     public enum Species { STILTREED, COMBWOOD, RIBWOOD, VEILPINE, CAPWOOD }
 
-    public static final MapCodec<AlienSaplingBlock> CODEC = simpleCodec(p -> new AlienSaplingBlock(Species.STILTREED, p));
     private final Species species;
 
     public AlienSaplingBlock(Species species, Properties props) {
@@ -43,10 +41,6 @@ public class AlienSaplingBlock extends BushBlock implements BonemealableBlock {
         registerDefaultState(stateDefinition.any().setValue(STAGE, 0));
     }
 
-    @Override
-    protected MapCodec<? extends BushBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
@@ -54,7 +48,7 @@ public class AlienSaplingBlock extends BushBlock implements BonemealableBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
         return SHAPE;
     }
 
@@ -64,7 +58,7 @@ public class AlienSaplingBlock extends BushBlock implements BonemealableBlock {
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (random.nextInt(7) == 0) advance(level, pos, state, random);
     }
 
@@ -77,7 +71,7 @@ public class AlienSaplingBlock extends BushBlock implements BonemealableBlock {
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, boolean client) {
         return true;
     }
 

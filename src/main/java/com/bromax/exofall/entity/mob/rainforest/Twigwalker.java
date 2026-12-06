@@ -18,8 +18,8 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.level.Level;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 /**
  * Stick insect. Neutral: freezes like a twig whenever a player is within 8 blocks, and kicks with
@@ -40,9 +40,9 @@ public class Twigwalker extends Bug {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(FROZEN, false);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(FROZEN, false);
     }
 
     @Override

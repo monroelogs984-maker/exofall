@@ -57,8 +57,8 @@ public final class ArmorSelfTest {
             out.add(String.format("honey: full set speed x%.2f regen %s; 3 pieces speed x%.2f", fast, regen, three));
 
             // Carapace: projectile vs melee, same amount
-            float melee = loss(level, pad, made, ArmorSet.REINFORCED_CARAPACE, level.damageSources().source(DamageTypes.MOB_ATTACK));
-            float shot = loss(level, pad, made, ArmorSet.REINFORCED_CARAPACE, level.damageSources().source(DamageTypes.MOB_PROJECTILE));
+            float melee = loss(level, pad, made, ArmorSet.REINFORCED_CARAPACE, new net.minecraft.world.damagesource.DamageSource(level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MOB_ATTACK)));
+            float shot = loss(level, pad, made, ArmorSet.REINFORCED_CARAPACE, new net.minecraft.world.damagesource.DamageSource(level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MOB_PROJECTILE)));
             out.add(String.format("carapace: 10 melee -> %.2f lost, 10 projectile -> %.2f lost (ratio %.2f, want 0.60)", melee, shot, shot / melee));
 
             // Mireweave: noticed at 12 blocks with a 16 range? and ambush damage

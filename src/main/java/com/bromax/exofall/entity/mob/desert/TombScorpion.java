@@ -26,9 +26,9 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 /**
  * Desert tomb guardian. Pincers grab (5 damage, Slowness I 1 s). Every 3 s, when you are within 3.4
@@ -58,9 +58,9 @@ public class TombScorpion extends Bug implements Enemy {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(WINDING, false);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(WINDING, false);
     }
 
     @Override
@@ -131,7 +131,7 @@ public class TombScorpion extends Bug implements Enemy {
             windup = WINDUP_TICKS;
             entityData.set(WINDING, true);
             getNavigation().stop();
-            playSound(SoundEvents.ARMOR_EQUIP_CHAIN.value(), 1.4f, 0.6f);
+            playSound(SoundEvents.ARMOR_EQUIP_CHAIN, 1.4f, 0.6f);
         }
 
         @Override
@@ -149,10 +149,10 @@ public class TombScorpion extends Bug implements Enemy {
             entityData.set(WINDING, false);
             cooldown = COOLDOWN;
             triggerAnim("action", "sting");
-            playSound(SoundEvents.TRIDENT_THROW.value(), 1.0f, 0.6f);
+            playSound(SoundEvents.TRIDENT_THROW, 1.0f, 0.6f);
             if (t != null && t.isAlive() && distanceTo(t) <= HIT && hasLineOfSight(t)
                     && t.hurt(damageSources().mobAttack(TombScorpion.this), STING_DAMAGE)) {
-                t.addEffect(new MobEffectInstance(ModEffects.SANDBOUND, 60, 0), TombScorpion.this);
+                t.addEffect(new MobEffectInstance(ModEffects.SANDBOUND.get(), 60, 0), TombScorpion.this);
             }
         }
     }

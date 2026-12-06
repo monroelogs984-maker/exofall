@@ -19,12 +19,12 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.AbstractGolem;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 /** Pet combat rules that hang off events: friendly fire, the mantis first strike, bug armour perks, golems, death notice. */
 @EventBusSubscriber(modid = Exofall.MOD_ID)
@@ -36,7 +36,7 @@ public final class PetEvents {
     }
 
     @SubscribeEvent
-    public static void onDamage(LivingIncomingDamageEvent event) {
+    public static void onDamage(LivingHurtEvent event) {
         LivingEntity victim = event.getEntity();
         DamageSource src = event.getSource();
         Entity attacker = src.getEntity();
@@ -71,7 +71,7 @@ public final class PetEvents {
 
     @SubscribeEvent
     public static void onTarget(LivingChangeTargetEvent event) {
-        LivingEntity t = event.getNewAboutToBeSetTarget();
+        LivingEntity t = event.getNewTarget();
         if (t == null || !tamed(t) || !(t instanceof Mob pet)) return;
         LivingEntity hunter = event.getEntity();
         // iron and snow golems hunt Enemy mobs: not someone's pet
@@ -89,12 +89,12 @@ public final class PetEvents {
 
     @SubscribeEvent
     public static void onEquip(LivingEquipmentChangeEvent event) {
-        if (event.getSlot() != EquipmentSlot.BODY || !(event.getEntity() instanceof Mob mob) || PetPair.of(mob.getType()) == null) return;
+        if (event.getSlot() != EquipmentSlot.CHEST || !(event.getEntity() instanceof Mob mob) || PetPair.of(mob.getType()) == null) return;
         AttributeInstance kb = mob.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
         if (kb == null) return;
-        kb.removeModifier(ANCIENTSTONE_KB);
+        com.bromax.exofall.port.Attr.remove(kb, ANCIENTSTONE_KB);
         if (PetGoals.armour(mob) == ArmorSet.ANCIENTSTONE)
-            kb.addTransientModifier(new AttributeModifier(ANCIENTSTONE_KB, ExofallConfig.PET_ANCIENTSTONE_KNOCKBACK.get(), AttributeModifier.Operation.ADD_VALUE));
+            kb.addTransientModifier(com.bromax.exofall.port.Attr.mod(ANCIENTSTONE_KB, ExofallConfig.PET_ANCIENTSTONE_KNOCKBACK.get(), AttributeModifier.Operation.ADDITION));
     }
 
     @SubscribeEvent

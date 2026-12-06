@@ -29,8 +29,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 /**
  * Hive guard. Slow and heavy, holds corridors behind a tall wax shield and shoves you back with
@@ -61,9 +61,9 @@ public class Honeyguard extends Bug implements Enemy, HiveMob {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(SHIELD, SHIELD_MAX);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(SHIELD, SHIELD_MAX);
     }
 
     public boolean hasShield() {

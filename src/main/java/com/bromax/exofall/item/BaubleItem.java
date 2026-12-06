@@ -74,17 +74,7 @@ public class BaubleItem extends Item implements ICurioItem {
     }
 
     @Override
-    public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(SlotContext ctx, ResourceLocation id, ItemStack stack) {
-        Multimap<Holder<Attribute>, AttributeModifier> map = HashMultimap.create();
-        if (kind == Kind.DIVEBELL_LOCKET) {
-            // vanilla underwater mining is x0.2; this brings it back to normal
-            map.put(Attributes.SUBMERGED_MINING_SPEED, new AttributeModifier(id, 0.8, AttributeModifier.Operation.ADD_VALUE));
-        }
-        return map;
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, @org.jetbrains.annotations.Nullable net.minecraft.world.level.Level level, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable("item.exofall." + id() + ".desc").withStyle(ChatFormatting.GRAY));
     }
 }

@@ -18,7 +18,7 @@ import software.bernie.geckolib.cache.object.GeoQuad;
 import software.bernie.geckolib.cache.object.GeoVertex;
 import software.bernie.geckolib.renderer.GeoRenderer;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
-import software.bernie.geckolib.util.RenderUtil;
+import software.bernie.geckolib.util.RenderUtils;
 
 import java.util.Set;
 
@@ -40,14 +40,14 @@ public class PetArmourLayer<T extends Mob & GeoEntity> extends GeoRenderLayer<T>
     public void renderForBone(PoseStack pose, T mob, GeoBone bone, RenderType renderType, MultiBufferSource buffers, VertexConsumer buffer,
                               float partialTick, int light, int overlay) {
         if (bone.isHidden() || !BONES.contains(bone.getName()) || !com.bromax.exofall.config.ExofallClientConfig.PET_ARMOUR.get()) return;
-        if (!(mob.getItemBySlot(EquipmentSlot.BODY).getItem() instanceof BugArmorItem armour)) return;
+        if (!(mob.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof BugArmorItem armour)) return;
         ResourceLocation tex = Exofall.id("textures/entity/bug_armour/" + armour.set().id + ".png");
         VertexConsumer out = buffers.getBuffer(RenderType.armorCutoutNoCull(tex));
         for (GeoCube cube : bone.getCubes()) {
             pose.pushPose();
-            RenderUtil.translateToPivotPoint(pose, cube);
-            RenderUtil.rotateMatrixAroundCube(pose, cube);
-            RenderUtil.translateAwayFromPivotPoint(pose, cube);
+            RenderUtils.translateToPivotPoint(pose, cube);
+            RenderUtils.rotateMatrixAroundCube(pose, cube);
+            RenderUtils.translateAwayFromPivotPoint(pose, cube);
             shell(pose.last(), cube, out, light, overlay);
             pose.popPose();
         }
@@ -81,8 +81,8 @@ public class PetArmourLayer<T extends Mob & GeoEntity> extends GeoRenderLayer<T>
                              float uMax, float vMax, float... c) {
         float[][] uv = {{0, vMax}, {uMax, vMax}, {uMax, 0}, {0, 0}};
         for (int i = 0; i < 4; i++) {
-            out.addVertex(m, c[i * 3], c[i * 3 + 1], c[i * 3 + 2]).setColor(0xFFFFFFFF).setUv(uv[i][0], uv[i][1])
-                    .setOverlay(overlay).setLight(light).setNormal(pose, nx, ny, nz);
+            out.vertex(m, c[i * 3], c[i * 3 + 1], c[i * 3 + 2]).color(255, 255, 255, 255).uv(uv[i][0], uv[i][1])
+                    .overlayCoords(overlay).uv2(light).normal(pose.normal(), nx, ny, nz).endVertex();
         }
     }
 }

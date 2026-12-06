@@ -12,12 +12,12 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.entity.living.LivingEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.common.Tags;
+import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.TickEvent;
 
 /**
  * Armour set perks:
@@ -48,7 +48,7 @@ public final class ArmorEvents {
     }
 
     @SubscribeEvent
-    public static void damage(LivingIncomingDamageEvent event) {
+    public static void damage(LivingHurtEvent event) {
         LivingEntity target = event.getEntity();
         var src = event.getSource();
         if (src.is(DamageTypeTags.IS_PROJECTILE)) {
@@ -75,8 +75,9 @@ public final class ArmorEvents {
     }
 
     @SubscribeEvent
-    public static void tick(PlayerTickEvent.Post event) {
-        Player p = event.getEntity();
+    public static void tick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        Player p = event.player;
         if (p.level().isClientSide || p.tickCount % 10 != 0) return;
         honey(p);
     }
@@ -86,8 +87,8 @@ public final class ArmorEvents {
         boolean full = ExofallArmorItem.worn(p, ArmorSet.CRYSTALLIZED_HONEY) == 4;
         AttributeInstance speed = p.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null) {
-            if (full) speed.addOrUpdateTransientModifier(new AttributeModifier(HONEY_SPEED_ID, com.bromax.exofall.config.ExofallConfig.HONEY_SPEED.get(), AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
-            else speed.removeModifier(HONEY_SPEED_ID);
+            if (full) com.bromax.exofall.port.Attr.replaceTransient(speed, com.bromax.exofall.port.Attr.mod(HONEY_SPEED_ID, com.bromax.exofall.config.ExofallConfig.HONEY_SPEED.get(), AttributeModifier.Operation.MULTIPLY_BASE));
+            else com.bromax.exofall.port.Attr.remove(speed, HONEY_SPEED_ID);
         }
         if (full && com.bromax.exofall.config.ExofallConfig.HONEY_REGEN.get()) {
             MobEffectInstance cur = p.getEffect(MobEffects.REGENERATION);

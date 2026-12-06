@@ -21,8 +21,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -55,9 +55,9 @@ public class Scentrunner extends Bug implements Enemy {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(PHASE, IDLE_PHASE);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(PHASE, IDLE_PHASE);
     }
 
     @Override
@@ -136,7 +136,7 @@ public class Scentrunner extends Bug implements Enemy {
             Mob m = (i == 0 ? ModEntities.GATEHEAD : ModEntities.TRAPJAW).get().create(sl);
             if (m == null) continue;
             m.moveTo(getX() + (i - 0.5), getY(), getZ(), getYRot(), 0);
-            m.finalizeSpawn(sl, sl.getCurrentDifficultyAt(blockPosition()), MobSpawnType.MOB_SUMMONED, null);
+            m.finalizeSpawn(sl, sl.getCurrentDifficultyAt(blockPosition()), MobSpawnType.MOB_SUMMONED, null, null);
             if (!sl.noCollision(m)) m.moveTo(getX(), getY(), getZ());
             m.setTarget(target);
             sl.addFreshEntity(m);
@@ -148,7 +148,7 @@ public class Scentrunner extends Bug implements Enemy {
     public void die(net.minecraft.world.damagesource.DamageSource source) {
         if (entityData.get(PHASE) == FLEE && marked != null && level() instanceof ServerLevel sl) {
             Player p = sl.getPlayerByUUID(marked);
-            if (p != null) p.removeEffect(ModEffects.SCENTED);
+            if (p != null) p.removeEffect(ModEffects.SCENTED.get());
         }
         super.die(source);
     }

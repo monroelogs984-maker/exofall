@@ -21,8 +21,8 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 /**
  * Dungeon ambusher. In reach, it opens its jaws and clicks three times over 0.9 s, then snaps: 22 damage and you are
@@ -48,9 +48,9 @@ public class Trapjaw extends Bug implements Enemy {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(COCKED, false);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(COCKED, false);
     }
 
     @Override
@@ -64,7 +64,7 @@ public class Trapjaw extends Bug implements Enemy {
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true) {
             @Override public boolean canUse() { return !entityData.get(COCKED) && super.canUse(); }
             @Override public boolean canContinueToUse() { return !entityData.get(COCKED) && super.canContinueToUse(); }
-            @Override protected boolean canPerformAttack(LivingEntity e) { return cooldown > 0 && super.canPerformAttack(e); }
+            @Override protected void checkAndPerformAttack(LivingEntity e, double distSqr) { if (cooldown > 0) super.checkAndPerformAttack(e, distSqr); }
         });
         goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.7));
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8));

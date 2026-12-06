@@ -1,7 +1,6 @@
 package com.bromax.exofall.block;
 
 import com.bromax.exofall.entity.mob.Bug;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -17,19 +16,14 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** A puffball that bursts spores over whatever tramples it: a short slow. Sneaking past is safe. */
 public class PuffballBlock extends AlienPlantBlock {
-    public static final MapCodec<PuffballBlock> CODEC = simpleCodec(PuffballBlock::new);
 
     public PuffballBlock(Properties props) {
         super(props);
     }
 
-    @Override
-    protected MapCodec<? extends BushBlock> codec() {
-        return CODEC;
-    }
 
     @Override
-    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (!(level instanceof ServerLevel server) || entity instanceof Bug || entity.isSteppingCarefully()) return;
         if (!(entity instanceof LivingEntity living) || living.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) return;
         living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0));

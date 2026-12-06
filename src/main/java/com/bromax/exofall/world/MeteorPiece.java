@@ -87,7 +87,7 @@ public class MeteorPiece extends StructurePiece {
         this.centre = new BlockPos(tag.getInt("CX"), tag.getInt("CY"), tag.getInt("CZ"));
         this.radius = tag.getInt("R");
         this.seed = tag.getLong("Seed");
-        this.interiorBiome = ResourceKey.create(Registries.BIOME, ResourceLocation.parse(tag.getString("Biome")));
+        this.interiorBiome = ResourceKey.create(Registries.BIOME, new ResourceLocation(tag.getString("Biome")));
         this.style = MeteorStyle.byName(tag.getString("Style"));
     }
 
@@ -236,7 +236,7 @@ public class MeteorPiece extends StructurePiece {
         }
 
         for (BlockPos c : containers) {
-            net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, random, c,
+            net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity.setLootTable(level, random, c,
                     com.bromax.exofall.world.dungeon.DungeonGen.lootFor(this, c, level.getBlockState(c)));
         }
 
@@ -246,7 +246,7 @@ public class MeteorPiece extends StructurePiece {
     }
 
     private static double smooth(double e0, double e1, double v) {
-        double t = Math.clamp((v - e0) / (e1 - e0), 0.0, 1.0);
+        double t = net.minecraft.util.Mth.clamp((v - e0) / (e1 - e0), 0.0, 1.0);
         return t * t * (3 - 2 * t);
     }
 
@@ -277,7 +277,7 @@ public class MeteorPiece extends StructurePiece {
         if (Math.abs(t - RIM_PEAK) >= RIM_HALF_WIDTH) rim = 0;
         double bump = 1.5 * noiseA.noise(x * 0.09, 13.3, z * 0.09) * Math.max(level01, rim > 0 ? 1 : 0);
         int target = (int) Math.round(floorTop + (bowlFloor - floorTop) * level01 + rim + bump);
-        target = Math.clamp(target, minY, maxY);
+        target = net.minecraft.util.Mth.clamp(target, minY, maxY);
 
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, floorTop, z);
         BlockState top = level.getBlockState(pos);

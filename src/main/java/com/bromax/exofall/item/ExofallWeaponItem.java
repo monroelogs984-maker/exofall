@@ -13,20 +13,20 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.common.ItemAbility;
-import net.neoforged.neoforge.common.Tags;
+import net.minecraftforge.common.ToolActions;
+import net.minecraftforge.common.ToolAction;
+import net.minecraftforge.common.Tags;
 
 /** Exofall's legendary boss weapons. Each kind has one on-hit effect; lifesteal lives in {@link WeaponEvents}. */
-public class ExofallWeaponItem extends SwordItem {
+public class ExofallWeaponItem extends MeteorSwordItem {
     public enum Kind { QUADBLADE, GRANDHAMMER, SCYTHE, LONGSWORD, PINCER }
 
     // perk values (launch, lifesteal, Sandbound time) are in the config: config/ExofallConfig "gear.weapons"
 
     public final Kind kind;
 
-    public ExofallWeaponItem(Kind kind, Properties props) {
-        super(ModTiers.METEORIC, props);
+    public ExofallWeaponItem(Kind kind, double damage, double speed, Properties props) {
+        super(damage, speed, props);
         this.kind = kind;
     }
 
@@ -34,7 +34,7 @@ public class ExofallWeaponItem extends SwordItem {
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         if (!attacker.level().isClientSide) {
             switch (kind) {
-                case QUADBLADE -> target.addEffect(new MobEffectInstance(ModEffects.SANDBOUND, com.bromax.exofall.config.ExofallConfig.QUADBLADE_SLOW_TICKS.get(), 0), attacker);
+                case QUADBLADE -> target.addEffect(new MobEffectInstance(ModEffects.SANDBOUND.get(), com.bromax.exofall.config.ExofallConfig.QUADBLADE_SLOW_TICKS.get(), 0), attacker);
                 case LONGSWORD -> BleedingEffect.addStack(target, attacker);
                 case SCYTHE -> launch(target, attacker);
                 case GRANDHAMMER, PINCER -> { }
@@ -65,13 +65,13 @@ public class ExofallWeaponItem extends SwordItem {
         ItemStack stack = player.getItemInHand(hand);
         if (kind != Kind.PINCER || player.getCooldowns().isOnCooldown(this)) return net.minecraft.world.InteractionResultHolder.pass(stack);
         player.startUsingItem(hand);
-        player.playSound(net.minecraft.sounds.SoundEvents.CROSSBOW_LOADING_START.value(), 1.0f, 0.7f);
+        player.playSound(net.minecraft.sounds.SoundEvents.CROSSBOW_LOADING_START, 1.0f, 0.7f);
         return net.minecraft.world.InteractionResultHolder.consume(stack);
     }
 
     @Override
-    public int getUseDuration(ItemStack stack, LivingEntity user) {
-        return kind == Kind.PINCER ? 72000 : super.getUseDuration(stack, user);
+    public int getUseDuration(ItemStack stack) {
+        return kind == Kind.PINCER ? 72000 : super.getUseDuration(stack);
     }
 
     @Override
@@ -81,7 +81,7 @@ public class ExofallWeaponItem extends SwordItem {
 
     @Override
     public void releaseUsing(ItemStack stack, net.minecraft.world.level.Level level, LivingEntity user, int left) {
-        if (kind != Kind.PINCER || !(user instanceof Player p) || getUseDuration(stack, user) - left < CHARGE) return;
+        if (kind != Kind.PINCER || !(user instanceof Player p) || getUseDuration(stack) - left < CHARGE) return;
         double power = com.bromax.exofall.config.ExofallConfig.PINCER_LEAP.get();
         Vec3 look = p.getLookAngle();
         Vec3 flat = new Vec3(look.x, 0, look.z).normalize();
@@ -94,13 +94,13 @@ public class ExofallWeaponItem extends SwordItem {
     }
 
     @Override
-    public boolean canPerformAction(ItemStack stack, ItemAbility ability) {
-        if (kind == Kind.GRANDHAMMER && ability == ItemAbilities.SWORD_SWEEP) return false;
+    public boolean canPerformAction(ItemStack stack, ToolAction ability) {
+        if (kind == Kind.GRANDHAMMER && ability == ToolActions.SWORD_SWEEP) return false;
         return super.canPerformAction(stack, ability);
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, @org.jetbrains.annotations.Nullable net.minecraft.world.level.Level level, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable("item.exofall." + kindId() + ".desc").withStyle(ChatFormatting.GRAY));
     }
 

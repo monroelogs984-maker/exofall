@@ -18,8 +18,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -205,7 +205,7 @@ public class RedMarshal extends ExofallBoss {
             teleportTo(p.x, p.y, p.z);
             setHidden(false);
             triggerAnim("action", "erupt");
-            playSound(SoundEvents.GENERIC_EXPLODE.value(), 1.5f, 0.9f);
+            playSound(SoundEvents.GENERIC_EXPLODE, 1.5f, 0.9f);
             particlesAt(new BlockParticleOption(ParticleTypes.BLOCK, getBlockStateOn()), p, 80, 2.5, 0.3);
             hitRadius(p, 3.6, 40, knock(this, 0.8, 0.8));
             eruptions++;

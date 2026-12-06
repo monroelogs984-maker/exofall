@@ -9,7 +9,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
@@ -31,26 +30,27 @@ public final class RecipeSelfTest {
         var all = rm.getAllRecipesFor(ModRecipes.SHELLROCK_TYPE.get());
         Set<String> crafted = new HashSet<>();
         for (var holder : all) {
-            ShellrockRecipe r = holder.value();
+            ShellrockRecipe r = holder;
             NonNullList<ItemStack> grid = NonNullList.withSize(25, ItemStack.EMPTY);
             for (int y = 0; y < r.height(); y++)
                 for (int x = 0; x < r.width(); x++) {
                     var ing = r.ingredients().get(x + y * r.width());
                     if (!ing.isEmpty()) grid.set(x + y * 5, ing.getItems()[0].copy());
                 }
-            CraftingInput in = CraftingInput.ofPositioned(5, 5, grid).input();
+            var in = new net.minecraft.world.inventory.TransientCraftingContainer(new DummyMenu(), 5, 5);
+            for (int k = 0; k < 25; k++) in.setItem(k, grid.get(k));
             var found = rm.getRecipeFor(ModRecipes.SHELLROCK_TYPE.get(), in, level);
-            String id = holder.id().toString();
+            String id = holder.getId().toString();
             if (found.isEmpty()) bad.add(id + ": grid matches nothing");
-            else if (!found.get().id().equals(holder.id())) bad.add(id + ": grid crafts " + found.get().id() + " instead");
+            else if (!found.get().getId().equals(holder.getId())) bad.add(id + ": grid crafts " + found.get().getId() + " instead");
             else {
-                ItemStack res = found.get().value().assemble(in, level.registryAccess());
+                ItemStack res = found.get().assemble(in, level.registryAccess());
                 crafted.add(BuiltInRegistries.ITEM.getKey(res.getItem()).getPath());
             }
             // the vanilla 3x3 table must not also craft it
             if (r.width() <= 3 && r.height() <= 3) {
                 var vanilla = rm.getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, in, level);
-                if (vanilla.isPresent()) bad.add(id + ": also a vanilla recipe " + vanilla.get().id());
+                if (vanilla.isPresent()) bad.add(id + ": also a vanilla recipe " + vanilla.get().getId());
             }
         }
         List<String> want = new ArrayList<>();
@@ -78,13 +78,13 @@ public final class RecipeSelfTest {
             var e = mobs.get(i).create(level);
             if (!(e instanceof LivingEntity mob)) continue;
             mob.setPos(at.getX(), at.getY(), at.getZ());
-            var table = level.getServer().reloadableRegistries().getLootTable(mob.getLootTable());
+            var table = level.getServer().getLootData().getLootTable(mob.getLootTable());
             int hits = 0;
             for (int k = 0; k < 1000; k++) {
                 var params = new LootParams.Builder(level).withParameter(LootContextParams.THIS_ENTITY, mob)
                         .withParameter(LootContextParams.ORIGIN, mob.position())
                         .withParameter(LootContextParams.DAMAGE_SOURCE, level.damageSources().playerAttack(fp))
-                        .withParameter(LootContextParams.ATTACKING_ENTITY, fp).withParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, fp)
+                        .withParameter(LootContextParams.KILLER_ENTITY, fp).withParameter(LootContextParams.DIRECT_KILLER_ENTITY, fp)
                         .withParameter(LootContextParams.LAST_DAMAGE_PLAYER, fp).create(LootContextParamSets.ENTITY);
                 for (ItemStack s : table.getRandomItems(params)) if (s.is(drops.get(i).get())) hits++;
             }
@@ -98,4 +98,12 @@ public final class RecipeSelfTest {
     }
 
     private RecipeSelfTest() {}
+
+    /** A menu that is never opened; crafting grids need one to report changes to. */
+    private static final class DummyMenu extends net.minecraft.world.inventory.AbstractContainerMenu {
+        DummyMenu() { super(null, -1); }
+        @Override public ItemStack quickMoveStack(net.minecraft.world.entity.player.Player p, int i) { return ItemStack.EMPTY; }
+        @Override public boolean stillValid(net.minecraft.world.entity.player.Player p) { return false; }
+        @Override public void slotsChanged(net.minecraft.world.Container c) {}
+    }
 }

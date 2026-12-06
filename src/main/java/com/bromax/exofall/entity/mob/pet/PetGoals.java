@@ -37,10 +37,10 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.common.Tags;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -61,8 +61,8 @@ import java.util.function.BooleanSupplier;
  */
 @EventBusSubscriber(modid = Exofall.MOD_ID)
 public final class PetGoals {
-    public static final ResourceKey<LootTable> MUDGRUB_DIG = ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Exofall.id("gameplay/mudgrub_dig"));
-    public static final ResourceKey<LootTable> SCARAB_DIG = ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Exofall.id("gameplay/scarab_dig"));
+    public static final net.minecraft.resources.ResourceLocation MUDGRUB_DIG = Exofall.id("gameplay/mudgrub_dig");
+    public static final net.minecraft.resources.ResourceLocation SCARAB_DIG = Exofall.id("gameplay/scarab_dig");
 
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent event) {
@@ -124,7 +124,7 @@ public final class PetGoals {
 
     @Nullable
     static ArmorSet armour(Mob mob) {
-        return mob.getItemBySlot(EquipmentSlot.BODY).getItem() instanceof BugArmorItem b ? b.set() : null;
+        return mob.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof BugArmorItem b ? b.set() : null;
     }
 
     // ---------------------------------------------------------------- all pets
@@ -290,7 +290,7 @@ public final class PetGoals {
         static final int RETRY = 100;
 
         /** Rolls a dig loot table at its feet. The Mudgrub only digs in soft ground (dirt, mud, sand, moss, meteor soil). */
-        private boolean dig(ServerLevel level, ResourceKey<LootTable> table, boolean softOnly) {
+        private boolean dig(ServerLevel level, net.minecraft.resources.ResourceLocation table, boolean softOnly) {
             BlockPos below = mob.getOnPos();   // the supporting block (mud and soul sand are lower than a full block)
             BlockState ground = level.getBlockState(below);
             if (!mob.onGround() || ground.isAir()) return false;
@@ -298,7 +298,7 @@ public final class PetGoals {
                     || ground.is(Blocks.MUD) || ground.is(Blocks.CLAY) || ground.is(BlockTags.MOSS_REPLACEABLE))) return false;
             LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, mob.position())
                     .withParameter(LootContextParams.THIS_ENTITY, mob).create(LootContextParamSets.GIFT);
-            List<ItemStack> loot = level.getServer().reloadableRegistries().getLootTable(table).getRandomItems(params);
+            List<ItemStack> loot = level.getServer().getLootData().getLootTable(table).getRandomItems(params);
             if (loot.isEmpty()) return true;
             for (ItemStack s : loot) mob.spawnAtLocation(s, 0.3f);
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, ground), mob.getX(), mob.getY() + 0.1, mob.getZ(),
@@ -391,6 +391,12 @@ public final class PetGoals {
             Player owner = Pets.owner(mob, pet);
             if (owner != null) lastStamp = defend ? owner.getLastHurtByMobTimestamp() : owner.getLastHurtMobTimestamp();
             super.start();
+        }
+
+        /** 1.20.1's TargetGoal keeps running on its remembered target after the mob's target is cleared; stop instead. */
+        @Override
+        public boolean canContinueToUse() {
+            return mob.getTarget() != null && super.canContinueToUse();
         }
     }
 

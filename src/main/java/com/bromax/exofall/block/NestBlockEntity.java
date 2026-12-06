@@ -86,11 +86,11 @@ public class NestBlockEntity extends BlockEntity {
             BlockPos p = nest.offset(r.nextInt(2 * SPREAD + 1) - SPREAD, r.nextInt(3) - 1, r.nextInt(2 * SPREAD + 1) - SPREAD);
             if (!level.getBlockState(p.below()).isFaceSturdy(level, p.below(), net.minecraft.core.Direction.UP)) continue;
             double x = p.getX() + 0.5, y = p.getY(), z = p.getZ() + 0.5;
-            if (!level.noCollision(type.getSpawnAABB(x, y, z))) continue;
+            if (!level.noCollision(type.getAABB(x, y, z))) continue;
             Mob mob = type.create(level);
             if (mob == null) return false;
             mob.moveTo(x, y, z, r.nextFloat() * 360F, 0);
-            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(p), MobSpawnType.SPAWNER, null);
+            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(p), MobSpawnType.SPAWNER, null, null);
             level.addFreshEntityWithPassengers(mob);
             mob.spawnAnim();
             return true;
@@ -103,14 +103,14 @@ public class NestBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider reg) {
-        super.loadAdditional(tag, reg);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         delay = tag.getInt("Delay");
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider reg) {
-        super.saveAdditional(tag, reg);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.putInt("Delay", delay);
     }
 }

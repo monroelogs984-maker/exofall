@@ -19,7 +19,7 @@ import net.minecraft.world.level.Level;
  * kills it, the Desert Sigil that opens the Dozen-legged Wrath's arena.
  */
 public class GoldenScarab extends Bug {
-    private static final BugSounds SOUNDS = BugSounds.of(null, SoundEvents.ARMADILLO_HURT, SoundEvents.SILVERFISH_DEATH,
+    private static final BugSounds SOUNDS = BugSounds.of(null, SoundEvents.TURTLE_HURT, SoundEvents.SILVERFISH_DEATH,
             SoundEvents.SILVERFISH_STEP, 1.0f);
 
     public GoldenScarab(EntityType<? extends PathfinderMob> type, Level level) {

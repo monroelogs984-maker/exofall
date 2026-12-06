@@ -1,5 +1,5 @@
 {
- "loader": "neoforge:separate_transforms",
+ "loader": "forge:separate_transforms",
  "gui_light": "front",
  "base": {
   "parent": "exofall:item/royal_grandhammer_3d"
@@ -7,21 +7,21 @@
  "perspectives": {
   "gui": {
    "parent": "minecraft:item/generated",
-   "loader": "neoforge:item_layers",
+   "loader": "forge:item_layers",
    "textures": {
     "layer0": "exofall:item/weapon_icon/royal_grandhammer"
    }
   },
   "ground": {
    "parent": "minecraft:item/generated",
-   "loader": "neoforge:item_layers",
+   "loader": "forge:item_layers",
    "textures": {
     "layer0": "exofall:item/weapon_icon/royal_grandhammer"
    }
   },
   "fixed": {
    "parent": "minecraft:item/generated",
-   "loader": "neoforge:item_layers",
+   "loader": "forge:item_layers",
    "textures": {
     "layer0": "exofall:item/weapon_icon/royal_grandhammer"
    }

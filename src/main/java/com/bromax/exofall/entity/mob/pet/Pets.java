@@ -49,7 +49,7 @@ public final class Pets {
     /** Grants one of Exofall's code-awarded advancements (criterion trigger "minecraft:impossible"). */
     public static void award(Player player, String advancement, String criterion) {
         if (!(player instanceof net.minecraft.server.level.ServerPlayer sp) || sp.getServer() == null) return;
-        var adv = sp.getServer().getAdvancements().get(com.bromax.exofall.Exofall.id(advancement));
+        var adv = sp.getServer().getAdvancements().getAdvancement(com.bromax.exofall.Exofall.id(advancement));
         if (adv != null) sp.getAdvancements().award(adv, criterion);
     }
 
@@ -136,7 +136,8 @@ public final class Pets {
         }
         particles(mob, true);
         java.util.UUID who = FEEDER.remove(mob.getUUID());
-        if (who != null && level.getPlayerByUUID(who) instanceof Player p) award(p, "breed", "bred");
+        Player p = who == null ? null : level.getPlayerByUUID(who);
+        if (p != null) award(p, "breed", "bred");
         level.addFreshEntity(new ExperienceOrb(level, mob.getX(), mob.getY(), mob.getZ(), 1 + mob.getRandom().nextInt(7)));
     }
 
@@ -200,21 +201,21 @@ public final class Pets {
                 player.displayClientMessage(Component.translatable("pet.exofall.too_young"), true);
                 return InteractionResult.CONSUME;
             }
-            ItemStack old = mob.getItemBySlot(EquipmentSlot.BODY);
-            mob.setItemSlot(EquipmentSlot.BODY, stack.copyWithCount(1));
-            mob.setGuaranteedDrop(EquipmentSlot.BODY);
+            ItemStack old = mob.getItemBySlot(EquipmentSlot.CHEST);
+            mob.setItemSlot(EquipmentSlot.CHEST, stack.copyWithCount(1));
+            mob.setGuaranteedDrop(EquipmentSlot.CHEST);
             if (!player.getAbilities().instabuild) stack.shrink(1);
             if (!old.isEmpty() && !player.getInventory().add(old)) mob.spawnAtLocation(old);
-            mob.level().playSound(null, mob, ((BugArmorItem) mob.getItemBySlot(EquipmentSlot.BODY).getItem()).getEquipSound().value(), SoundSource.NEUTRAL, 1.0f, 1.0f);
+            mob.level().playSound(null, mob, ((BugArmorItem) mob.getItemBySlot(EquipmentSlot.CHEST).getItem()).getEquipSound(), SoundSource.NEUTRAL, 1.0f, 1.0f);
             return InteractionResult.CONSUME;
         }
         if (shears) {
-            ItemStack old = mob.getItemBySlot(EquipmentSlot.BODY);
+            ItemStack old = mob.getItemBySlot(EquipmentSlot.CHEST);
             if (old.isEmpty()) return InteractionResult.PASS;
-            mob.setItemSlot(EquipmentSlot.BODY, ItemStack.EMPTY);
+            mob.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
             if (!player.getInventory().add(old)) mob.spawnAtLocation(old);
-            mob.level().playSound(null, mob, SoundEvents.ARMOR_UNEQUIP_WOLF, SoundSource.NEUTRAL, 1.0f, 1.0f);
-            stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+            mob.level().playSound(null, mob, SoundEvents.SHEEP_SHEAR, SoundSource.NEUTRAL, 1.0f, 1.0f);
+            stack.hurtAndBreak(1, player, pl -> pl.broadcastBreakEvent(hand));
             return InteractionResult.CONSUME;
         }
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;

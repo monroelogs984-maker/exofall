@@ -38,7 +38,7 @@ public final class ArenaGen {
     }
 
     private static double smooth(double e0, double e1, double v) {
-        double t = Math.clamp((v - e0) / (e1 - e0), 0.0, 1.0);
+        double t = net.minecraft.util.Mth.clamp((v - e0) / (e1 - e0), 0.0, 1.0);
         return t * t * (3 - 2 * t);
     }
 
@@ -231,7 +231,7 @@ public final class ArenaGen {
                     if (g < 0.07) return Blocks.LARGE_FERN.defaultBlockState()
                             .setValue(DoublePlantBlock.HALF, dy == 0 ? DoubleBlockHalf.LOWER : DoubleBlockHalf.UPPER);
                     if (dy == 0) {
-                        if (g < 0.32) return s(Blocks.SHORT_GRASS);
+                        if (g < 0.32) return s(Blocks.GRASS);
                         if (g < 0.42) return s(Blocks.FERN);
                     }
                 }

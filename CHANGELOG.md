@@ -1,3 +1,13 @@
+# BROMAX's Exofall 1.2.0 (Minecraft 1.20.1, Forge)
+
+First 1.20.1 Forge release: the full content of 1.2.0 for 1.21.1 NeoForge (all five meteors, bosses, Warrens, gear, pets, Field Guide).
+Needs GeckoLib 4.4+ and Curios 5.4+ for 1.20.1; JEI and Patchouli are optional.
+
+Differences from the 1.21.1 version:
+- The Crustbreaker takes a blaze rod instead of a breeze rod (breeze rods don't exist in 1.20.1).
+- Bug armour is worn in the pet's chest slot (1.20.1 has no body armour slot). It works the same.
+- Polished Chitinstone and Chitinstone Bricks use plain tuff sounds (1.20.1 has no tuff bricks).
+
 # BROMAX's Exofall 1.2.0 (Minecraft 1.21.1, NeoForge)
 
 ## The Colony Meteor

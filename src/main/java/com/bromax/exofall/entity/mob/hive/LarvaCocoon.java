@@ -24,8 +24,8 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 /**
  * A wax-silk cocoon stuck to the hive floor. While a player is within 24 blocks it ripens (2 min)
@@ -49,14 +49,14 @@ public class LarvaCocoon extends Bug implements Enemy, HiveMob {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(RIPENESS, 0);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(RIPENESS, 0);
     }
 
     /** Sets how ripe the cocoon is (0..1); the Waxen Queen lays nearly ripe ones. */
     public void setRipeness(float f) {
-        entityData.set(RIPENESS, (int) (Math.clamp(f, 0f, 1f) * HATCH_TICKS));
+        entityData.set(RIPENESS, (int) (net.minecraft.util.Mth.clamp(f, 0f, 1f) * HATCH_TICKS));
     }
 
     public float ripeness() {
@@ -108,7 +108,7 @@ public class LarvaCocoon extends Bug implements Enemy, HiveMob {
         Mob young = kind.create(sl);
         if (young != null) {
             young.moveTo(getX(), getY() + 0.5, getZ(), random.nextFloat() * 360, 0);
-            young.finalizeSpawn(sl, sl.getCurrentDifficultyAt(blockPosition()), MobSpawnType.BREEDING, null);
+            young.finalizeSpawn(sl, sl.getCurrentDifficultyAt(blockPosition()), MobSpawnType.BREEDING, null, null);
             sl.addFreshEntity(young);
         }
         sl.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.HONEYCOMB)), getX(), getY() + 0.7, getZ(), 24, 0.3, 0.4, 0.3, 0.08);

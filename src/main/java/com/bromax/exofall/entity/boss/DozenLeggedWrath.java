@@ -21,10 +21,10 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.entity.PartEntity;
+import net.minecraftforge.entity.PartEntity;
 import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -146,8 +146,8 @@ public class DozenLeggedWrath extends ExofallBoss {
     @Override
     protected void onEnrage() {
         var speed = getAttribute(Attributes.MOVEMENT_SPEED);
-        if (speed != null && !speed.hasModifier(ENRAGE_SPEED)) {
-            speed.addTransientModifier(new AttributeModifier(ENRAGE_SPEED, 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        if (speed != null && !com.bromax.exofall.port.Attr.has(speed, ENRAGE_SPEED)) {
+            speed.addTransientModifier(com.bromax.exofall.port.Attr.mod(ENRAGE_SPEED, 0.2, AttributeModifier.Operation.MULTIPLY_BASE));
         }
         level().playSound(null, blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 3f, 0.8f);
     }
@@ -155,7 +155,7 @@ public class DozenLeggedWrath extends ExofallBoss {
     @Override
     protected void onReset() {
         var speed = getAttribute(Attributes.MOVEMENT_SPEED);
-        if (speed != null) speed.removeModifier(ENRAGE_SPEED);
+        if (speed != null) com.bromax.exofall.port.Attr.remove(speed, ENRAGE_SPEED);
     }
 
     @Override
@@ -279,7 +279,7 @@ public class DozenLeggedWrath extends ExofallBoss {
             histReady = false;   // the body follows straight up out of the hole
             setHidden(false);
             triggerAnim("action", "erupt");
-            playSound(SoundEvents.GENERIC_EXPLODE.value(), 1.5f, 0.7f);
+            playSound(SoundEvents.GENERIC_EXPLODE, 1.5f, 0.7f);
             particlesAt(sand, lockedPoint.add(0, 0.5, 0), 60, 2.0, 0.3);
             hitRadius(lockedPoint, 3.2, 44, knock(this, 0.5, 1.0));
         }

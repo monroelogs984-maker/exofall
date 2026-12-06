@@ -2,20 +2,15 @@ package com.bromax.exofall.item;
 
 import com.bromax.exofall.Exofall;
 import com.bromax.exofall.registry.ModItems;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.bromax.exofall.port.DeferredItem;
 
 import java.util.EnumMap;
-import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
@@ -24,7 +19,7 @@ import java.util.function.Supplier;
  * (boots, leggings, chestplate, helmet); durability is a multiple of the per-slot base, Netherite = 37. Repaired with the
  * set's main dungeon-mob drop.
  */
-public enum ArmorSet {
+public enum ArmorSet implements ArmorMaterial {
     /** Swamp stealth: mobs notice you at up to half range, ambush bonus. 20 armour / 2.5 toughness. */
     MIREWEAVE("mireweave", new int[]{3, 6, 8, 3}, 2.5F, 0.0F, 37, 15, SoundEvents.ARMOR_EQUIP_LEATHER, () -> ModItems.BOGSILK_SPOOL.get()),
     /** Hive: full set gives +15% speed and constant Regeneration I. Diamond protection. */
@@ -36,20 +31,17 @@ public enum ArmorSet {
     /** Colony war gear: more damage with pets or other players close by. 20 armour / 3 toughness. */
     MARCHPLATE("marchplate", new int[]{3, 6, 8, 3}, 3.0F, 0.1F, 40, 15, SoundEvents.ARMOR_EQUIP_IRON, () -> ModItems.TRAPJAW_SPRING.get());
 
-    public static final DeferredRegister<ArmorMaterial> MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, Exofall.MOD_ID);
-
     public final String id;
     private final int[] defense;
     private final float toughness, knockback;
     private final int durability, enchant;
-    private final Holder<SoundEvent> sound;
+    private final SoundEvent sound;
     private final Supplier<Item> repair;
-    private DeferredHolder<ArmorMaterial, ArmorMaterial> material;
     public final Map<ArmorItem.Type, DeferredItem<ExofallArmorItem>> pieces = new EnumMap<>(ArmorItem.Type.class);
     /** Armour for a tamed bug (see {@link BugArmorItem}). */
     public DeferredItem<BugArmorItem> bugArmour;
 
-    ArmorSet(String id, int[] defense, float toughness, float knockback, int durability, int enchant, Holder<SoundEvent> sound, Supplier<Item> repair) {
+    ArmorSet(String id, int[] defense, float toughness, float knockback, int durability, int enchant, SoundEvent sound, Supplier<Item> repair) {
         this.id = id;
         this.defense = defense;
         this.toughness = toughness;
@@ -60,21 +52,43 @@ public enum ArmorSet {
         this.repair = repair;
     }
 
-    public Holder<ArmorMaterial> material() {
-        return material;
+    public ArmorMaterial material() {
+        return this;
     }
 
+    /** Vanilla's per-slot durability base (helmet 11, chestplate 16, leggings 15, boots 13). */
+    private static int baseDurability(ArmorItem.Type t) {
+        return switch (t) {
+            case HELMET -> 11;
+            case CHESTPLATE -> 16;
+            case LEGGINGS -> 15;
+            case BOOTS -> 13;
+        };
+    }
+
+    @Override public int getDurabilityForType(ArmorItem.Type t) { return baseDurability(t) * durability; }
+    @Override public int getDefenseForType(ArmorItem.Type t) {
+        return switch (t) {
+            case BOOTS -> defense[0];
+            case LEGGINGS -> defense[1];
+            case CHESTPLATE -> defense[2];
+            case HELMET -> defense[3];
+        };
+    }
+    @Override public int getEnchantmentValue() { return enchant; }
+    @Override public SoundEvent getEquipSound() { return sound; }
+    @Override public Ingredient getRepairIngredient() { return Ingredient.of(repair.get()); }
+    /** Texture: assets/exofall/textures/models/armor/<id>_layer_1/2.png */
+    @Override public String getName() { return Exofall.MOD_ID + ":" + id; }
+    @Override public float getToughness() { return toughness; }
+    @Override public float getKnockbackResistance() { return knockback; }
+
     /** Registers the materials and the 16 pieces; call from the mod constructor. */
-    public static void register(net.neoforged.bus.api.IEventBus bus) {
+    public static void register(net.minecraftforge.eventbus.api.IEventBus bus) {
         for (ArmorSet s : values()) {
-            s.material = MATERIALS.register(s.id, () -> new ArmorMaterial(
-                    Map.of(ArmorItem.Type.BOOTS, s.defense[0], ArmorItem.Type.LEGGINGS, s.defense[1],
-                            ArmorItem.Type.CHESTPLATE, s.defense[2], ArmorItem.Type.HELMET, s.defense[3], ArmorItem.Type.BODY, s.defense[2]),
-                    s.enchant, s.sound, () -> Ingredient.of(s.repair.get()),
-                    List.of(new ArmorMaterial.Layer(Exofall.id(s.id))), s.toughness, s.knockback));
             for (ArmorItem.Type t : new ArmorItem.Type[]{ArmorItem.Type.HELMET, ArmorItem.Type.CHESTPLATE, ArmorItem.Type.LEGGINGS, ArmorItem.Type.BOOTS}) {
                 s.pieces.put(t, ModItems.ITEMS.register(s.id + "_" + t.getName(), () -> new ExofallArmorItem(s, t,
-                        new Item.Properties().durability(t.getDurability(s.durability)).fireResistant()
+                        new Item.Properties().fireResistant()
                                 .rarity(net.minecraft.world.item.Rarity.EPIC))));
             }
         }
@@ -82,6 +96,5 @@ public enum ArmorSet {
             s.bugArmour = ModItems.ITEMS.register(s.id + "_bug_armour", () -> new BugArmorItem(s,
                     new Item.Properties().stacksTo(1).fireResistant().rarity(net.minecraft.world.item.Rarity.RARE)));
         }
-        MATERIALS.register(bus);
     }
 }

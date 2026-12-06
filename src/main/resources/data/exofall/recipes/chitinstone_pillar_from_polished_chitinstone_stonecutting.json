@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "exofall:polished_chitinstone"
+  },
+  "result": "exofall:chitinstone_pillar",
+  "count": 1
+}

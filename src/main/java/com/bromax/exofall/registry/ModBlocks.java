@@ -6,8 +6,8 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.bromax.exofall.port.DeferredBlock;
+import com.bromax.exofall.port.DeferredRegister;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,42 +24,42 @@ public final class ModBlocks {
 
     /** Meteor crust. Blast-proof, harder than obsidian; only drops to the meteoric tier (see ModTiers). */
     public static final DeferredBlock<Block> SHELLROCK = BLOCKS.register("shellrock",
-            () -> new Block(Properties.ofFullCopy(Blocks.BLACKSTONE)
+            () -> new Block(Properties.copy(Blocks.BLACKSTONE)
                     .strength(60.0F, 3_600_000.0F).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
 
     public static final DeferredBlock<Block> CHITINSTONE = BLOCKS.register("chitinstone",
-            () -> new Block(Properties.ofFullCopy(Blocks.TUFF).strength(2.0F, 8.0F)));
+            () -> new Block(Properties.copy(Blocks.TUFF).strength(2.0F, 8.0F)));
     public static final DeferredBlock<Block> POLISHED_CHITINSTONE = BLOCKS.register("polished_chitinstone",
-            () -> new Block(Properties.ofFullCopy(Blocks.POLISHED_TUFF).strength(2.0F, 8.0F)));
+            () -> new Block(Properties.copy(Blocks.TUFF).strength(2.0F, 8.0F)));
     public static final DeferredBlock<Block> CHITINSTONE_BRICKS = BLOCKS.register("chitinstone_bricks",
-            () -> new Block(Properties.ofFullCopy(Blocks.TUFF_BRICKS).strength(2.0F, 8.0F)));
+            () -> new Block(Properties.copy(Blocks.TUFF).strength(2.0F, 8.0F)));
     public static final DeferredBlock<RotatedPillarBlock> CHITINSTONE_PILLAR = BLOCKS.register("chitinstone_pillar",
-            () -> new RotatedPillarBlock(Properties.ofFullCopy(Blocks.TUFF_BRICKS).strength(2.0F, 8.0F)));
+            () -> new RotatedPillarBlock(Properties.copy(Blocks.TUFF).strength(2.0F, 8.0F)));
     public static final DeferredBlock<StairBlock> CHITINSTONE_BRICK_STAIRS = BLOCKS.register("chitinstone_brick_stairs",
-            () -> new StairBlock(CHITINSTONE_BRICKS.get().defaultBlockState(), Properties.ofFullCopy(CHITINSTONE_BRICKS.get())));
+            () -> new StairBlock(CHITINSTONE_BRICKS.get().defaultBlockState(), Properties.copy(CHITINSTONE_BRICKS.get())));
     public static final DeferredBlock<SlabBlock> CHITINSTONE_BRICK_SLAB = BLOCKS.register("chitinstone_brick_slab",
-            () -> new SlabBlock(Properties.ofFullCopy(CHITINSTONE_BRICKS.get())));
+            () -> new SlabBlock(Properties.copy(CHITINSTONE_BRICKS.get())));
     public static final DeferredBlock<WallBlock> CHITINSTONE_BRICK_WALL = BLOCKS.register("chitinstone_brick_wall",
-            () -> new WallBlock(Properties.ofFullCopy(CHITINSTONE_BRICKS.get()).forceSolidOn()));
+            () -> new WallBlock(Properties.copy(CHITINSTONE_BRICKS.get()).forceSolidOn()));
     public static final DeferredBlock<StairBlock> POLISHED_CHITINSTONE_STAIRS = BLOCKS.register("polished_chitinstone_stairs",
-            () -> new StairBlock(POLISHED_CHITINSTONE.get().defaultBlockState(), Properties.ofFullCopy(POLISHED_CHITINSTONE.get())));
+            () -> new StairBlock(POLISHED_CHITINSTONE.get().defaultBlockState(), Properties.copy(POLISHED_CHITINSTONE.get())));
     public static final DeferredBlock<SlabBlock> POLISHED_CHITINSTONE_SLAB = BLOCKS.register("polished_chitinstone_slab",
-            () -> new SlabBlock(Properties.ofFullCopy(POLISHED_CHITINSTONE.get())));
+            () -> new SlabBlock(Properties.copy(POLISHED_CHITINSTONE.get())));
 
     /** Soft glowing soil-stone; the only ground alien plants grow on. */
     public static final DeferredBlock<Block> GLOWMARL = BLOCKS.register("glowmarl",
-            () -> new Block(Properties.ofFullCopy(Blocks.CALCITE).strength(0.8F).lightLevel(s -> 6).sound(SoundType.MUD_BRICKS)));
+            () -> new Block(Properties.copy(Blocks.CALCITE).strength(0.8F).lightLevel(s -> 6).sound(SoundType.MUD_BRICKS)));
 
     /** 5x5 crafting table for meteor gear; also crafts everything a normal crafting table does. */
     public static final DeferredBlock<ShellrockTableBlock> SHELLROCK_CRAFTING_TABLE = BLOCKS.register("shellrock_crafting_table",
-            () -> new ShellrockTableBlock(Properties.ofFullCopy(Blocks.POLISHED_BLACKSTONE).strength(5.0F, 1200.0F)
+            () -> new ShellrockTableBlock(Properties.copy(Blocks.POLISHED_BLACKSTONE).strength(5.0F, 1200.0F)
                     .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE_TILES).mapColor(MapColor.TERRACOTTA_WHITE)));
 
     // ---- mob-made blocks (no items, no drops, they vanish on their own) ----
 
     /** Bogspinner web: a cobweb that disappears after 30 s. */
     public static final DeferredBlock<com.bromax.exofall.block.BogsilkWebBlock> BOGSILK_WEB = BLOCKS.register("bogsilk_web",
-            () -> new com.bromax.exofall.block.BogsilkWebBlock(Properties.ofFullCopy(Blocks.COBWEB).noLootTable()));
+            () -> new com.bromax.exofall.block.BogsilkWebBlock(Properties.copy(Blocks.COBWEB).noLootTable()));
     /** Propolis Spitter puddle: slows like honey, gone after 10 s. */
     public static final DeferredBlock<com.bromax.exofall.block.PropolisBlock> PROPOLIS = BLOCKS.register("propolis",
             () -> new com.bromax.exofall.block.PropolisBlock(Properties.of().mapColor(MapColor.COLOR_ORANGE).noCollission().instabreak()
@@ -73,26 +73,26 @@ public final class ModBlocks {
 
     static {
         NESTS.put(com.bromax.exofall.world.MeteorStyle.SWAMP, BLOCKS.register("mire_nest", () -> new NestBlock(com.bromax.exofall.world.MeteorStyle.SWAMP,
-                Properties.ofFullCopy(Blocks.PACKED_MUD).strength(4.0F, 6.0F).sound(SoundType.MUD).mapColor(MapColor.TERRACOTTA_BROWN))));
+                Properties.copy(Blocks.PACKED_MUD).strength(4.0F, 6.0F).sound(SoundType.MUD).mapColor(MapColor.TERRACOTTA_BROWN))));
         NESTS.put(com.bromax.exofall.world.MeteorStyle.HIVE, BLOCKS.register("brood_comb", () -> new NestBlock(com.bromax.exofall.world.MeteorStyle.HIVE,
-                Properties.ofFullCopy(Blocks.HONEYCOMB_BLOCK).strength(4.0F, 6.0F).sound(SoundType.CORAL_BLOCK).mapColor(MapColor.COLOR_ORANGE))));
+                Properties.copy(Blocks.HONEYCOMB_BLOCK).strength(4.0F, 6.0F).sound(SoundType.CORAL_BLOCK).mapColor(MapColor.COLOR_ORANGE))));
         NESTS.put(com.bromax.exofall.world.MeteorStyle.DESERT, BLOCKS.register("sand_burrow", () -> new NestBlock(com.bromax.exofall.world.MeteorStyle.DESERT,
-                Properties.ofFullCopy(Blocks.SANDSTONE).strength(4.0F, 6.0F).sound(SoundType.SAND).mapColor(MapColor.SAND))));
+                Properties.copy(Blocks.SANDSTONE).strength(4.0F, 6.0F).sound(SoundType.SAND).mapColor(MapColor.SAND))));
         NESTS.put(com.bromax.exofall.world.MeteorStyle.RAINFOREST, BLOCKS.register("rotwood_hollow", () -> new NestBlock(com.bromax.exofall.world.MeteorStyle.RAINFOREST,
-                Properties.ofFullCopy(Blocks.STRIPPED_MANGROVE_WOOD).strength(4.0F, 6.0F).sound(SoundType.NETHER_WOOD).mapColor(MapColor.TERRACOTTA_GREEN))));
+                Properties.copy(Blocks.STRIPPED_MANGROVE_WOOD).strength(4.0F, 6.0F).sound(SoundType.NETHER_WOOD).mapColor(MapColor.TERRACOTTA_GREEN))));
         NESTS.put(com.bromax.exofall.world.MeteorStyle.COLONY, BLOCKS.register("brood_mound", () -> new NestBlock(com.bromax.exofall.world.MeteorStyle.COLONY,
-                Properties.ofFullCopy(Blocks.PACKED_MUD).strength(4.0F, 6.0F).sound(SoundType.MUD).mapColor(MapColor.TERRACOTTA_ORANGE))));
+                Properties.copy(Blocks.PACKED_MUD).strength(4.0F, 6.0F).sound(SoundType.MUD).mapColor(MapColor.TERRACOTTA_ORANGE))));
     }
 
     // ---- boss arenas ----
 
     /** Fills the arena door until the sigil opens it; closes again behind the players while the boss fight lasts. */
     public static final DeferredBlock<Block> SIGIL_SEAL = BLOCKS.register("sigil_seal",
-            () -> new Block(Properties.ofFullCopy(Blocks.BEDROCK).strength(-1.0F, 3_600_000.0F).noLootTable()
+            () -> new Block(Properties.copy(Blocks.BEDROCK).strength(-1.0F, 3_600_000.0F).noLootTable()
                     .lightLevel(s -> 9).sound(SoundType.AMETHYST).mapColor(MapColor.COLOR_PURPLE)
                     .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
     public static final DeferredBlock<SigilSocketBlock> SIGIL_SOCKET = BLOCKS.register("sigil_socket",
-            () -> new SigilSocketBlock(Properties.ofFullCopy(Blocks.BEDROCK).strength(-1.0F, 3_600_000.0F).noLootTable()
+            () -> new SigilSocketBlock(Properties.copy(Blocks.BEDROCK).strength(-1.0F, 3_600_000.0F).noLootTable()
                     .lightLevel(s -> 5).sound(SoundType.DEEPSLATE_BRICKS)
                     .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
 
@@ -108,20 +108,20 @@ public final class ModBlocks {
     // ---- plants ----
 
     private static Properties plant(MapColor color) {
-        return Properties.ofFullCopy(Blocks.SHORT_GRASS).mapColor(color).offsetType(BlockBehaviour.OffsetType.NONE);
+        return Properties.copy(Blocks.GRASS).mapColor(color).offsetType(BlockBehaviour.OffsetType.NONE);
     }
 
     // Swamp
     public static final DeferredBlock<HangingPlantBlock> LANTERNPOD = BLOCKS.register("lanternpod",
             () -> new HangingPlantBlock(plant(MapColor.COLOR_YELLOW).lightLevel(s -> 12).sound(SoundType.SHROOMLIGHT), false));
     public static final DeferredBlock<SurfacePadBlock> BLADDERPAD = BLOCKS.register("bladderpad",
-            () -> new SurfacePadBlock(Properties.ofFullCopy(Blocks.LILY_PAD), true));
+            () -> new SurfacePadBlock(Properties.copy(Blocks.LILY_PAD), true));
     public static final DeferredBlock<ThornPlantBlock> SNARETONGUE = BLOCKS.register("snaretongue",
             () -> new ThornPlantBlock(plant(MapColor.COLOR_RED)));
     public static final DeferredBlock<AlienDoublePlantBlock> SAPCANE = BLOCKS.register("sapcane",
             () -> new AlienDoublePlantBlock(plant(MapColor.COLOR_LIGHT_GREEN)));
     public static final DeferredBlock<SurfacePadBlock> DRIFTMOSS = BLOCKS.register("driftmoss",
-            () -> new SurfacePadBlock(Properties.ofFullCopy(Blocks.LILY_PAD).sound(SoundType.MOSS_CARPET), false));
+            () -> new SurfacePadBlock(Properties.copy(Blocks.LILY_PAD).sound(SoundType.MOSS_CARPET), false));
     public static final DeferredBlock<HangingPlantBlock> WEEPVINE = BLOCKS.register("weepvine",
             () -> new HangingPlantBlock(plant(MapColor.COLOR_GREEN).sound(SoundType.WEEPING_VINES), true));
 
@@ -131,7 +131,7 @@ public final class ModBlocks {
     public static final DeferredBlock<AlienPlantBlock> WAXCAP = BLOCKS.register("waxcap",
             () -> new AlienPlantBlock(plant(MapColor.COLOR_ORANGE).sound(SoundType.FUNGUS)));
     public static final DeferredBlock<AmethystClusterBlock> ROYAL_AMBER = BLOCKS.register("royal_amber",
-            () -> new AmethystClusterBlock(7.0F, 3.0F, Properties.ofFullCopy(Blocks.AMETHYST_CLUSTER).mapColor(MapColor.COLOR_ORANGE).lightLevel(s -> 9)));
+            () -> new AmethystClusterBlock(7, 3, Properties.copy(Blocks.AMETHYST_CLUSTER).mapColor(MapColor.COLOR_ORANGE).lightLevel(s -> 9)));
 
     // Desert
     public static final DeferredBlock<ThornPlantBlock> DUNESPINE = BLOCKS.register("dunespine",
@@ -153,7 +153,7 @@ public final class ModBlocks {
     /** The Mortar Mason's temporary wall. */
     public static final DeferredBlock<com.bromax.exofall.block.MortarBlock> ANT_MORTAR = BLOCKS.register("ant_mortar",
             () -> new com.bromax.exofall.block.MortarBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties
-                    .ofFullCopy(net.minecraft.world.level.block.Blocks.PACKED_MUD).strength(0.6F)));
+                    .copy(net.minecraft.world.level.block.Blocks.PACKED_MUD).strength(0.6F)));
     public static final DeferredBlock<HangingPlantBlock> ROOTLACE = BLOCKS.register("rootlace",
             () -> new HangingPlantBlock(plant(MapColor.COLOR_BROWN).sound(SoundType.HANGING_ROOTS), true));
     public static final DeferredBlock<PuffballBlock> SPOREPUFF = BLOCKS.register("sporepuff",
@@ -169,7 +169,7 @@ public final class ModBlocks {
 
     public static final DeferredBlock<AlienSaplingBlock> CAPWOOD_SAPLING = sapling("capwood_sapling", AlienSaplingBlock.Species.CAPWOOD);
     private static DeferredBlock<AlienSaplingBlock> sapling(String id, AlienSaplingBlock.Species species) {
-        return BLOCKS.register(id, () -> new AlienSaplingBlock(species, Properties.ofFullCopy(Blocks.OAK_SAPLING)));
+        return BLOCKS.register(id, () -> new AlienSaplingBlock(species, Properties.copy(Blocks.OAK_SAPLING)));
     }
 
 
@@ -185,8 +185,8 @@ public final class ModBlocks {
     public static final List<Ward> WARDED = new ArrayList<>();
 
     private static Properties wardedProps(Block src) {
-        return Properties.ofFullCopy(src).strength(-1.0F, 3_600_000.0F).noLootTable()
-                .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK).isValidSpawn(Blocks::never);
+        return Properties.copy(src).strength(-1.0F, 3_600_000.0F).noLootTable()
+                .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK).isValidSpawn((s, l, p, t) -> false);
     }
 
     private static void ward(String name, Supplier<? extends Block> src, Function<Properties, ? extends Block> ctor) {

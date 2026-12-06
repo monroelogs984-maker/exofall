@@ -32,11 +32,11 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 /**
  * Swamp leech. Lurks in murky pools and only hunts things that are in the water. The tell: ripples
@@ -58,7 +58,7 @@ public class MireLeech extends Bug implements Enemy {
         super(type, level);
         this.moveControl = new SmoothSwimmingMoveControl(this, 85, 10, 0.1F, 0.5F, false);
         this.lookControl = new SmoothSwimmingLookControl(this, 20);
-        setPathfindingMalus(PathType.WATER, 0.0F);
+        setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
         this.xpReward = 4;
     }
 
@@ -71,9 +71,9 @@ public class MireLeech extends Bug implements Enemy {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(HOST, -1);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(HOST, -1);
     }
 
     @Nullable
@@ -205,7 +205,7 @@ public class MireLeech extends Bug implements Enemy {
     }
 
     @Override
-    public boolean canDrownInFluidType(net.neoforged.neoforge.fluids.FluidType type) {
+    public boolean canDrownInFluidType(net.minecraftforge.fluids.FluidType type) {
         return false;
     }
 

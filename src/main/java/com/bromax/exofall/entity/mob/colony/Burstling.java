@@ -22,8 +22,8 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 /**
  * Dungeon suicide defender. Within 3 blocks it stops and swells for 1.5 s, then bursts: 18 damage and sticky resin
@@ -48,9 +48,9 @@ public class Burstling extends Bug implements Enemy {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(SWELLING, false);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(SWELLING, false);
     }
 
     @Override
@@ -64,7 +64,7 @@ public class Burstling extends Bug implements Enemy {
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true) {
             @Override public boolean canUse() { return !entityData.get(SWELLING) && super.canUse(); }
             @Override public boolean canContinueToUse() { return !entityData.get(SWELLING) && super.canContinueToUse(); }
-            @Override protected boolean canPerformAttack(LivingEntity e) { return false; }
+            @Override protected void checkAndPerformAttack(LivingEntity e, double distSqr) { }
         });
         goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.8));
         AntGoals.targets(this, targetSelector);
@@ -91,7 +91,7 @@ public class Burstling extends Bug implements Enemy {
     private void burst(ServerLevel sl) {
         sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.HONEY_BLOCK.defaultBlockState()), getX(), getY() + 0.5, getZ(), 80, 1.4, 0.6, 1.4, 0.2);
         playSound(SoundEvents.HONEY_BLOCK_BREAK, 2.0f, 0.5f);
-        playSound(SoundEvents.GENERIC_EXPLODE.value(), 0.7f, 1.7f);
+        playSound(SoundEvents.GENERIC_EXPLODE, 0.7f, 1.7f);
         for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(RADIUS),
                 e -> e != this && e.isAlive() && !(e instanceof Bug b && !b.isTamedPet()) && e.distanceToSqr(this) <= RADIUS * RADIUS)) {
             if (e.hurt(damageSources().mobAttack(this), DAMAGE)) e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 3), this);

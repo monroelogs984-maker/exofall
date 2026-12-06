@@ -24,14 +24,14 @@ import org.jetbrains.annotations.Nullable;
 /** A lobbed glob (bog mud, queen's wax): damage plus a lingering effect. Drawn as its item. */
 public class BossGlob extends ThrowableItemProjectile {
     private float damage = 6;
-    @Nullable private Holder<MobEffect> effect;
+    @Nullable private MobEffect effect;
     private int effectTicks, effectAmp;
 
     public BossGlob(EntityType<? extends BossGlob> type, Level level) {
         super(type, level);
     }
 
-    public static BossGlob shoot(ExofallBoss owner, Item look, float damage, @Nullable Holder<MobEffect> effect, int ticks, int amp) {
+    public static BossGlob shoot(ExofallBoss owner, Item look, float damage, @Nullable MobEffect effect, int ticks, int amp) {
         BossGlob g = new BossGlob(com.bromax.exofall.registry.ModEntities.BOSS_GLOB.get(), owner.level());
         g.setOwner(owner);
         g.setItem(new ItemStack(look));
@@ -48,8 +48,8 @@ public class BossGlob extends ThrowableItemProjectile {
     }
 
     @Override
-    protected double getDefaultGravity() {
-        return 0.04;
+    protected float getGravity() {
+        return (float) (0.04);
     }
 
     @Override
@@ -97,7 +97,7 @@ public class BossGlob extends ThrowableItemProjectile {
         super.addAdditionalSaveData(tag);
         tag.putFloat("Damage", damage);
         if (effect != null) {
-            tag.putString("Effect", effect.unwrapKey().map(k -> k.location().toString()).orElse(""));
+            tag.putString("Effect", String.valueOf(BuiltInRegistries.MOB_EFFECT.getKey(effect)));
             tag.putInt("EffectTicks", effectTicks);
             tag.putInt("EffectAmp", effectAmp);
         }
@@ -109,7 +109,7 @@ public class BossGlob extends ThrowableItemProjectile {
         damage = tag.getFloat("Damage");
         if (tag.contains("Effect")) {
             ResourceLocation id = ResourceLocation.tryParse(tag.getString("Effect"));
-            effect = id == null ? null : BuiltInRegistries.MOB_EFFECT.getHolder(id).map(h -> (Holder<MobEffect>) h).orElse(null);
+            effect = id == null ? null : BuiltInRegistries.MOB_EFFECT.get(id);
             effectTicks = tag.getInt("EffectTicks");
             effectAmp = tag.getInt("EffectAmp");
         }

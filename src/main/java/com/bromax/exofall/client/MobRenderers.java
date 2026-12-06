@@ -82,9 +82,9 @@ public final class MobRenderers {
 
         @Override
         public void preRender(PoseStack pose, com.bromax.exofall.entity.mob.hive.Honeyguard g, BakedGeoModel model, @Nullable MultiBufferSource buffers,
-                              @Nullable VertexConsumer buffer, boolean isReRender, float partialTick, int light, int overlay, int colour) {
+                              @Nullable VertexConsumer buffer, boolean isReRender, float partialTick, int light, int overlay, float red, float green, float blue, float alpha) {
             model.getBone("shield").ifPresent(b -> b.setHidden(!g.hasShield()));
-            super.preRender(pose, g, model, buffers, buffer, isReRender, partialTick, light, overlay, colour);
+            super.preRender(pose, g, model, buffers, buffer, isReRender, partialTick, light, overlay, red, green, blue, alpha);
         }
     }
 
@@ -100,14 +100,14 @@ public final class MobRenderers {
         }
 
         @Override
-        protected void applyRotations(com.bromax.exofall.entity.mob.rainforest.CanopyAssassin a, PoseStack pose, float age, float yaw, float partialTick, float nativeScale) {
+        protected void applyRotations(com.bromax.exofall.entity.mob.rainforest.CanopyAssassin a, PoseStack pose, float age, float yaw, float partialTick) {
             if (flipped(a)) {
                 // flip about Z; under the flip a Y turn runs backwards, so the yaw is negated to keep the heading
                 pose.translate(0, a.getBbHeight(), 0);
                 pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(180));
-                super.applyRotations(a, pose, age, -yaw, partialTick, nativeScale);
+                super.applyRotations(a, pose, age, -yaw, partialTick);
             } else {
-                super.applyRotations(a, pose, age, yaw, partialTick, nativeScale);
+                super.applyRotations(a, pose, age, yaw, partialTick);
             }
         }
     }
@@ -120,19 +120,19 @@ public final class MobRenderers {
 
         @Override
         public void preRender(PoseStack pose, com.bromax.exofall.entity.mob.colony.CaskAnt a, BakedGeoModel model, @Nullable MultiBufferSource buffers,
-                              @Nullable VertexConsumer buffer, boolean isReRender, float partialTick, int light, int overlay, int colour) {
+                              @Nullable VertexConsumer buffer, boolean isReRender, float partialTick, int light, int overlay, float red, float green, float blue, float alpha) {
             model.getBone("nectar").ifPresent(b -> b.setHidden(!a.full()));
-            super.preRender(pose, a, model, buffers, buffer, isReRender, partialTick, light, overlay, colour);
+            super.preRender(pose, a, model, buffers, buffer, isReRender, partialTick, light, overlay, red, green, blue, alpha);
         }
 
         @Override
-        protected void applyRotations(com.bromax.exofall.entity.mob.colony.CaskAnt a, PoseStack pose, float age, float yaw, float partialTick, float nativeScale) {
+        protected void applyRotations(com.bromax.exofall.entity.mob.colony.CaskAnt a, PoseStack pose, float age, float yaw, float partialTick) {
             if (a.hanging()) {
                 pose.translate(0, a.getBbHeight(), 0);
                 pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(180));
-                super.applyRotations(a, pose, age, -yaw, partialTick, nativeScale);
+                super.applyRotations(a, pose, age, -yaw, partialTick);
             } else {
-                super.applyRotations(a, pose, age, yaw, partialTick, nativeScale);
+                super.applyRotations(a, pose, age, yaw, partialTick);
             }
         }
     }
@@ -145,9 +145,9 @@ public final class MobRenderers {
 
         @Override
         public void preRender(PoseStack pose, Roller roller, BakedGeoModel model, @Nullable MultiBufferSource buffers, @Nullable VertexConsumer buffer,
-                              boolean isReRender, float partialTick, int light, int overlay, int colour) {
+                              boolean isReRender, float partialTick, int light, int overlay, float red, float green, float blue, float alpha) {
             model.getBone("boulder").ifPresent(b -> b.setHidden(!roller.hasBoulder()));
-            super.preRender(pose, roller, model, buffers, buffer, isReRender, partialTick, light, overlay, colour);
+            super.preRender(pose, roller, model, buffers, buffer, isReRender, partialTick, light, overlay, red, green, blue, alpha);
         }
     }
 
@@ -169,7 +169,7 @@ public final class MobRenderers {
 
         @Override
         public void setCustomAnimations(com.bromax.exofall.entity.boss.DozenLeggedWrath w, long id,
-                                        software.bernie.geckolib.animation.AnimationState<com.bromax.exofall.entity.boss.DozenLeggedWrath> state) {
+                                        software.bernie.geckolib.core.animation.AnimationState<com.bromax.exofall.entity.boss.DozenLeggedWrath> state) {
             super.setCustomAnimations(w, id, state);
             float pt = state.getPartialTick();
             for (int i = 1; i <= com.bromax.exofall.entity.boss.DozenLeggedWrath.SEGMENTS; i++) {

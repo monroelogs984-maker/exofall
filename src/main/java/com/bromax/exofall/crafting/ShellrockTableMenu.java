@@ -16,12 +16,10 @@ import net.minecraft.world.inventory.ResultSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.CommonHooks;
+import net.minecraftforge.common.ForgeHooks;
 
 import java.util.Optional;
 
@@ -56,22 +54,21 @@ public class ShellrockTableMenu extends AbstractContainerMenu {
     }
 
     /** The recipe the grid matches: a table recipe first, then vanilla crafting. */
-    static Optional<RecipeHolder<? extends Recipe<CraftingInput>>> find(Level level, CraftingInput in) {
+    static Optional<? extends Recipe<CraftingContainer>> find(Level level, CraftingContainer in) {
         var rm = level.getRecipeManager();
-        Optional<RecipeHolder<ShellrockRecipe>> own = rm.getRecipeFor(ModRecipes.SHELLROCK_TYPE.get(), in, level);
-        if (own.isPresent()) return Optional.of(own.get());
-        return rm.getRecipeFor(RecipeType.CRAFTING, in, level).map(h -> h);
+        Optional<ShellrockRecipe> own = rm.getRecipeFor(ModRecipes.SHELLROCK_TYPE.get(), in, level);
+        if (own.isPresent()) return own;
+        return rm.getRecipeFor(RecipeType.CRAFTING, in, level);
     }
 
     @Override
     public void slotsChanged(Container container) {
         access.execute((level, pos) -> {
             if (!(player instanceof ServerPlayer sp)) return;
-            CraftingInput in = craftSlots.asCraftInput();
             ItemStack out = ItemStack.EMPTY;
-            Optional<RecipeHolder<? extends Recipe<CraftingInput>>> found = find(level, in);
+            Optional<? extends Recipe<CraftingContainer>> found = find(level, craftSlots);
             if (found.isPresent() && resultSlots.setRecipeUsed(level, sp, found.get())) {
-                ItemStack made = found.get().value().assemble(in, level.registryAccess());
+                ItemStack made = found.get().assemble(craftSlots, level.registryAccess());
                 if (made.isItemEnabled(level.enabledFeatures())) out = made;
             }
             resultSlots.setItem(0, out);
@@ -138,30 +135,25 @@ public class ShellrockTableMenu extends AbstractContainerMenu {
         @Override
         public void onTake(Player p, ItemStack stack) {
             checkTakeAchievements(stack);
-            CraftingInput.Positioned pos = grid.asPositionedCraftInput();
-            CraftingInput in = pos.input();
             Level level = p.level();
-            CommonHooks.setCraftingPlayer(p);
-            NonNullList<ItemStack> rest = find(level, in).map(h -> h.value().getRemainingItems(in))
-                    .orElseGet(() -> NonNullList.withSize(in.size(), ItemStack.EMPTY));
-            CommonHooks.setCraftingPlayer(null);
-            for (int y = 0; y < in.height(); y++) {
-                for (int x = 0; x < in.width(); x++) {
-                    int slot = x + pos.left() + (y + pos.top()) * grid.getWidth();
-                    ItemStack have = grid.getItem(slot);
-                    ItemStack left = rest.get(x + y * in.width());
-                    if (!have.isEmpty()) {
-                        grid.removeItem(slot, 1);
-                        have = grid.getItem(slot);
-                    }
-                    if (!left.isEmpty()) {
-                        if (have.isEmpty()) grid.setItem(slot, left);
-                        else if (ItemStack.isSameItemSameComponents(have, left)) {
-                            left.grow(have.getCount());
-                            grid.setItem(slot, left);
-                        } else if (!player.getInventory().add(left)) {
-                            player.drop(left, false);
-                        }
+            ForgeHooks.setCraftingPlayer(p);
+            NonNullList<ItemStack> rest = find(level, grid).map(r -> r.getRemainingItems(grid))
+                    .orElseGet(() -> NonNullList.withSize(grid.getContainerSize(), ItemStack.EMPTY));
+            ForgeHooks.setCraftingPlayer(null);
+            for (int slot = 0; slot < rest.size(); slot++) {
+                ItemStack have = grid.getItem(slot);
+                ItemStack left = rest.get(slot);
+                if (!have.isEmpty()) {
+                    grid.removeItem(slot, 1);
+                    have = grid.getItem(slot);
+                }
+                if (!left.isEmpty()) {
+                    if (have.isEmpty()) grid.setItem(slot, left);
+                    else if (ItemStack.isSameItemSameTags(have, left)) {
+                        left.grow(have.getCount());
+                        grid.setItem(slot, left);
+                    } else if (!player.getInventory().add(left)) {
+                        player.drop(left, false);
                     }
                 }
             }

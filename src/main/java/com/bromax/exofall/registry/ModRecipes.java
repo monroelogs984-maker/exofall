@@ -7,8 +7,8 @@ import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.bromax.exofall.port.DeferredHolder;
+import com.bromax.exofall.port.DeferredRegister;
 
 /** The Shellrock Crafting Table's recipe type, serializer and menu. */
 public final class ModRecipes {

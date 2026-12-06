@@ -61,7 +61,7 @@ public class ExofallBoatItem extends Item {
         if (!level.isClientSide) {
             level.addFreshEntity(boat);
             level.gameEvent(player, GameEvent.ENTITY_PLACE, at);
-            stack.consume(1, player);
+            if (!player.getAbilities().instabuild) stack.shrink(1);
         }
         player.awardStat(Stats.ITEM_USED.get(this));
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());

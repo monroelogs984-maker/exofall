@@ -20,10 +20,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.minecraftforge.fluids.FluidType;
 import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 /**
  * Terror of the Bog: a giant water scorpion. Moves (each with a wind-up you can see):
@@ -224,7 +224,7 @@ public class TerrorOfTheBog extends ExofallBoss {
             teleportTo(lockedPoint.x, lockedPoint.y, lockedPoint.z);
             setHidden(false);
             triggerAnim("action", "erupt");
-            playSound(SoundEvents.GENERIC_EXPLODE.value(), 1.5f, 0.6f);
+            playSound(SoundEvents.GENERIC_EXPLODE, 1.5f, 0.6f);
             particlesAt(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MUD.defaultBlockState()), lockedPoint.add(0, 0.5, 0), 60, 2.0, 0.3);
             hitRadius(lockedPoint, 3.2, 50, knock(this, 0.6, 0.9));
         }

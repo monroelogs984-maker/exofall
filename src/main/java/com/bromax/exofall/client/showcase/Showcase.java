@@ -37,21 +37,21 @@ import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.world.level.chunk.ChunkStatus;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
-import net.neoforged.neoforge.client.event.RenderHandEvent;
-import net.neoforged.neoforge.client.event.RenderNameTagEvent;
-import net.neoforged.neoforge.client.event.ScreenEvent;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.client.event.RenderGuiEvent;
+import net.minecraftforge.client.event.RenderHandEvent;
+import net.minecraftforge.client.event.RenderNameTagEvent;
+import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.common.MinecraftForge;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -96,7 +96,7 @@ public final class Showcase {
     private StringBuilder times;
 
     public static void register() {
-        if (ENABLED) NeoForge.EVENT_BUS.register(new Showcase());
+        if (ENABLED) MinecraftForge.EVENT_BUS.register(new Showcase());
     }
 
     // ---------------------------------------------------------------- world
@@ -108,7 +108,7 @@ public final class Showcase {
         Minecraft mc = Minecraft.getInstance();
         mc.tell(() -> {
             if (mc.getLevelSource().levelExists(WORLD)) {
-                mc.createWorldOpenFlows().openWorld(WORLD, () -> mc.setScreen(new TitleScreen()));
+                mc.createWorldOpenFlows().loadLevel(new TitleScreen(), WORLD);
                 return;
             }
             GameRules rules = new GameRules();
@@ -120,13 +120,13 @@ public final class Showcase {
             LevelSettings settings = new LevelSettings(WORLD, GameType.CREATIVE, false, Difficulty.EASY, true, rules,
                     new WorldDataConfiguration(net.minecraft.world.level.DataPackConfig.DEFAULT, FeatureFlags.DEFAULT_FLAGS));
             mc.createWorldOpenFlows().createFreshLevel(WORLD, settings, new WorldOptions(20261113L, true, false),
-                    access -> access.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.NORMAL).value().createWorldDimensions(),
-                    new TitleScreen());
+                    access -> access.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.NORMAL).value().createWorldDimensions());
         });
     }
 
     @SubscribeEvent
-    public void onClientTick(ClientTickEvent.Post event) {
+    public void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null || mc.getSingleplayerServer() == null) return;
         mc.getToasts().clear();
@@ -172,7 +172,7 @@ public final class Showcase {
             return;
         }
         if (--waitTicks > 0) return;
-        if (waitTicks == 0 && !mc.levelRenderer.hasRenderedAllSections()) {
+        if (waitTicks == 0 && !mc.levelRenderer.hasRenderedAllChunks()) {
             waitTicks = 1;   // keep waiting for the chunks to finish
             if (tick % 100 == 0) Exofall.LOGGER.info("[showcase] waiting for chunks ({})", shots.get(shotIndex).name());
             return;
@@ -223,7 +223,7 @@ public final class Showcase {
         serverBusy = true;
         server.execute(() -> {
             try {
-                if (ctx.player == null) ctx.player = server.getPlayerList().getPlayers().getFirst();
+                if (ctx.player == null) ctx.player = server.getPlayerList().getPlayers().get(0);
                 job.accept(ctx);
             } catch (Exception e) {
                 Exofall.LOGGER.error("[showcase] server job", e);
@@ -253,11 +253,12 @@ public final class Showcase {
 
     @SubscribeEvent
     public void onNameTag(RenderNameTagEvent event) {
-        if (hideHud) event.setCanRender(net.neoforged.neoforge.common.util.TriState.FALSE);
+        if (hideHud) event.setResult(net.minecraftforge.eventbus.api.Event.Result.DENY);
     }
 
     @SubscribeEvent
-    public void onRenderFrame(RenderFrameEvent.Post event) {
+    public void onRenderFrame(TickEvent.RenderTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
         if (!recording) return;
         times.append(frame).append(' ').append((Util.getNanos() - recordStart) / 1_000_000L).append('\n');
         saveFrame(Minecraft.getInstance(), new File(clipDir, String.format("%05d.png", frame++)));
@@ -400,7 +401,7 @@ public final class Showcase {
             Mob mantis = actor(c, ModEntities.APEX_MANTIS.get(), boss.x, boss.z, ac.getY() + 2, eye, 0);
             return new Camera(eye, boss.add(0, 2.4, 0));
         }, 120, 90, c -> {
-            if (c.clipTick == 10 && !c.actors.isEmpty()) trigger(c.actors.getFirst(), "combo");
+            if (c.clipTick == 10 && !c.actors.isEmpty()) trigger(c.actors.get(0), "combo");
         }));
         // the Red Marshal in its arena, sweeping
         shots.add(new Shot("boss_red_marshal", c -> {
@@ -423,7 +424,7 @@ public final class Showcase {
                 Vec3 at = ahead(cam, (double) p[2], (double) p[3]);
                 Mob mob = actor(c, (EntityType<?>) p[0], at.x, at.z, (int) cam.eye().y, cam.eye(), (float) p[4]);
                 Pets.tame(mob, (Pet) mob, c.player);
-                mob.setItemSlot(EquipmentSlot.BODY, new ItemStack(((ArmorSet) p[1]).bugArmour.get()));
+                mob.setItemSlot(EquipmentSlot.CHEST, new ItemStack(((ArmorSet) p[1]).bugArmour.get()));
             }
             return cam;
         }, 160, 0, null));
@@ -490,9 +491,9 @@ public final class Showcase {
             return new Camera(eye, boss.add(0, 2.0, 0));
         }, 100, 165, c -> {
             if (c.actors.isEmpty()) return;
-            if (c.clipTick == 20) trigger(c.actors.getFirst(), "combo");
-            if (c.clipTick == 95) trigger(c.actors.getFirst(), "guard");
-            if (c.clipTick == 128) trigger(c.actors.getFirst(), "riposte");
+            if (c.clipTick == 20) trigger(c.actors.get(0), "combo");
+            if (c.clipTick == 95) trigger(c.actors.get(0), "guard");
+            if (c.clipTick == 128) trigger(c.actors.get(0), "riposte");
         }));
     }
 

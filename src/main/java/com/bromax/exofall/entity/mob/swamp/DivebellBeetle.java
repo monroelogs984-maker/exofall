@@ -23,10 +23,10 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.Vec3;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 /**
  * Swamp meteor diving beetle. Neutral: swims the pools rowing with its oar legs, carrying an air
@@ -41,7 +41,7 @@ public class DivebellBeetle extends Bug {
         super(type, level);
         this.moveControl = new SmoothSwimmingMoveControl(this, 85, 10, 0.1F, 0.5F, false);
         this.lookControl = new SmoothSwimmingLookControl(this, 20);
-        setPathfindingMalus(PathType.WATER, 0.0F);
+        setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
         this.xpReward = 5;
     }
 
@@ -73,7 +73,7 @@ public class DivebellBeetle extends Bug {
     }
 
     @Override
-    public boolean canDrownInFluidType(net.neoforged.neoforge.fluids.FluidType type) {
+    public boolean canDrownInFluidType(net.minecraftforge.fluids.FluidType type) {
         return false;
     }
 

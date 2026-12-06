@@ -14,12 +14,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimatableManager;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.PlayState;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
@@ -31,6 +31,11 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  */
 public abstract class Bug extends PathfinderMob implements GeoEntity, com.bromax.exofall.entity.mob.pet.Pet,
         com.bromax.exofall.entity.mob.pet.Pets.BabySize {
+    @Override
+    protected float getStandingEyeHeight(net.minecraft.world.entity.Pose pose, net.minecraft.world.entity.EntityDimensions dims) {
+        return com.bromax.exofall.registry.ModEntities.eyeHeight(getType(), dims);
+    }
+
     public static final RawAnimation IDLE = RawAnimation.begin().thenLoop("misc.idle");
     public static final RawAnimation WALK = RawAnimation.begin().thenLoop("move.walk");
     public static final RawAnimation FLY = RawAnimation.begin().thenLoop("move.fly");
@@ -168,9 +173,9 @@ public abstract class Bug extends PathfinderMob implements GeoEntity, com.bromax
     }
 
     @Override
-    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(PET_BABY, false);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(PET_BABY, false);
     }
 
     @Override

@@ -50,7 +50,7 @@ public final class Arenas {
         boss.moveTo(centre.getX() + 0.5, centre.getY(), centre.getZ() + 0.5, yaw, 0);
         boss.setYHeadRot(yaw);
         boss.setYBodyRot(yaw);
-        boss.finalizeSpawn(level, level.getCurrentDifficultyAt(centre), MobSpawnType.TRIGGERED, null);
+        boss.finalizeSpawn(level, level.getCurrentDifficultyAt(centre), MobSpawnType.TRIGGERED, null, null);
         boss.setHome(centre, door, true);
         level.addFreshEntity(boss);
         openSeal(level, centre, door);

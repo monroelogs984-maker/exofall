@@ -33,8 +33,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 /**
  * Desert pit trapper. The first time it settles on sand it digs a funnel (radius 3, 2 deep) and
@@ -65,9 +65,9 @@ public class Antlion extends Bug implements Enemy {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(PIT, false);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(PIT, false);
     }
 
     public boolean inPit() {

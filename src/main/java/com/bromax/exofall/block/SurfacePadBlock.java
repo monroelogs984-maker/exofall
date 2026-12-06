@@ -1,6 +1,5 @@
 package com.bromax.exofall.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -20,18 +19,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * puffing a slowing gas around it, then is gone.
  */
 public class SurfacePadBlock extends WaterlilyBlock {
-    public static final MapCodec<SurfacePadBlock> CODEC = simpleCodec(p -> new SurfacePadBlock(p, false));
 
     private final boolean bursts;
 
     public SurfacePadBlock(Properties props, boolean bursts) {
         super(props);
         this.bursts = bursts;
-    }
-
-    @Override
-    public MapCodec<WaterlilyBlock> codec() {
-        return (MapCodec<WaterlilyBlock>) (MapCodec<?>) CODEC;
     }
 
     @Override

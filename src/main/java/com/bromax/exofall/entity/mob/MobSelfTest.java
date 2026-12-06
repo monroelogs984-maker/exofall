@@ -116,7 +116,7 @@ public final class MobSelfTest {
             fp.setHealth(20);
             ts.setTarget(fp);
             tick(ts, fp, 60);
-            out.add("tomb scorpion: target hp " + fp.getHealth() + ", sandbound " + fp.hasEffect(ModEffects.SANDBOUND));
+            out.add("tomb scorpion: target hp " + fp.getHealth() + ", sandbound " + fp.hasEffect(ModEffects.SANDBOUND.get()));
             ts.discard();
             fp.removeAllEffects();
 
@@ -129,7 +129,7 @@ public final class MobSelfTest {
             fp.setHealth(20);
             tick(ca, fp, 40);
             out.add("canopy assassin: clinging " + clung + String.format(" at +%.1f", hangY) + ", target hp " + fp.getHealth()
-                    + ", bleeding " + fp.hasEffect(ModEffects.BLEEDING) + ", on ground " + !ca.isClinging());
+                    + ", bleeding " + fp.hasEffect(ModEffects.BLEEDING.get()) + ", on ground " + !ca.isClinging());
             ca.discard();
             fp.removeAllEffects();
             clearAbove(level, o);
@@ -152,7 +152,7 @@ public final class MobSelfTest {
     private static <T extends Mob> T spawn(ServerLevel level, EntityType<T> type, BlockPos p) {
         T m = type.create(level);
         m.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, 0, 0);
-        m.finalizeSpawn(level, level.getCurrentDifficultyAt(p), MobSpawnType.COMMAND, null);
+        m.finalizeSpawn(level, level.getCurrentDifficultyAt(p), MobSpawnType.COMMAND, null, null);
         level.addFreshEntity(m);
         return m;
     }

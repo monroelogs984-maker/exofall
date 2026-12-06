@@ -3,16 +3,16 @@ package com.bromax.exofall.entity.mob;
 import com.bromax.exofall.Exofall;
 import com.bromax.exofall.registry.ModEntities;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
 
 /** Attributes and natural-spawn rules. Which mobs spawn where is set in each meteor biome's spawners. */
-@EventBusSubscriber(modid = Exofall.MOD_ID)
+@EventBusSubscriber(modid = Exofall.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 public final class MobSetup {
     @SubscribeEvent
     public static void attributes(EntityAttributeCreationEvent event) {
@@ -58,73 +58,73 @@ public final class MobSetup {
 
     /** Meteor interiors are lit by plants, so monsters ignore light; they only spawn in meteor biomes anyway. */
     @SubscribeEvent
-    public static void spawnPlacements(RegisterSpawnPlacementsEvent event) {
-        event.register(ModEntities.MUDGRUB.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                Mudgrub::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.GLASSWING.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                Monster::checkAnyLightMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.BLOODGNAT.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                Monster::checkAnyLightMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.DIVEBELL_BEETLE.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                com.bromax.exofall.entity.mob.swamp.DivebellBeetle::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.REEDMANTIS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.COMBWASP.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.STINGER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.NURSEMAID.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.WAXMITE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.LARVA_COCOON.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.SANDDIVER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.SHIELDBACK.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.EMBER_BEETLE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anySolidGround, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.ROLLER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.GOLDEN_SCARAB.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anySolidGround, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.TWIGWALKER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anySolidGround, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.BLOOMMANTIS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.LEAFCUTTER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anySolidGround, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.LANTERN_MOTH.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.BOGSPINNER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.MIRE_LEECH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                com.bromax.exofall.entity.mob.swamp.MireLeech::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.HONEYGUARD.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.PROPOLIS_SPITTER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.ANTLION.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.TOMB_SCORPION.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.CANOPY_ASSASSIN.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.POUNCER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.SCENTRUNNER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.GATEHEAD.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.MORTAR_MASON.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anySolidGround, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.CASK_ANT.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anySolidGround, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.TRAPJAW.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.BURSTLING.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                MobSetup::anyLightHostile, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+    public static void spawnPlacements(SpawnPlacementRegisterEvent event) {
+        event.register(ModEntities.MUDGRUB.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Mudgrub::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.GLASSWING.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkAnyLightMonsterSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.BLOODGNAT.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkAnyLightMonsterSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.DIVEBELL_BEETLE.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.bromax.exofall.entity.mob.swamp.DivebellBeetle::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.REEDMANTIS.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.COMBWASP.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.STINGER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.NURSEMAID.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.WAXMITE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.LARVA_COCOON.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.SANDDIVER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.SHIELDBACK.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.EMBER_BEETLE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anySolidGround, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.ROLLER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.GOLDEN_SCARAB.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anySolidGround, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.TWIGWALKER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anySolidGround, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.BLOOMMANTIS.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.LEAFCUTTER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anySolidGround, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.LANTERN_MOTH.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.BOGSPINNER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.MIRE_LEECH.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.bromax.exofall.entity.mob.swamp.MireLeech::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.HONEYGUARD.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.PROPOLIS_SPITTER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.ANTLION.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.TOMB_SCORPION.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.CANOPY_ASSASSIN.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.POUNCER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.SCENTRUNNER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.GATEHEAD.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.MORTAR_MASON.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anySolidGround, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.CASK_ANT.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anySolidGround, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.TRAPJAW.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntities.BURSTLING.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MobSetup::anyLightHostile, SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 
     /** Hostile bugs: any light level (meteor interiors are plant-lit), not in Peaceful. */

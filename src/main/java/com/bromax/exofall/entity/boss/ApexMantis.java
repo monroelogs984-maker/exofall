@@ -16,8 +16,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 /**
  * Apex Mantis: a towering green mantis with blade-arms. Moves:
@@ -156,7 +156,7 @@ public class ApexMantis extends ExofallBoss {
         if (landedAt < 0 && t > 18 && onGround()) {
             landedAt = t;
             setDeltaMovement(Vec3.ZERO);
-            playSound(SoundEvents.GENERIC_EXPLODE.value(), 1.2f, 1.2f);
+            playSound(SoundEvents.GENERIC_EXPLODE, 1.2f, 1.2f);
             particlesAt(new BlockParticleOption(ParticleTypes.BLOCK, getBlockStateOn()), position(), 40, 2.0, 0.2);
             hitRadius(position(), 3.2, 36, knock(this, 0.9, 0.4));
         }

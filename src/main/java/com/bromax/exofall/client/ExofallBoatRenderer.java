@@ -62,7 +62,7 @@ public class ExofallBoatRenderer extends EntityRenderer<Boat> {
         pose.mulPose(Axis.YP.rotationDegrees(90.0F));
         model.setupAnim(boat, partial, 0.0F, -0.1F, 0.0F, 0.0F);
         VertexConsumer vc = buffers.getBuffer(model.renderType(textures[i]));
-        model.renderToBuffer(pose, vc, light, OverlayTexture.NO_OVERLAY);
+        model.renderToBuffer(pose, vc, light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
         if (!boat.isUnderWater() && model instanceof WaterPatchModel patch) {
             patch.waterPatch().render(pose, buffers.getBuffer(RenderType.waterMask()), light, OverlayTexture.NO_OVERLAY);
         }

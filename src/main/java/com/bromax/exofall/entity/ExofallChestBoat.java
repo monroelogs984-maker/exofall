@@ -19,9 +19,9 @@ public class ExofallChestBoat extends ChestBoat implements BoatWood.Holder {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(WOOD, 0);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(WOOD, 0);
     }
 
     @Override public BoatWood exofallWood() { return BoatWood.byId(entityData.get(WOOD)); }

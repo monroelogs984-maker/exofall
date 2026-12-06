@@ -3,9 +3,9 @@ package com.bromax.exofall.entity.boss;
 import com.bromax.exofall.Exofall;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import java.util.Map;
 import java.util.UUID;
@@ -31,7 +31,7 @@ public final class BossCinematics {
     }
 
     @SubscribeEvent
-    public static void onDamage(LivingIncomingDamageEvent event) {
+    public static void onDamage(LivingHurtEvent event) {
         if (event.getEntity() instanceof Player p && watching(p)) event.setCanceled(true);
     }
 

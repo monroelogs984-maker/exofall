@@ -194,7 +194,7 @@ public final class DungeonCheck {
             if (!right) { bad.add(what + " is " + s.getBlock().getName().getString()); continue; }
             if (!reachableNear(pos) && !(p.kind() == PropKind.BARREL && reachableNear(pos.below()))) { bad.add(what + " out of reach"); continue; }
             if (p.kind() == PropKind.CHEST && level.getBlockState(pos.above()).isRedstoneConductor(level, pos.above())) { bad.add(what + " lid blocked"); continue; }
-            if (p.kind() == PropKind.CHEST && level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity c && c.getLootTable() == null) {
+            if (p.kind() == PropKind.CHEST && level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity c && !c.saveWithoutMetadata().contains("LootTable")) {
                 bad.add(what + " has no loot table"); continue;
             }
             propsOk++;

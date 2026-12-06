@@ -1,46 +1,67 @@
 plugins {
-    id 'net.neoforged.gradle.userdev' version '7.1.38'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'org.spongepowered.mixin' version '0.7.+'
 }
 
-// mod_version is what the game shows (mods list, neoforge.mods.toml via the manifest); the jar name adds the MC version
+// mod_version is what the game shows (mods list, mods.toml via the manifest); the jar name adds the MC version
 ext.mod_version = '1.2.0'
-version = "${mod_version}-1.21.1"
+version = "${mod_version}-1.20.1"
 group = 'com.bromax.exofall'
 
 base {
     archivesName = 'exofall'
 }
 
-java {
-    toolchain.languageVersion = JavaLanguageVersion.of(21)
-}
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
-runs {
-    configureEach {
-        systemProperty 'neoforge.logging.console.level', 'info'
-        modSource project.sourceSets.main
-    }
-    client {
-        // CurseForge art capture: ./gradlew runClient -PexofallShowcase [-PexofallShowcaseOnly=<shot name part>]
-        if (project.hasProperty('exofallShowcase')) {
-            systemProperty 'exofall.showcase', 'true'
-            if (project.hasProperty('exofallShowcaseOnly')) systemProperty 'exofall.showcase.only', project.property('exofallShowcaseOnly')
+minecraft {
+    mappings channel: 'official', version: "${minecraft_version}"
+
+    runs {
+        configureEach {
+            property 'forge.logging.console.level', 'info'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+            mods {
+                exofall { source sourceSets.main }
+            }
+        }
+        client {
+            workingDirectory project.file('runs/client')
+            // CurseForge art capture: ./gradlew runClient -PexofallShowcase [-PexofallShowcaseOnly=<shot name part>]
+            if (project.hasProperty('exofallShowcase')) {
+                property 'exofall.showcase', 'true'
+                if (project.hasProperty('exofallShowcaseOnly')) property 'exofall.showcase.only', project.property('exofallShowcaseOnly')
+            }
+        }
+        server {
+            workingDirectory project.file('runs/server')
+            args '--nogui'
         }
     }
-    server { programArgument '--nogui' }
+}
+
+mixin {
+    add sourceSets.main, 'exofall.refmap.json'
+    config 'exofall.mixins.json'
+}
+
+repositories {
+    // Local copies of the jars the 1.20.1 test pack ships (libs/ is git-ignored, see README)
+    flatDir { dir 'libs' }
 }
 
 dependencies {
-    implementation "net.neoforged:neoforge:21.1.265"
-    // Mob models/animations. Compiled against the exact GeckoLib jar S202 ships (copy it into libs/,
-    // libs/ is git-ignored: ~/Documents/curseforge/minecraft/Instances/S202Neoforge/mods/).
-    implementation files('libs/geckolib-neoforge-1.21.1-4.9.3.jar')
-    // Baubles (Curios slots). Same jar S202 ships, also git-ignored in libs/.
-    implementation files('libs/curios-neoforge-9.5.1+1.21.1.jar')
-    // JEI page for the Shellrock table (optional at runtime). Same jar as the Exofall Testing instance, git-ignored in libs/.
-    compileOnly files('libs/jei-1.21.1-neoforge-19.64.0.455.jar')
-    // Field Guide (optional at runtime): 5x5 recipe page processor. Same jar S202 ships, git-ignored in libs/.
-    compileOnly files('libs/Patchouli-1.21.1-93-NEOFORGE.jar')
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    // Mob models/animations
+    implementation fg.deobf('local:geckolib:4.8.5')
+    // Baubles (Curios slots)
+    implementation fg.deobf('local:curios:5.14.1')
+    // JEI page for the Shellrock table (optional at runtime)
+    compileOnly fg.deobf('local:jei:15.75.0.242')
+    // Field Guide (optional at runtime): 5x5 recipe page processor
+    compileOnly fg.deobf('local:patchouli:85')
 }
 
 jar {
@@ -53,16 +74,19 @@ jar {
             'Implementation-Title'  : project.name,
             'Implementation-Version': "${mod_version}",
             'Implementation-Vendor' : 'BROMAX',
+            'MixinConfigs'          : 'exofall.mixins.json',
         ])
     }
 }
 
-// Copies the built jar into a TEST instance (never the shipping S202 instance, its mods folder gets exported).
+jar.finalizedBy('reobfJar')
+
+// Copies the built jar into a TEST instance (never a shipping pack instance, its mods folder gets exported).
 // Override with: ./gradlew deploy -PdeployInstance="Some Instance". Only run with the game closed.
 tasks.register('deploy') {
     dependsOn build
     doLast {
-        def instance = project.findProperty('deployInstance') ?: 'Exofall Testing'
+        def instance = project.findProperty('deployInstance') ?: '1.20.1testing1'
         def modsDir = file("/home/glenn/Documents/curseforge/minecraft/Instances/${instance}/mods")
         if (!modsDir.isDirectory()) {
             throw new GradleException("[DEPLOY] No mods folder at ${modsDir}. Create the instance or pass -PdeployInstance=...")
@@ -79,3 +103,5 @@ tasks.register('deploy') {
         println "[DEPLOY] exofall ${version} -> ${instance}"
     }
 }
+
+tasks.withType(JavaCompile).configureEach { options.compilerArgs << '-Xmaxerrs' << '5000' }

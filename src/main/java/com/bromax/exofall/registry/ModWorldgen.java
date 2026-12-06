@@ -8,8 +8,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.bromax.exofall.port.DeferredHolder;
+import com.bromax.exofall.port.DeferredRegister;
 
 public final class ModWorldgen {
     public static final DeferredRegister<StructureType<?>> STRUCTURE_TYPES =
@@ -18,7 +18,7 @@ public final class ModWorldgen {
             DeferredRegister.create(Registries.STRUCTURE_PIECE, Exofall.MOD_ID);
 
     public static final DeferredHolder<StructureType<?>, StructureType<MeteorStructure>> METEOR =
-            STRUCTURE_TYPES.register("meteor", () -> () -> MeteorStructure.CODEC);
+            STRUCTURE_TYPES.register("meteor", () -> () -> MeteorStructure.CODEC.codec());
     public static final DeferredHolder<StructurePieceType, StructurePieceType> METEOR_PIECE =
             STRUCTURE_PIECES.register("meteor", () -> (StructurePieceType.ContextlessType) MeteorPiece::new);
 

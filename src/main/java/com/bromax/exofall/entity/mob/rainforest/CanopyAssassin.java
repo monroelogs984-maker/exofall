@@ -36,8 +36,8 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 /**
  * Rainforest assassin bug. Hangs upside-down under ceilings (tunnel roofs, canopy leaves). The
@@ -70,9 +70,9 @@ public class CanopyAssassin extends Bug implements Enemy {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(STATE, GROUND);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(STATE, GROUND);
     }
 
     public int state() {
@@ -105,8 +105,8 @@ public class CanopyAssassin extends Bug implements Enemy {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData data) {
-        SpawnGroupData d = super.finalizeSpawn(level, difficulty, reason, data);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData data, @org.jetbrains.annotations.Nullable net.minecraft.nbt.CompoundTag tag) {
+        SpawnGroupData d = super.finalizeSpawn(level, difficulty, reason, data, tag);
         BlockPos ceiling = ceiling();
         if (ceiling != null) {
             moveTo(getX(), ceiling.getY() - getBbHeight(), getZ());

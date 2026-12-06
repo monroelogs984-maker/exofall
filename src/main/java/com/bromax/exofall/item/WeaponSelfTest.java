@@ -12,8 +12,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.common.util.FakePlayerFactory;
 
 /** Dev check for the weapons' on-hit effects (calls the hit hooks directly; vanilla attack maths is not under test). */
 public final class WeaponSelfTest {
@@ -25,10 +25,10 @@ public final class WeaponSelfTest {
         for (var w : List.of(ModItems.QUADBLADE_OF_THE_SANDS, ModItems.ROYAL_GRANDHAMMER, ModItems.GLASSWING_SCYTHE, ModItems.SERRATED_LONGSWORD)) {
             ItemStack stack = new ItemStack(w.get());
             fp.setItemSlot(EquipmentSlot.MAINHAND, stack);
-            double dmg = 1 + stack.getAttributeModifiers().modifiers().stream()
-                    .filter(e -> e.attribute().equals(Attributes.ATTACK_DAMAGE)).mapToDouble(e -> e.modifier().amount()).sum();
-            double spd = 4 + stack.getAttributeModifiers().modifiers().stream()
-                    .filter(e -> e.attribute().equals(Attributes.ATTACK_SPEED)).mapToDouble(e -> e.modifier().amount()).sum();
+            double dmg = 1 + stack.getAttributeModifiers(EquipmentSlot.MAINHAND).get(Attributes.ATTACK_DAMAGE).stream()
+                    .mapToDouble(m -> m.getAmount()).sum();
+            double spd = 4 + stack.getAttributeModifiers(EquipmentSlot.MAINHAND).get(Attributes.ATTACK_SPEED).stream()
+                    .mapToDouble(m -> m.getAmount()).sum();
             Husk t = EntityType.HUSK.create(level);
             t.setNoAi(true);
             t.getAttribute(Attributes.MAX_HEALTH).setBaseValue(200);
@@ -39,7 +39,7 @@ public final class WeaponSelfTest {
             switch (w.get().kind) {
                 case QUADBLADE -> {
                     w.get().hurtEnemy(stack, t, fp);
-                    var e = t.getEffect(ModEffects.SANDBOUND);
+                    var e = t.getEffect(ModEffects.SANDBOUND.get());
                     out.add(name + " dmg " + dmg + " spd " + spd + ": sandbound " + (e == null ? "MISSING" : e.getDuration() + "t")
                             + ", speed " + String.format("%.4f -> %.4f", t.getAttribute(Attributes.MOVEMENT_SPEED).getBaseValue(), t.getAttributeValue(Attributes.MOVEMENT_SPEED)));
                 }
@@ -64,12 +64,12 @@ public final class WeaponSelfTest {
                     for (int hit = 0; hit < 4; hit++) {
                         w.get().hurtEnemy(stack, t, fp);
                         for (int i = 0; i < 12; i++) t.tick();
-                        var e = t.getEffect(ModEffects.BLEEDING);
+                        var e = t.getEffect(ModEffects.BLEEDING.get());
                         sb.append(" hit").append(hit + 1).append(" stacks ").append(e == null ? 0 : e.getAmplifier() + 1)
                                 .append(" dur ").append(e == null ? 0 : e.getDuration());
                     }
                     for (int i = 0; i < 80; i++) t.tick();
-                    sb.append("; bled ").append(hp0 - t.getHealth()).append(" hp total, effect left: ").append(t.hasEffect(ModEffects.BLEEDING));
+                    sb.append("; bled ").append(hp0 - t.getHealth()).append(" hp total, effect left: ").append(t.hasEffect(ModEffects.BLEEDING.get()));
                     out.add(sb.toString());
                 }
             }

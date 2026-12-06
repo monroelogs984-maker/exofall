@@ -58,7 +58,7 @@ final class PetJobTest {
                 fp.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.SHEARS));
                 m.interact(fp, InteractionHand.MAIN_HAND);
                 tick(m, 2);
-                boolean off = m.getItemBySlot(EquipmentSlot.BODY).isEmpty() && fp.getInventory().countItem(ArmorSet.ANCIENTSTONE.bugArmour.get()) > 0;
+                boolean off = m.getItemBySlot(EquipmentSlot.CHEST).isEmpty() && fp.getInventory().countItem(ArmorSet.ANCIENTSTONE.bugArmour.get()) > 0;
                 fp.getInventory().clearContent();
                 double after = m.getAttributeValue(Attributes.ARMOR);
                 out.add(String.format("%s: owner %s, hp x%.1f, modes %s, armour %.0f>%.0f>%.0f (kb %.1f), shears return it %s",
@@ -143,10 +143,10 @@ final class PetJobTest {
             Arrow arrow = new Arrow(EntityType.ARROW, level);
             made.add(arrow);
             float bareHit = hit(carapace, level.damageSources().arrow(arrow, null), 4);
-            carapace.setItemSlot(EquipmentSlot.BODY, new ItemStack(ArmorSet.REINFORCED_CARAPACE.bugArmour.get()));
+            carapace.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ArmorSet.REINFORCED_CARAPACE.bugArmour.get()));
             tick(carapace, 2);
             float armHit = hit(carapace, level.damageSources().arrow(arrow, null), 4);
-            carapace.setItemSlot(EquipmentSlot.BODY, new ItemStack(ArmorSet.ANCIENTSTONE.bugArmour.get()));
+            carapace.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ArmorSet.ANCIENTSTONE.bugArmour.get()));
             tick(carapace, 2);
             float ancHit = hit(carapace, level.damageSources().arrow(arrow, null), 4);
             out.add(String.format("arrow on a Shieldback: bare %.2f, Ancientstone %.2f, Carapace %.2f (Carapace should be lowest)", bareHit, ancHit, armHit));

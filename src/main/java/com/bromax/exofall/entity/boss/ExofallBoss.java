@@ -39,10 +39,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -92,20 +91,21 @@ public abstract class ExofallBoss extends Bug implements Enemy, Hideable {
         super(type, level);
         this.bossBar = new ServerBossEvent(getDisplayName(), colour, BossEvent.BossBarOverlay.NOTCHED_10);
         this.xpReward = 500;
+        setMaxUpStep(1.5F);
         setPersistenceRequired();
     }
 
     public static AttributeSupplier.Builder bossAttrs(double health, double damage, double armor, double speed) {
         return attrs(health, damage, armor, speed).add(Attributes.FOLLOW_RANGE, 40).add(Attributes.KNOCKBACK_RESISTANCE, 0.9)
-                .add(Attributes.ARMOR_TOUGHNESS, 6).add(Attributes.STEP_HEIGHT, 1.5);
+                .add(Attributes.ARMOR_TOUGHNESS, 6);
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(STATE, FIGHT);
-        builder.define(HIDDEN, false);
-        builder.define(ENRAGED, false);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(STATE, FIGHT);
+        this.entityData.define(HIDDEN, false);
+        this.entityData.define(ENRAGED, false);
     }
 
     public int state() {
@@ -224,7 +224,7 @@ public abstract class ExofallBoss extends Bug implements Enemy, Hideable {
             if (p instanceof ServerPlayer sp && sawIntro.add(sp.getUUID())) {
                 anyNew = true;
                 BossCinematics.begin(sp, INTRO_TICKS);
-                PacketDistributor.sendToPlayer(sp, new CinematicPayload(getId(), INTRO_TICKS));
+                com.bromax.exofall.network.ExofallNetwork.sendToPlayer(sp, new CinematicPayload(getId(), INTRO_TICKS));
             }
         }
         if (!anyNew) introTicks = INTRO_TICKS - 25;   // everyone has seen it: just the roar
@@ -417,7 +417,7 @@ public abstract class ExofallBoss extends Bug implements Enemy, Hideable {
         return hit;
     }
 
-    protected static Consumer<LivingEntity> effect(net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> eff, int ticks, int amp) {
+    protected static Consumer<LivingEntity> effect(net.minecraft.world.effect.MobEffect eff, int ticks, int amp) {
         return e -> e.addEffect(new MobEffectInstance(eff, ticks, amp));
     }
 
@@ -437,7 +437,7 @@ public abstract class ExofallBoss extends Bug implements Enemy, Hideable {
         M m = type.create(sl);
         if (m == null) return null;
         m.moveTo(at.x, at.y, at.z, random.nextFloat() * 360, 0);
-        m.finalizeSpawn(sl, sl.getCurrentDifficultyAt(m.blockPosition()), net.minecraft.world.entity.MobSpawnType.MOB_SUMMONED, null);
+        m.finalizeSpawn(sl, sl.getCurrentDifficultyAt(m.blockPosition()), net.minecraft.world.entity.MobSpawnType.MOB_SUMMONED, null, null);
         if (target != null) m.setTarget(target);
         sl.addFreshEntity(m);
         sl.sendParticles(ParticleTypes.POOF, at.x, at.y + 0.5, at.z, 8, 0.3, 0.3, 0.3, 0.02);
@@ -494,13 +494,13 @@ public abstract class ExofallBoss extends Bug implements Enemy, Hideable {
     @Override public boolean shouldDespawnInPeaceful() { return false; }
     @Override public boolean removeWhenFarAway(double d) { return false; }
     @Override public boolean requiresCustomPersistence() { return true; }
-    @Override public boolean canChangeDimensions(Level from, Level to) { return false; }
+    @Override public boolean canChangeDimensions() { return false; }
     @Override protected boolean canRide(Entity e) { return false; }
     @Override public boolean causeFallDamage(float d, float m, DamageSource s) { return false; }
     @Override public boolean isPushable() { return false; }
     @Override protected void pushEntities() {}
     @Override public boolean addEffect(MobEffectInstance e, @Nullable Entity src) {
-        return !e.getEffect().value().isBeneficial() && e.getDuration() > 100 ? super.addEffect(new MobEffectInstance(e.getEffect(), 100, Math.min(1, e.getAmplifier())), src) : super.addEffect(e, src);
+        return !e.getEffect().isBeneficial() && e.getDuration() > 100 ? super.addEffect(new MobEffectInstance(e.getEffect(), 100, Math.min(1, e.getAmplifier())), src) : super.addEffect(e, src);
     }
 
     @Override
@@ -533,7 +533,7 @@ public abstract class ExofallBoss extends Bug implements Enemy, Hideable {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        NbtUtils.readBlockPos(tag, "Home").ifPresent(h -> home = h);
+        if (tag.contains("Home", Tag.TAG_COMPOUND)) home = NbtUtils.readBlockPos(tag.getCompound("Home"));
         if (tag.contains("Door")) door = Direction.byName(tag.getString("Door"));
         if (tag.contains("BossState")) setState(tag.getInt("BossState"));
         entityData.set(ENRAGED, tag.getBoolean("Enraged"));
