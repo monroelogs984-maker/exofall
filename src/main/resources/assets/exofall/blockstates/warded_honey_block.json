@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/warded_honey_block"
+    "normal": {
+      "model": "exofall:warded_honey_block"
     }
   }
 }

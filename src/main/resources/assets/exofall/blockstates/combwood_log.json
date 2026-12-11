@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "exofall:block/combwood_log_horizontal",
+      "model": "exofall:combwood_log",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "exofall:block/combwood_log"
+      "model": "exofall:combwood_log"
     },
     "axis=z": {
-      "model": "exofall:block/combwood_log_horizontal",
+      "model": "exofall:combwood_log",
       "x": 90
     }
   }

@@ -1,1 +1,7 @@
-{"variants":{"":{"model":"exofall:block/bogsilk_web"}}}
+{
+  "variants": {
+    "normal": {
+      "model": "exofall:bogsilk_web"
+    }
+  }
+}

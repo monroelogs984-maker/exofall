@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/ant_mortar"
+    "normal": {
+      "model": "exofall:ant_mortar"
     }
   }
 }

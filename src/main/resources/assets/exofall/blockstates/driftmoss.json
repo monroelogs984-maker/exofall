@@ -1,19 +1,19 @@
 {
   "variants": {
-    "": [
+    "normal": [
       {
-        "model": "exofall:block/driftmoss"
+        "model": "exofall:driftmoss"
       },
       {
-        "model": "exofall:block/driftmoss",
+        "model": "exofall:driftmoss",
         "y": 90
       },
       {
-        "model": "exofall:block/driftmoss",
+        "model": "exofall:driftmoss",
         "y": 180
       },
       {
-        "model": "exofall:block/driftmoss",
+        "model": "exofall:driftmoss",
         "y": 270
       }
     ]

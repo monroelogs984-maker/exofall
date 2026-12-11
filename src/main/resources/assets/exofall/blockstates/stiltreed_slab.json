@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "exofall:block/stiltreed_slab"
-    },
-    "type=double": {
-      "model": "minecraft:block/mangrove_planks"
+      "model": "exofall:stiltreed_slab"
     },
     "type=top": {
-      "model": "exofall:block/stiltreed_slab_top"
+      "model": "exofall:stiltreed_slab_top"
+    },
+    "type=double": {
+      "model": "exofall:stiltreed_planks"
     }
   }
 }

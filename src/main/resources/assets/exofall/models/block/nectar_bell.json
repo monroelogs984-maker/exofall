@@ -2,6 +2,5 @@
   "parent": "minecraft:block/cross",
   "textures": {
     "cross": "exofall:block/nectar_bell"
-  },
-  "render_type": "minecraft:cutout"
+  }
 }

@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/combwood_sapling"
+    "stage=0": {
+      "model": "exofall:combwood_sapling"
+    },
+    "stage=1": {
+      "model": "exofall:combwood_sapling"
     }
   }
 }

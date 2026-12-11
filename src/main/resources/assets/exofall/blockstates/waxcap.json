@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/waxcap"
+    "normal": {
+      "model": "exofall:waxcap"
     }
   }
 }

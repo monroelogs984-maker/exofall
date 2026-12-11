@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/door_bottom_left_open",
-  "textures": {
-    "bottom": "exofall:block/capwood_door_bottom",
-    "top": "exofall:block/capwood_door_top"
-  },
-  "render_type": "minecraft:cutout"
-}

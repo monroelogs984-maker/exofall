@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/sigil_seal"
+    "normal": {
+      "model": "exofall:sigil_seal"
     }
   }
 }

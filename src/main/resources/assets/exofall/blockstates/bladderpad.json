@@ -1,19 +1,19 @@
 {
   "variants": {
-    "": [
+    "normal": [
       {
-        "model": "exofall:block/bladderpad"
+        "model": "exofall:bladderpad"
       },
       {
-        "model": "exofall:block/bladderpad",
+        "model": "exofall:bladderpad",
         "y": 90
       },
       {
-        "model": "exofall:block/bladderpad",
+        "model": "exofall:bladderpad",
         "y": 180
       },
       {
-        "model": "exofall:block/bladderpad",
+        "model": "exofall:bladderpad",
         "y": 270
       }
     ]

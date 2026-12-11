@@ -1,80 +1,82 @@
 package com.bromax.exofall.block;
 
-import com.bromax.exofall.registry.ModBlockEntities;
 import com.bromax.exofall.registry.ModBlocks;
 import com.bromax.exofall.world.MeteorStyle;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.block.BaseEntityBlock;
-import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.block.Block;
+import net.minecraft.block.ITileEntityProvider;
+import net.minecraft.block.SoundType;
+import net.minecraft.block.material.MapColor;
+import net.minecraft.block.material.Material;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.init.Items;
+import net.minecraft.item.Item;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.EnumParticleTypes;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
+
+import java.util.Random;
 
 /**
  * A meteor's bug nest: a lump riddled with holes that keeps letting out that meteor's bugs while a player is near
  * (see {@link NestBlockEntity}). Found in the Warrens and in the shacks above them. Breaking it drops experience.
  */
-public class NestBlock extends BaseEntityBlock {
-
+public class NestBlock extends Block implements ITileEntityProvider {
     private final MeteorStyle style;
 
-    public NestBlock(MeteorStyle style, Properties props) {
-        super(props);
+    public NestBlock(MeteorStyle style, Material mat, MapColor color, SoundType sound) {
+        super(mat, color);
         this.style = style;
+        setHardness(4.0F);
+        setResistance(6.0F);
+        setSoundType(sound);
+        setHarvestLevel(mat == Material.WOOD ? "axe" : mat == Material.SAND || mat == Material.GROUND ? "shovel" : "pickaxe", 0);
     }
 
     public MeteorStyle style() {
         return style;
     }
 
-    public static BlockState forStyle(MeteorStyle style) {
-        return ModBlocks.NESTS.get(style).get().defaultBlockState();
-    }
-
-
-    @Override
-    public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
+    public static IBlockState forStyle(MeteorStyle style) {
+        return ModBlocks.NESTS.get(style).get().getDefaultState();
     }
 
     @Override
-    public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new NestBlockEntity(pos, state);
+    public TileEntity createNewTileEntity(World world, int meta) {
+        return new NestBlockEntity();
     }
 
     @Override
-    public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, ModBlockEntities.NEST.get(), NestBlockEntity::serverTick);
+    public boolean hasTileEntity(IBlockState state) {
+        return true;
     }
 
     @Override
-    public int getExpDrop(BlockState state, net.minecraft.world.level.LevelReader level, RandomSource random, BlockPos pos, int fortune, int silkTouch) {
-        return 15 + random.nextInt(15) + random.nextInt(15);
+    public Item getItemDropped(IBlockState state, Random rand, int fortune) {
+        return Items.AIR;
+    }
+
+    @Override
+    public int getExpDrop(IBlockState state, IBlockAccess world, BlockPos pos, int fortune) {
+        Random r = world instanceof World ? ((World) world).rand : new Random();
+        return 15 + r.nextInt(15) + r.nextInt(15);
     }
 
     /** Something always stirring in the holes. */
     @Override
-    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource r) {
+    public void randomDisplayTick(IBlockState state, World world, BlockPos pos, Random r) {
         if (r.nextInt(3) != 0) return;
-        ParticleOptions p = switch (style) {
-            case SWAMP -> ParticleTypes.MYCELIUM;
-            case HIVE -> ParticleTypes.DRIPPING_HONEY;
-            case DESERT -> ParticleTypes.WHITE_ASH;
-            case RAINFOREST -> ParticleTypes.SPORE_BLOSSOM_AIR;
-            case COLONY -> ParticleTypes.WHITE_ASH;
-        };
+        EnumParticleTypes p;
+        switch (style) {
+            case SWAMP: p = EnumParticleTypes.TOWN_AURA; break;
+            case HIVE: p = EnumParticleTypes.DRIP_LAVA; break;
+            case RAINFOREST: p = EnumParticleTypes.SPELL_MOB_AMBIENT; break;
+            default: p = EnumParticleTypes.SUSPENDED_DEPTH; break;
+        }
         double x = pos.getX() + r.nextDouble(), y = pos.getY() + (style == MeteorStyle.HIVE ? 0.05 : 0.6 + r.nextDouble() * 0.5),
                 z = pos.getZ() + r.nextDouble();
-        level.addParticle(p, x, y, z, 0, 0.02, 0);
-        if (r.nextInt(4) == 0) level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 0, 0.03, 0);
+        world.spawnParticle(p, x, y, z, 0, 0.02, 0);
+        if (r.nextInt(4) == 0) world.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 0, 0.03, 0);
     }
 }

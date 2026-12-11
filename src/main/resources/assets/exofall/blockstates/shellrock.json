@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/shellrock"
+    "normal": {
+      "model": "exofall:shellrock"
     }
   }
 }

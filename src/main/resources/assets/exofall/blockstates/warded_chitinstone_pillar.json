@@ -1,16 +1,16 @@
 {
   "variants": {
-    "axis=x": {
-      "model": "exofall:block/chitinstone_pillar_horizontal",
-      "x": 90,
-      "y": 90
-    },
     "axis=y": {
-      "model": "exofall:block/chitinstone_pillar"
+      "model": "exofall:warded_chitinstone_pillar"
     },
     "axis=z": {
-      "model": "exofall:block/chitinstone_pillar_horizontal",
+      "model": "exofall:warded_chitinstone_pillar",
       "x": 90
+    },
+    "axis=x": {
+      "model": "exofall:warded_chitinstone_pillar",
+      "x": 90,
+      "y": 90
     }
   }
 }

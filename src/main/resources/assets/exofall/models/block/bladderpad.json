@@ -4,7 +4,6 @@
     "particle": "exofall:block/bladderpad",
     "texture": "exofall:block/bladderpad"
   },
-  "render_type": "minecraft:cutout",
   "elements": [
     {
       "from": [

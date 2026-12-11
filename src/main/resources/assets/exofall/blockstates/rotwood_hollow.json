@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/rotwood_hollow"
+    "normal": {
+      "model": "exofall:rotwood_hollow"
     }
   }
 }

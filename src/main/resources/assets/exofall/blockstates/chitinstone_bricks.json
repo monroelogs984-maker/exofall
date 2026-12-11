@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/chitinstone_bricks"
+    "normal": {
+      "model": "exofall:chitinstone_bricks"
     }
   }
 }

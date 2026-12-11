@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "exofall:block/ribwood_log_horizontal",
+      "model": "exofall:ribwood_log",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "exofall:block/ribwood_log"
+      "model": "exofall:ribwood_log"
     },
     "axis=z": {
-      "model": "exofall:block/ribwood_log_horizontal",
+      "model": "exofall:ribwood_log",
       "x": 90
     }
   }

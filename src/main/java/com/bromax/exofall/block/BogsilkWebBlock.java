@@ -1,29 +1,40 @@
 package com.bromax.exofall.block;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.WebBlock;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.block.BlockWeb;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.init.Items;
+import net.minecraft.item.Item;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
+
+import java.util.Random;
 
 /** A Bogspinner's web: works like a cobweb, then sags away after 30 s (so spiders don't fill the world with webs). */
-public class BogsilkWebBlock extends WebBlock {
+public class BogsilkWebBlock extends BlockWeb {
     public static final int LIFETIME = 600;
 
-    public BogsilkWebBlock(Properties props) {
-        super(props);
-    }
-
-
-    @Override
-    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
-        super.onPlace(state, level, pos, old, moved);
-        level.scheduleTick(pos, this, LIFETIME);
+    public BogsilkWebBlock() {
+        setLightOpacity(1);
+        setHardness(4.0F);
     }
 
     @Override
-    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        level.removeBlock(pos, false);
+    public void onBlockAdded(World world, BlockPos pos, IBlockState state) {
+        if (!world.isRemote) world.scheduleUpdate(pos, this, LIFETIME);
+    }
+
+    @Override
+    public void updateTick(World world, BlockPos pos, IBlockState state, Random random) {
+        world.setBlockToAir(pos);
+    }
+
+    @Override
+    public Item getItemDropped(IBlockState state, Random rand, int fortune) {
+        return Items.AIR;
+    }
+
+    @Override
+    public boolean canSilkHarvest(World world, BlockPos pos, IBlockState state, net.minecraft.entity.player.EntityPlayer player) {
+        return false;
     }
 }

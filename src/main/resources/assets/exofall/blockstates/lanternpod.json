@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/lanternpod"
+    "normal": {
+      "model": "exofall:lanternpod"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/brood_mound"
+    "normal": {
+      "model": "exofall:brood_mound"
     }
   }
 }

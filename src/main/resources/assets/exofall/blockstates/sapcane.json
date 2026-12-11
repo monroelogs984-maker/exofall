@@ -1,10 +1,10 @@
 {
   "variants": {
     "half=lower": {
-      "model": "exofall:block/sapcane_bottom"
+      "model": "exofall:sapcane_bottom"
     },
     "half=upper": {
-      "model": "exofall:block/sapcane_top"
+      "model": "exofall:sapcane_top"
     }
   }
 }

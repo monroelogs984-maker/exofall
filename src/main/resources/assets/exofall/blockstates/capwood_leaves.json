@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/capwood_leaves"
+    "normal": {
+      "model": "exofall:capwood_leaves"
     }
   }
 }

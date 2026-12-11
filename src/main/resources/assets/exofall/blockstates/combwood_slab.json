@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "exofall:block/combwood_slab"
-    },
-    "type=double": {
-      "model": "minecraft:block/acacia_planks"
+      "model": "exofall:combwood_slab"
     },
     "type=top": {
-      "model": "exofall:block/combwood_slab_top"
+      "model": "exofall:combwood_slab_top"
+    },
+    "type=double": {
+      "model": "exofall:combwood_planks"
     }
   }
 }

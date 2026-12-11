@@ -1,116 +1,126 @@
 package com.bromax.exofall.block;
 
-import com.bromax.exofall.entity.mob.Bug;
-import com.bromax.exofall.registry.ModBlockEntities;
-import com.bromax.exofall.registry.ModEntities;
+import com.bromax.exofall.Exofall;
+import com.bromax.exofall.config.ExofallConfig;
 import com.bromax.exofall.world.MeteorStyle;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.Difficulty;
-import net.minecraft.world.entity.EntitySelector;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
+import net.minecraft.block.state.BlockFaceShape;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityList;
+import net.minecraft.entity.EntityLiving;
+import net.minecraft.init.SoundEvents;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.world.EnumDifficulty;
+import net.minecraft.util.EnumFacing;
+import net.minecraft.util.ITickable;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 
+import java.util.Arrays;
 import java.util.List;
-import java.util.function.Supplier;
+import java.util.Random;
 
 /**
  * Spawning for {@link NestBlock}: every 10-25 s while a player is within 16 blocks, 1-2 of the meteor's bugs crawl
  * out onto free floor within 4 blocks. Stops while 6 bugs are already round it. Not in Peaceful.
  */
-public class NestBlockEntity extends BlockEntity {
+public class NestBlockEntity extends TileEntity implements ITickable {
     private static final int SPREAD = 4;   // range, cap and delays: config/ExofallConfig "nests"
     private int delay = 40;
 
-    private record Entry(Supplier<? extends EntityType<? extends Mob>> type, int weight) {}
+    private static final class Entry {
+        final String id;
+        final int weight;
 
-    private static List<Entry> pool(MeteorStyle st) {
-        return switch (st) {
-            case COLONY -> List.of(new Entry(ModEntities.TRAPJAW, 30), new Entry(ModEntities.BURSTLING, 25),
-                    new Entry(ModEntities.GATEHEAD, 25), new Entry(ModEntities.SCENTRUNNER, 20));
-            case SWAMP -> List.of(new Entry(ModEntities.BOGSPINNER, 30), new Entry(ModEntities.GLASSWING, 20),
-                    new Entry(ModEntities.BLOODGNAT, 15), new Entry(ModEntities.REEDMANTIS, 15));
-            case HIVE -> List.of(new Entry(ModEntities.COMBWASP, 30), new Entry(ModEntities.STINGER, 20),
-                    new Entry(ModEntities.PROPOLIS_SPITTER, 20), new Entry(ModEntities.HONEYGUARD, 15), new Entry(ModEntities.WAXMITE, 15));
-            case DESERT -> List.of(new Entry(ModEntities.TOMB_SCORPION, 25), new Entry(ModEntities.SANDDIVER, 20),
-                    new Entry(ModEntities.SHIELDBACK, 20), new Entry(ModEntities.ANTLION, 15));
-            case RAINFOREST -> List.of(new Entry(ModEntities.POUNCER, 25), new Entry(ModEntities.CANOPY_ASSASSIN, 20),
-                    new Entry(ModEntities.TWIGWALKER, 20), new Entry(ModEntities.BLOOMMANTIS, 15), new Entry(ModEntities.LANTERN_MOTH, 10));
-        };
+        Entry(String id, int weight) {
+            this.id = id;
+            this.weight = weight;
+        }
     }
 
-    public NestBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.NEST.get(), pos, state);
+    private static Entry e(String id, int weight) {
+        return new Entry(id, weight);
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, NestBlockEntity be) {
-        if (--be.delay > 0 || !(level instanceof ServerLevel server) || !(state.getBlock() instanceof NestBlock nest)) return;
-        RandomSource r = level.random;
-        be.delay = 40;
-        if (level.getDifficulty() == Difficulty.PEACEFUL) return;
-        if (level.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, com.bromax.exofall.config.ExofallConfig.NEST_RANGE.get(), EntitySelector.NO_SPECTATORS) == null) return;
-        if (level.getEntitiesOfClass(Bug.class, new AABB(pos).inflate(10)).size() >= com.bromax.exofall.config.ExofallConfig.NEST_CAP.get()) return;
-        int lo = com.bromax.exofall.config.ExofallConfig.NEST_DELAY_MIN.get(), hi = Math.max(lo, com.bromax.exofall.config.ExofallConfig.NEST_DELAY_MAX.get());
-        be.delay = lo + r.nextInt(hi - lo + 1);
+    static List<Entry> pool(MeteorStyle st) {
+        switch (st) {
+            case COLONY: return Arrays.asList(e("trapjaw", 30), e("burstling", 25), e("gatehead", 25), e("scentrunner", 20));
+            case SWAMP: return Arrays.asList(e("bogspinner", 30), e("glasswing", 20), e("bloodgnat", 15), e("reedmantis", 15));
+            case HIVE: return Arrays.asList(e("combwasp", 30), e("stinger", 20), e("propolis_spitter", 20), e("honeyguard", 15), e("waxmite", 15));
+            case DESERT: return Arrays.asList(e("tomb_scorpion", 25), e("sanddiver", 20), e("shieldback", 20), e("antlion", 15));
+            default: return Arrays.asList(e("pouncer", 25), e("canopy_assassin", 20), e("twigwalker", 20), e("bloommantis", 15), e("lantern_moth", 10));
+        }
+    }
+
+    @Override
+    public void update() {
+        if (world.isRemote || --delay > 0 || !(getBlockType() instanceof NestBlock)) return;
+        NestBlock nest = (NestBlock) getBlockType();
+        Random r = world.rand;
+        delay = 40;
+        if (world.getDifficulty() == EnumDifficulty.PEACEFUL) return;
+        double cx = pos.getX() + 0.5, cy = pos.getY() + 0.5, cz = pos.getZ() + 0.5;
+        if (world.getClosestPlayer(cx, cy, cz, ExofallConfig.NEST_RANGE, false) == null) return;
+        int near = 0;
+        for (Entity en : world.getEntitiesWithinAABB(EntityLiving.class, new AxisAlignedBB(pos).grow(10))) {
+            if (BlockUtil.isExofallMob(en)) near++;
+        }
+        if (near >= ExofallConfig.NEST_CAP) return;
+        int lo = ExofallConfig.NEST_DELAY_MIN, hi = Math.max(lo, ExofallConfig.NEST_DELAY_MAX);
+        delay = lo + r.nextInt(hi - lo + 1);
         int count = 1 + r.nextInt(2), spawned = 0;
-        for (int i = 0; i < count; i++) if (spawnOne(server, pos, pool(nest.style()), r)) spawned++;
+        for (int i = 0; i < count; i++) if (spawnOne(world, pos, pool(nest.style()), r)) spawned++;
         if (spawned > 0) {
-            level.levelEvent(2004, pos, 0);
-            level.playSound(null, pos, SoundEvents.SILVERFISH_AMBIENT, SoundSource.HOSTILE, 1.0F, 0.6F);
-            be.setChanged();
+            world.playEvent(2004, pos, 0);
+            world.playSound(null, pos, SoundEvents.ENTITY_SILVERFISH_AMBIENT, SoundCategory.HOSTILE, 1.0F, 0.6F);
+            markDirty();
         } else {
-            be.delay = 60; // no room yet; look again soon
+            delay = 60; // no room yet; look again soon
         }
     }
 
     /** One weighted-random bug on a free cell near the nest. Public for the dungeon self-test. */
-    public static boolean spawnOne(ServerLevel level, BlockPos nest, List<Entry> pool, RandomSource r) {
+    static boolean spawnOne(World world, BlockPos nest, List<Entry> pool, Random r) {
         int total = 0;
-        for (Entry e : pool) total += e.weight();
+        for (Entry e : pool) total += e.weight;
         int roll = r.nextInt(total);
-        EntityType<? extends Mob> type = pool.get(0).type().get();
+        String id = pool.get(0).id;
         for (Entry e : pool) {
-            if ((roll -= e.weight()) < 0) { type = e.type().get(); break; }
+            if ((roll -= e.weight) < 0) { id = e.id; break; }
         }
         for (int attempt = 0; attempt < 8; attempt++) {
-            BlockPos p = nest.offset(r.nextInt(2 * SPREAD + 1) - SPREAD, r.nextInt(3) - 1, r.nextInt(2 * SPREAD + 1) - SPREAD);
-            if (!level.getBlockState(p.below()).isFaceSturdy(level, p.below(), net.minecraft.core.Direction.UP)) continue;
-            double x = p.getX() + 0.5, y = p.getY(), z = p.getZ() + 0.5;
-            if (!level.noCollision(type.getAABB(x, y, z))) continue;
-            Mob mob = type.create(level);
-            if (mob == null) return false;
-            mob.moveTo(x, y, z, r.nextFloat() * 360F, 0);
-            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(p), MobSpawnType.SPAWNER, null, null);
-            level.addFreshEntityWithPassengers(mob);
-            mob.spawnAnim();
+            BlockPos p = nest.add(r.nextInt(2 * SPREAD + 1) - SPREAD, r.nextInt(3) - 1, r.nextInt(2 * SPREAD + 1) - SPREAD);
+            if (world.getBlockState(p.down()).getBlockFaceShape(world, p.down(), EnumFacing.UP) != BlockFaceShape.SOLID) continue;
+            Entity ent = EntityList.createEntityByIDFromName(new ResourceLocation(Exofall.MOD_ID, id), world);
+            if (!(ent instanceof EntityLiving)) return false;
+            EntityLiving mob = (EntityLiving) ent;
+            mob.setLocationAndAngles(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, r.nextFloat() * 360F, 0);
+            if (!world.getCollisionBoxes(mob, mob.getEntityBoundingBox()).isEmpty()) continue;
+            mob.onInitialSpawn(world.getDifficultyForLocation(p), null);
+            world.spawnEntity(mob);
+            mob.spawnExplosionParticle();
             return true;
         }
         return false;
     }
 
-    public static boolean spawnFor(ServerLevel level, BlockPos nest, MeteorStyle style) {
-        return spawnOne(level, nest, pool(style), level.random);
+    public static boolean spawnFor(World world, BlockPos nest, MeteorStyle style) {
+        return spawnOne(world, nest, pool(style), world.rand);
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
-        delay = tag.getInt("Delay");
+    public void readFromNBT(NBTTagCompound tag) {
+        super.readFromNBT(tag);
+        delay = tag.getInteger("Delay");
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
-        tag.putInt("Delay", delay);
+    public NBTTagCompound writeToNBT(NBTTagCompound tag) {
+        super.writeToNBT(tag);
+        tag.setInteger("Delay", delay);
+        return tag;
     }
 }

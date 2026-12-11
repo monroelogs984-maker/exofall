@@ -1,107 +1,80 @@
-plugins {
-    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
-    id 'org.spongepowered.mixin' version '0.7.+'
-}
-
-// mod_version is what the game shows (mods list, mods.toml via the manifest); the jar name adds the MC version
-ext.mod_version = '1.2.0'
-version = "${mod_version}-1.20.1"
-group = 'com.bromax.exofall'
-
-base {
-    archivesName = 'exofall'
-}
-
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-
-minecraft {
-    mappings channel: 'official', version: "${minecraft_version}"
-
-    runs {
-        configureEach {
-            property 'forge.logging.console.level', 'info'
-            property 'mixin.env.remapRefMap', 'true'
-            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
-            mods {
-                exofall { source sourceSets.main }
-            }
-        }
-        client {
-            workingDirectory project.file('runs/client')
-            // CurseForge art capture: ./gradlew runClient -PexofallShowcase [-PexofallShowcaseOnly=<shot name part>]
-            if (project.hasProperty('exofallShowcase')) {
-                property 'exofall.showcase', 'true'
-                if (project.hasProperty('exofallShowcaseOnly')) property 'exofall.showcase.only', project.property('exofallShowcaseOnly')
-            }
-        }
-        server {
-            workingDirectory project.file('runs/server')
-            args '--nogui'
-        }
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:3.+'
     }
 }
 
-mixin {
-    add sourceSets.main, 'exofall.refmap.json'
-    config 'exofall.mixins.json'
+apply plugin: 'net.minecraftforge.gradle'
+
+// mod_version is what the game shows; the jar name adds the MC version
+ext.mod_version = '1.2.0'
+version = "${mod_version}-1.12.2"
+group = 'com.bromax.exofall'
+archivesBaseName = 'exofall'
+
+sourceCompatibility = targetCompatibility = compileJava.sourceCompatibility = compileJava.targetCompatibility = '1.8'
+compileJava.options.encoding = 'UTF-8'
+
+minecraft {
+    mappings channel: 'snapshot', version: '20171003-1.12'
+    runs {
+        client {
+            workingDirectory project.file('run')
+        }
+    }
 }
 
 repositories {
-    // Local copies of the jars the 1.20.1 test pack ships (libs/ is git-ignored, see README)
-    flatDir { dir 'libs' }
+    // 1.12.2 builds of the dependencies, from Modrinth / the Sovereign 101 instance (git-ignored)
+    flatDir { dirs 'libs' }
 }
 
 dependencies {
-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
-    // Mob models/animations
-    implementation fg.deobf('local:geckolib:4.8.5')
-    // Baubles (Curios slots)
-    implementation fg.deobf('local:curios:5.14.1')
-    // JEI page for the Shellrock table (optional at runtime)
-    compileOnly fg.deobf('local:jei:15.75.0.242')
-    // Field Guide (optional at runtime): 5x5 recipe page processor
-    compileOnly fg.deobf('local:patchouli:85')
+    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2859'
+    compile fg.deobf('local:geckolib-forge-1.12.2:3.0.31')
+    compile fg.deobf('local:Baubles-1.12:1.5.2')
+    compileOnly fg.deobf('local:jei_1.12.2:4.24.0.1043')
+    compileOnly fg.deobf('local:Patchouli:1.0-23.6')
 }
 
 jar {
-    from('LICENSE') { rename { "LICENSE_exofall" } }
     manifest {
         attributes([
-            'Specification-Title'   : 'exofall',
-            'Specification-Vendor'  : 'BROMAX',
-            'Specification-Version' : '1',
-            'Implementation-Title'  : project.name,
+            'Implementation-Title'  : 'exofall',
             'Implementation-Version': "${mod_version}",
-            'Implementation-Vendor' : 'BROMAX',
-            'MixinConfigs'          : 'exofall.mixins.json',
+            'Implementation-Vendor' : 'BROMAX'
         ])
     }
 }
-
 jar.finalizedBy('reobfJar')
 
-// Copies the built jar into a TEST instance (never a shipping pack instance, its mods folder gets exported).
-// Override with: ./gradlew deploy -PdeployInstance="Some Instance". Only run with the game closed.
-tasks.register('deploy') {
-    dependsOn build
+processResources {
+    inputs.property 'version', mod_version
+    from(sourceSets.main.resources.srcDirs) {
+        include 'mcmod.info'
+        expand 'version': mod_version, 'mcversion': '1.12.2'
+    }
+    from(sourceSets.main.resources.srcDirs) {
+        exclude 'mcmod.info'
+    }
+}
+
+// Copy the jar into a CurseForge instance (temp file + rename, so a running game never sees half a jar).
+// ./gradlew deploy -PdeployInstance="Some Instance"
+task deploy {
+    dependsOn 'build'
     doLast {
-        def instance = project.findProperty('deployInstance') ?: '1.20.1testing1'
-        def modsDir = file("/home/glenn/Documents/curseforge/minecraft/Instances/${instance}/mods")
-        if (!modsDir.isDirectory()) {
-            throw new GradleException("[DEPLOY] No mods folder at ${modsDir}. Create the instance or pass -PdeployInstance=...")
-        }
-        // Copy to a temp name, then move, so a running game never sees a half-written jar.
+        def instance = project.findProperty('deployInstance') ?: '1.12.2'
+        def modsDir = new File(System.getProperty('user.home'), "Documents/curseforge/minecraft/Instances/${instance}/mods")
+        if (!modsDir.isDirectory()) throw new GradleException("[DEPLOY] No mods folder at ${modsDir}")
+        def src = file("build/libs/exofall-${version}.jar")
         def tmp = new File(modsDir, ".exofall-deploy.tmp")
-        copy {
-            from layout.buildDirectory.file("libs/exofall-${version}.jar")
-            into modsDir
-            rename { tmp.name }
-        }
-        delete fileTree(dir: modsDir, include: 'exofall-*.jar')
+        tmp.bytes = src.bytes
         tmp.renameTo(new File(modsDir, "exofall-${version}.jar"))
         println "[DEPLOY] exofall ${version} -> ${instance}"
     }
 }
-
-tasks.withType(JavaCompile).configureEach { options.compilerArgs << '-Xmaxerrs' << '5000' }

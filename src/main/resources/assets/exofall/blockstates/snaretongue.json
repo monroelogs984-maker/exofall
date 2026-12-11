@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/snaretongue"
+    "normal": {
+      "model": "exofall:snaretongue"
     }
   }
 }

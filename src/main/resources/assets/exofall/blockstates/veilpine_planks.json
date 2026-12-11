@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/veilpine_planks"
+    "normal": {
+      "model": "exofall:veilpine_planks"
     }
   }
 }

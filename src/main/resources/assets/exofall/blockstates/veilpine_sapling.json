@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/veilpine_sapling"
+    "stage=0": {
+      "model": "exofall:veilpine_sapling"
+    },
+    "stage=1": {
+      "model": "exofall:veilpine_sapling"
     }
   }
 }

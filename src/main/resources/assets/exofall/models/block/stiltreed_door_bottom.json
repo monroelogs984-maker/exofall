@@ -1,0 +1,7 @@
+{
+  "parent": "block/door_bottom",
+  "textures": {
+    "bottom": "exofall:block/stiltreed_door_bottom",
+    "top": "exofall:block/stiltreed_door_top"
+  }
+}

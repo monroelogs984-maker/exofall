@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/sand_burrow"
+    "normal": {
+      "model": "exofall:sand_burrow"
     }
   }
 }

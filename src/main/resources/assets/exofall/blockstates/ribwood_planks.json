@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/ribwood_planks"
+    "normal": {
+      "model": "exofall:ribwood_planks"
     }
   }
 }

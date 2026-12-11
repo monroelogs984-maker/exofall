@@ -1,4 +1,6 @@
 {
-  "parent": "minecraft:block/honey_block",
-  "render_type": "minecraft:translucent"
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "minecraft:blocks/glass_orange"
+  }
 }

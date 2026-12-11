@@ -1,21 +1,36 @@
 package com.bromax.exofall.block;
 
 import com.bromax.exofall.registry.ModTags;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.BushBlock;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.block.BlockBush;
+import net.minecraft.block.SoundType;
+import net.minecraft.block.material.Material;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.IBlockAccess;
 
-/** A small plant that only grows on meteor soil ({@code #exofall:alien_soil}). */
-public class AlienPlantBlock extends BushBlock {
+/** A small plant that only grows on meteor soil ({@link ModTags#ALIEN_SOIL}). */
+public class AlienPlantBlock extends BlockBush {
+    private static final AxisAlignedBB SHAPE = new AxisAlignedBB(0.125, 0, 0.125, 0.875, 0.8125, 0.875);
 
-    public AlienPlantBlock(Properties props) {
-        super(props);
+    public AlienPlantBlock(SoundType sound, int light) {
+        super(Material.PLANTS);
+        setSoundType(sound);
+        setLightLevel(light / 15.0F);
     }
 
+    @Override
+    protected boolean canSustainBush(IBlockState state) {
+        return ModTags.ALIEN_SOIL.contains(state.getBlock());
+    }
 
     @Override
-    protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-        return state.is(ModTags.ALIEN_SOIL);
+    public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess world, BlockPos pos) {
+        return SHAPE;
+    }
+
+    @Override
+    public boolean isReplaceable(IBlockAccess world, BlockPos pos) {
+        return false;
     }
 }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "exofall:sigil_socket"
+    },
+    "facing=south": {
+      "model": "exofall:sigil_socket",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "exofall:sigil_socket",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "exofall:sigil_socket",
+      "y": 90
+    }
+  }
+}

@@ -1,33 +1,32 @@
 package com.bromax.exofall.block;
 
-import com.bromax.exofall.entity.mob.Bug;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BushBlock;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.block.SoundType;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.init.MobEffects;
+import net.minecraft.init.SoundEvents;
+import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.EnumParticleTypes;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 
 /** A puffball that bursts spores over whatever tramples it: a short slow. Sneaking past is safe. */
 public class PuffballBlock extends AlienPlantBlock {
-
-    public PuffballBlock(Properties props) {
-        super(props);
+    public PuffballBlock() {
+        super(SoundType.CLOTH, 0);
     }
 
-
     @Override
-    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-        if (!(level instanceof ServerLevel server) || entity instanceof Bug || entity.isSteppingCarefully()) return;
-        if (!(entity instanceof LivingEntity living) || living.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) return;
-        living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0));
-        server.sendParticles(ParticleTypes.WHITE_ASH, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 30, 0.35, 0.4, 0.35, 0.02);
-        level.playSound(null, pos, SoundEvents.FUNGUS_BREAK, SoundSource.BLOCKS, 0.9F, 0.6F);
+    public void onEntityCollidedWithBlock(World world, BlockPos pos, IBlockState state, Entity entity) {
+        if (!(world instanceof WorldServer) || BlockUtil.isExofallMob(entity) || entity.isSneaking()) return;
+        if (!(entity instanceof EntityLivingBase)) return;
+        EntityLivingBase living = (EntityLivingBase) entity;
+        if (living.isPotionActive(MobEffects.SLOWNESS)) return;
+        living.addPotionEffect(new PotionEffect(MobEffects.SLOWNESS, 40, 0));
+        ((WorldServer) world).spawnParticle(EnumParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 30, 0.35, 0.4, 0.35, 0.02);
+        world.playSound(null, pos, SoundEvents.BLOCK_CLOTH_BREAK, SoundCategory.BLOCKS, 0.9F, 0.6F);
     }
 }

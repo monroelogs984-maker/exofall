@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "minecraft:block/moss_block"
+    "normal": {
+      "model": "exofall:warded_moss_block"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/sporepuff"
+    "normal": {
+      "model": "exofall:sporepuff"
     }
   }
 }

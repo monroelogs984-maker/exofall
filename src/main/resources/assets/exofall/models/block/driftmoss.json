@@ -4,7 +4,6 @@
     "particle": "exofall:block/driftmoss",
     "texture": "exofall:block/driftmoss"
   },
-  "render_type": "minecraft:cutout",
   "elements": [
     {
       "from": [

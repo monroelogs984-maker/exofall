@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "exofall:block/ribwood_slab"
-    },
-    "type=double": {
-      "model": "minecraft:block/birch_planks"
+      "model": "exofall:ribwood_slab"
     },
     "type=top": {
-      "model": "exofall:block/ribwood_slab_top"
+      "model": "exofall:ribwood_slab_top"
+    },
+    "type=double": {
+      "model": "exofall:ribwood_planks"
     }
   }
 }

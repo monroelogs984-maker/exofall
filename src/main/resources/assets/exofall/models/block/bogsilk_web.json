@@ -1,1 +1,6 @@
-{"parent":"minecraft:block/cross","textures":{"cross":"exofall:block/bogsilk_web"},"render_type":"minecraft:cutout"}
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "exofall:block/bogsilk_web"
+  }
+}

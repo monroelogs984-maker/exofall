@@ -1,10 +1,10 @@
 {
   "variants": {
     "powered=false": {
-      "model": "exofall:block/capwood_pressure_plate"
+      "model": "exofall:capwood_pressure_plate"
     },
     "powered=true": {
-      "model": "exofall:block/capwood_pressure_plate_down"
+      "model": "exofall:capwood_pressure_plate_down"
     }
   }
 }

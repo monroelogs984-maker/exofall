@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/wall_inventory",
+  "parent": "block/wall_inventory",
   "textures": {
     "wall": "exofall:block/chitinstone_bricks"
   }

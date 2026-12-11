@@ -1,7 +1,6 @@
 {
-  "parent": "minecraft:block/template_orientable_trapdoor_top",
+  "parent": "block/trapdoor_top",
   "textures": {
     "texture": "exofall:block/stiltreed_trapdoor"
-  },
-  "render_type": "minecraft:cutout"
+  }
 }

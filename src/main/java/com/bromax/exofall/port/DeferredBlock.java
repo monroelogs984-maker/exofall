@@ -1,26 +1,10 @@
 package com.bromax.exofall.port;
 
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.block.Block;
-import net.minecraftforge.registries.RegistryObject;
+import net.minecraft.block.Block;
 
-public class DeferredBlock<T extends Block> extends DeferredHolder<Block, T> implements ItemLike {
-    public DeferredBlock(RegistryObject<T> object) {
-        super(object);
-    }
-
-    @Override
-    public Item asItem() {
-        return get().asItem();
-    }
-
-    public ItemStack toStack() {
-        return new ItemStack(asItem());
-    }
-
-    public ItemStack toStack(int count) {
-        return new ItemStack(asItem(), count);
+/** A block made at class load and registered in the block registry event. Keeps the 1.20.1 code's {@code .get()} calls. */
+public final class DeferredBlock<T extends Block> extends DeferredHolder<Block, T> {
+    DeferredBlock(String id, T value) {
+        super(id, value);
     }
 }

@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "exofall:block/stiltreed_log_horizontal",
+      "model": "exofall:stiltreed_log",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "exofall:block/stiltreed_log"
+      "model": "exofall:stiltreed_log"
     },
     "axis=z": {
-      "model": "exofall:block/stiltreed_log_horizontal",
+      "model": "exofall:stiltreed_log",
       "x": 90
     }
   }

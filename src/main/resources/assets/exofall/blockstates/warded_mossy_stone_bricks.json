@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "minecraft:block/mossy_stone_bricks"
+    "normal": {
+      "model": "exofall:warded_mossy_stone_bricks"
     }
   }
 }

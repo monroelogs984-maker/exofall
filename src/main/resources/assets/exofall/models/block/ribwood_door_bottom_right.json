@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/door_bottom_right",
-  "textures": {
-    "bottom": "exofall:block/ribwood_door_bottom",
-    "top": "exofall:block/ribwood_door_top"
-  },
-  "render_type": "minecraft:cutout"
-}

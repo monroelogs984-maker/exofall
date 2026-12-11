@@ -1,8 +1,8 @@
 {
-  "parent": "minecraft:block/slab",
+  "parent": "block/half_slab",
   "textures": {
     "bottom": "exofall:block/ribwood_planks",
-    "side": "exofall:block/ribwood_planks",
-    "top": "exofall:block/ribwood_planks"
+    "top": "exofall:block/ribwood_planks",
+    "side": "exofall:block/ribwood_planks"
   }
 }

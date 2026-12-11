@@ -1,0 +1,7 @@
+{
+  "parent": "block/door_top",
+  "textures": {
+    "bottom": "exofall:block/combwood_door_bottom",
+    "top": "exofall:block/combwood_door_top"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/shellrock_crafting_table"
+    "normal": {
+      "model": "exofall:shellrock_crafting_table"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/dunespine"
+    "normal": {
+      "model": "exofall:dunespine"
     }
   }
 }

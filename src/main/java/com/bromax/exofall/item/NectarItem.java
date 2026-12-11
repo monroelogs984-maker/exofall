@@ -1,29 +1,39 @@
 package com.bromax.exofall.item;
 
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Items;
+import net.minecraft.init.MobEffects;
+import net.minecraft.item.EnumAction;
+import net.minecraft.item.ItemFood;
+import net.minecraft.item.ItemStack;
+import net.minecraft.potion.PotionEffect;
+import net.minecraft.world.World;
 
-/** Cask Nectar: drunk, not eaten. */
-public class NectarItem extends Item {
-    public NectarItem(Properties props) {
-        super(props);
+/** Cask Nectar: drunk, not eaten; a quick sweet drink with a short burst of Speed. Hands back the bottle. */
+public class NectarItem extends ItemFood {
+    public NectarItem() {
+        super(6, 0.6F, false);
+        setAlwaysEdible();
+        setPotionEffect(new PotionEffect(MobEffects.SPEED, 600, 0), 1.0F);
+        setMaxStackSize(16);
     }
 
-    /** Hands back the glass bottle (1.20.1 food has no "converts to"). */
     @Override
-    public ItemStack finishUsingItem(ItemStack stack, net.minecraft.world.level.Level level, net.minecraft.world.entity.LivingEntity user) {
-        boolean creative = user instanceof net.minecraft.world.entity.player.Player p && p.getAbilities().instabuild;
-        ItemStack left = super.finishUsingItem(stack, level, user);
+    public ItemStack onItemUseFinish(ItemStack stack, World world, EntityLivingBase user) {
+        boolean creative = user instanceof EntityPlayer && ((EntityPlayer) user).capabilities.isCreativeMode;
+        ItemStack left = super.onItemUseFinish(stack, world, user);
         if (creative) return left;
-        ItemStack bottle = new ItemStack(net.minecraft.world.item.Items.GLASS_BOTTLE);
+        ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE);
         if (left.isEmpty()) return bottle;
-        if (user instanceof net.minecraft.world.entity.player.Player p && !p.getInventory().add(bottle)) p.drop(bottle, false);
+        if (user instanceof EntityPlayer && !((EntityPlayer) user).inventory.addItemStackToInventory(bottle)) {
+            ((EntityPlayer) user).dropItem(bottle, false);
+        }
         return left;
     }
 
     @Override
-    public UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.DRINK;
+    public EnumAction getItemUseAction(ItemStack stack) {
+        return EnumAction.DRINK;
     }
 }

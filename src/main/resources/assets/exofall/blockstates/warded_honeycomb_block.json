@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "minecraft:block/honeycomb_block"
+    "normal": {
+      "model": "exofall:warded_honeycomb_block"
     }
   }
 }

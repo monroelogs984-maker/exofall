@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "exofall:block/chitinstone_brick_slab"
-    },
-    "type=double": {
-      "model": "exofall:block/chitinstone_bricks"
+      "model": "exofall:chitinstone_brick_slab"
     },
     "type=top": {
-      "model": "exofall:block/chitinstone_brick_slab_top"
+      "model": "exofall:chitinstone_brick_slab_top"
+    },
+    "type=double": {
+      "model": "exofall:chitinstone_bricks"
     }
   }
 }

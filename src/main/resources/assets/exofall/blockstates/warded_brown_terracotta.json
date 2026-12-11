@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "minecraft:block/brown_terracotta"
+    "normal": {
+      "model": "exofall:warded_brown_terracotta"
     }
   }
 }

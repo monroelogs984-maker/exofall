@@ -1,30 +1,30 @@
 {
- "loader": "forge:separate_transforms",
- "gui_light": "front",
- "base": {
-  "parent": "exofall:item/quadblade_of_the_sands_3d"
- },
- "perspectives": {
-  "gui": {
-   "parent": "minecraft:item/generated",
-   "loader": "forge:item_layers",
-   "textures": {
-    "layer0": "exofall:item/weapon_icon/quadblade_of_the_sands"
-   }
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "exofall:item/quadblade_of_the_sands_3d"
   },
-  "ground": {
-   "parent": "minecraft:item/generated",
-   "loader": "forge:item_layers",
-   "textures": {
-    "layer0": "exofall:item/weapon_icon/quadblade_of_the_sands"
-   }
-  },
-  "fixed": {
-   "parent": "minecraft:item/generated",
-   "loader": "forge:item_layers",
-   "textures": {
-    "layer0": "exofall:item/weapon_icon/quadblade_of_the_sands"
-   }
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "loader": "forge:item_layers",
+      "textures": {
+        "layer0": "exofall:item/weapon_icon/quadblade_of_the_sands"
+      }
+    },
+    "ground": {
+      "parent": "minecraft:item/generated",
+      "loader": "forge:item_layers",
+      "textures": {
+        "layer0": "exofall:item/weapon_icon/quadblade_of_the_sands"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:item/generated",
+      "loader": "forge:item_layers",
+      "textures": {
+        "layer0": "exofall:item/weapon_icon/quadblade_of_the_sands"
+      }
+    }
   }
- }
 }

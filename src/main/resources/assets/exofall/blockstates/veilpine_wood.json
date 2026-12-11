@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "exofall:block/veilpine_wood",
+      "model": "exofall:veilpine_wood",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "exofall:block/veilpine_wood"
+      "model": "exofall:veilpine_wood"
     },
     "axis=z": {
-      "model": "exofall:block/veilpine_wood",
+      "model": "exofall:veilpine_wood",
       "x": 90
     }
   }

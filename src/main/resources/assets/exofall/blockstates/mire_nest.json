@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/mire_nest"
+    "normal": {
+      "model": "exofall:mire_nest"
     }
   }
 }

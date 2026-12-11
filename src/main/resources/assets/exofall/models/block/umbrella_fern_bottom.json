@@ -2,6 +2,5 @@
   "parent": "minecraft:block/cross",
   "textures": {
     "cross": "exofall:block/umbrella_fern_bottom"
-  },
-  "render_type": "minecraft:cutout"
+  }
 }

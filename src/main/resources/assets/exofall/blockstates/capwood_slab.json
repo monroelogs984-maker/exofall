@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "exofall:block/capwood_slab"
-    },
-    "type=double": {
-      "model": "minecraft:block/crimson_planks"
+      "model": "exofall:capwood_slab"
     },
     "type=top": {
-      "model": "exofall:block/capwood_slab_top"
+      "model": "exofall:capwood_slab_top"
+    },
+    "type=double": {
+      "model": "exofall:capwood_planks"
     }
   }
 }

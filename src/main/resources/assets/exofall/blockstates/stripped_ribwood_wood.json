@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "exofall:block/stripped_ribwood_wood",
+      "model": "exofall:stripped_ribwood_wood",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "exofall:block/stripped_ribwood_wood"
+      "model": "exofall:stripped_ribwood_wood"
     },
     "axis=z": {
-      "model": "exofall:block/stripped_ribwood_wood",
+      "model": "exofall:stripped_ribwood_wood",
       "x": 90
     }
   }

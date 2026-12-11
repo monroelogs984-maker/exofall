@@ -1,1 +1,7 @@
-{"variants":{"":{"model":"exofall:block/propolis"}}}
+{
+  "variants": {
+    "normal": {
+      "model": "exofall:propolis"
+    }
+  }
+}

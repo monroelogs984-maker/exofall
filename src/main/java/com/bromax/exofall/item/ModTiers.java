@@ -1,25 +1,20 @@
 package com.bromax.exofall.item;
 
-import com.bromax.exofall.Exofall;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.block.Block;
-import net.minecraftforge.common.ForgeTier;
+import net.minecraft.init.Items;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraftforge.common.util.EnumHelper;
 
 /**
- * Tool tiers. Meteor crust is in {@link #NEEDS_METEORIC_TOOL}; the meteoric tier is sorted above netherite in Forge's
- * TierSortingRegistry and owns that tag, so only the meteoric tier drops it.
+ * Tool tiers. Meteor crust (Shellrock) needs pickaxe harvest level 5; the meteoric tier is the only one at 5
+ * (diamond is 3), so only it drops the crust. 1.12.2 has no echo shards: the tier repairs with nether stars.
  */
 public final class ModTiers {
-    public static final TagKey<Block> NEEDS_METEORIC_TOOL = TagKey.create(Registries.BLOCK, Exofall.id("needs_meteoric_tool"));
+    public static final Item.ToolMaterial METEORIC = EnumHelper.addToolMaterial("EXOFALL_METEORIC", 5, 3000, 10.0F, 4.0F, 15);
 
-    /** One step above netherite (2031 uses, speed 9, +4 damage, enchant 15). Placeholder numbers until gear balancing. */
-    public static final Tier METEORIC = net.minecraftforge.common.TierSortingRegistry.registerTier(
-            new ForgeTier(5, 3000, 10.0F, 4.0F, 15, NEEDS_METEORIC_TOOL, () -> Ingredient.of(Items.ECHO_SHARD)),
-            Exofall.id("meteoric"), java.util.List.of(net.minecraft.world.item.Tiers.NETHERITE), java.util.List.of());
+    static {
+        METEORIC.setRepairItem(new ItemStack(Items.NETHER_STAR));
+    }
 
     private ModTiers() {}
 }

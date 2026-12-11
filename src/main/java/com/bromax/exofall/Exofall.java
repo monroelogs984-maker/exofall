@@ -2,45 +2,63 @@ package com.bromax.exofall;
 
 import com.bromax.exofall.block.Stripping;
 import com.bromax.exofall.config.ExofallConfig;
-import com.bromax.exofall.registry.ModBlocks;
-import com.bromax.exofall.registry.ModCreativeTabs;
-import com.bromax.exofall.registry.ModEntities;
-import com.bromax.exofall.registry.ModItems;
-import com.bromax.exofall.registry.ModRecipes;
-import com.bromax.exofall.registry.ModWorldgen;
-import com.mojang.logging.LogUtils;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
+import com.bromax.exofall.registry.Registration;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.MinecraftForge;
-import org.slf4j.Logger;
+import net.minecraftforge.fml.client.event.ConfigChangedEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.SidedProxy;
+import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
-@Mod(Exofall.MOD_ID)
+import java.io.File;
+
+@Mod(modid = Exofall.MOD_ID, name = "BROMAX's Exofall", version = "1.2.0", acceptedMinecraftVersions = "[1.12.2]",
+        dependencies = "required-after:geckolib3;required-after:baubles;after:jei;after:patchouli",
+        guiFactory = "com.bromax.exofall.client.ConfigGuiFactory")
 public final class Exofall {
     public static final String MOD_ID = "exofall";
-    public static final Logger LOGGER = LogUtils.getLogger();
+    public static final Logger LOGGER = LogManager.getLogger("BROMAX's Exofall");
 
-    public Exofall() {
-        IEventBus modBus = net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus();
-        com.bromax.exofall.network.ExofallNetwork.register();
-        ModBlocks.BLOCKS.register(modBus);
-        com.bromax.exofall.item.ArmorSet.register(modBus);
-        ModItems.ITEMS.register(modBus);
-        com.bromax.exofall.registry.ModBlockEntities.TYPES.register(modBus);
-        com.bromax.exofall.registry.ModEffects.EFFECTS.register(modBus);
-        ModCreativeTabs.TABS.register(modBus);
-        ModEntities.ENTITIES.register(modBus);
-        ModRecipes.TYPES.register(modBus);
-        ModRecipes.SERIALIZERS.register(modBus);
-        ModRecipes.MENUS.register(modBus);
-        ModWorldgen.STRUCTURE_TYPES.register(modBus);
-        ModWorldgen.STRUCTURE_PIECES.register(modBus);
-        MinecraftForge.EVENT_BUS.addListener(Stripping::onToolModify);
-        MinecraftForge.EVENT_BUS.addListener(ExofallCommands::register);
-        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, ExofallConfig.SPEC);
-        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, com.bromax.exofall.config.ExofallClientConfig.SPEC);
+    @Mod.Instance(MOD_ID)
+    public static Exofall instance;
+
+    @SidedProxy(clientSide = "com.bromax.exofall.client.ClientProxy", serverSide = "com.bromax.exofall.CommonProxy")
+    public static CommonProxy proxy;
+
+    @Mod.EventHandler
+    public void preInit(FMLPreInitializationEvent event) {
+        ExofallConfig.load(new File(event.getModConfigurationDirectory(), "exofall.cfg"));
+        MinecraftForge.EVENT_BUS.register(new Registration());
+        MinecraftForge.EVENT_BUS.register(new Stripping());
+        MinecraftForge.EVENT_BUS.register(this);
+        proxy.preInit(event);
         LOGGER.info("BROMAX's Exofall loading");
+    }
+
+    @Mod.EventHandler
+    public void init(FMLInitializationEvent event) {
+        proxy.init(event);
+    }
+
+    @Mod.EventHandler
+    public void postInit(FMLPostInitializationEvent event) {
+        proxy.postInit(event);
+    }
+
+    @Mod.EventHandler
+    public void serverStarting(FMLServerStartingEvent event) {
+        proxy.serverStarting(event);
+    }
+
+    @SubscribeEvent
+    public void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event) {
+        if (MOD_ID.equals(event.getModID())) ExofallConfig.reload();
     }
 
     public static ResourceLocation id(String path) {

@@ -1,33 +1,23 @@
 package com.bromax.exofall.block;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BushBlock;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.block.SoundType;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.Entity;
+import net.minecraft.init.SoundEvents;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 
-/**
- * Dry grass that rattles when something moves through it. Sneaking is silent. Emits a vibration
- * game event, which the desert beetles will listen for once they exist.
- */
+/** Dry grass that rattles when something moves through it. Sneaking is silent. */
 public class RattlegrassBlock extends AlienPlantBlock {
-
-    public RattlegrassBlock(Properties props) {
-        super(props);
+    public RattlegrassBlock() {
+        super(SoundType.PLANT, 0);
     }
 
-
     @Override
-    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-        if (level.isClientSide || entity.isSteppingCarefully()) return;
-        if (entity.xOld == entity.getX() && entity.zOld == entity.getZ()) return;
-        if (level.getGameTime() % 10 != (pos.asLong() & 7)) return;
-        level.playSound(null, pos, SoundEvents.BAMBOO_SAPLING_HIT, SoundSource.BLOCKS, 0.7F, 1.6F + level.random.nextFloat() * 0.3F);
-        level.gameEvent(entity, GameEvent.ENTITY_INTERACT, pos);
-        if (entity instanceof Player) level.gameEvent(entity, GameEvent.STEP, pos);
+    public void onEntityCollidedWithBlock(World world, BlockPos pos, IBlockState state, Entity entity) {
+        if (world.isRemote || entity.isSneaking() || !BlockUtil.moved(entity, 0.0)) return;
+        if (world.getTotalWorldTime() % 10 != (pos.toLong() & 7)) return;
+        world.playSound(null, pos, SoundEvents.BLOCK_GRASS_HIT, SoundCategory.BLOCKS, 0.9F, 1.6F + world.rand.nextFloat() * 0.3F);
     }
 }

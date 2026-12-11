@@ -1,0 +1,10 @@
+[{
+  "modid": "exofall",
+  "name": "BROMAX's Exofall",
+  "description": "Meteors full of alien bugs, plants and woods, with Warrens, bosses and gear.",
+  "version": "${version}",
+  "mcversion": "${mcversion}",
+  "authorList": ["BROMAX"],
+  "logoFile": "exofall_logo.png",
+  "dependencies": ["geckolib3", "baubles"]
+}]

@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "exofall:block/polished_chitinstone_slab"
-    },
-    "type=double": {
-      "model": "exofall:block/polished_chitinstone"
+      "model": "exofall:polished_chitinstone_slab"
     },
     "type=top": {
-      "model": "exofall:block/polished_chitinstone_slab_top"
+      "model": "exofall:polished_chitinstone_slab_top"
+    },
+    "type=double": {
+      "model": "exofall:polished_chitinstone"
     }
   }
 }

@@ -1,26 +1,33 @@
 package com.bromax.exofall.block;
 
-import com.bromax.exofall.crafting.ShellrockTableMenu;
-import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.MenuProvider;
-import net.minecraft.world.SimpleMenuProvider;
-import net.minecraft.world.inventory.ContainerLevelAccess;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.CraftingTableBlock;
-import net.minecraft.world.level.block.state.BlockState;
+import com.bromax.exofall.Exofall;
+import net.minecraft.block.Block;
+import net.minecraft.block.SoundType;
+import net.minecraft.block.material.MapColor;
+import net.minecraft.block.material.Material;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.EnumFacing;
+import net.minecraft.util.EnumHand;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 
 /** Shellrock Crafting Table: opens the 5x5 grid. */
-public class ShellrockTableBlock extends CraftingTableBlock {
-    private static final Component TITLE = Component.translatable("container.exofall.shellrock_crafting_table");
+public class ShellrockTableBlock extends Block {
+    public static final int GUI_ID = 0;
 
-    public ShellrockTableBlock(Properties props) {
-        super(props);
+    public ShellrockTableBlock() {
+        super(Material.ROCK, MapColor.WHITE_STAINED_HARDENED_CLAY);
+        setHardness(5.0F);
+        setResistance(1200.0F);
+        setSoundType(SoundType.STONE);
+        setHarvestLevel("pickaxe", 0);
     }
 
-
     @Override
-    public MenuProvider getMenuProvider(BlockState state, Level level, BlockPos pos) {
-        return new SimpleMenuProvider((id, inv, p) -> new ShellrockTableMenu(id, inv, ContainerLevelAccess.create(level, pos)), TITLE);
+    public boolean onBlockActivated(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand,
+                                    EnumFacing side, float hx, float hy, float hz) {
+        if (!world.isRemote) player.openGui(Exofall.instance, GUI_ID, world, pos.getX(), pos.getY(), pos.getZ());
+        return true;
     }
 }

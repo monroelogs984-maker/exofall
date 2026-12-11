@@ -1,16 +1,16 @@
 {
   "variants": {
-    "axis=x": {
-      "model": "exofall:block/veilpine_log",
-      "x": 90,
-      "y": 90
-    },
     "axis=y": {
-      "model": "exofall:block/veilpine_log"
+      "model": "exofall:warded_veilpine_log"
     },
     "axis=z": {
-      "model": "exofall:block/veilpine_log",
+      "model": "exofall:warded_veilpine_log",
       "x": 90
+    },
+    "axis=x": {
+      "model": "exofall:warded_veilpine_log",
+      "x": 90,
+      "y": 90
     }
   }
 }

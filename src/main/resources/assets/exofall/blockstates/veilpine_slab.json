@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "exofall:block/veilpine_slab"
-    },
-    "type=double": {
-      "model": "minecraft:block/warped_planks"
+      "model": "exofall:veilpine_slab"
     },
     "type=top": {
-      "model": "exofall:block/veilpine_slab_top"
+      "model": "exofall:veilpine_slab_top"
+    },
+    "type=double": {
+      "model": "exofall:veilpine_planks"
     }
   }
 }

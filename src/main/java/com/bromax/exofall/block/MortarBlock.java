@@ -1,28 +1,39 @@
 package com.bromax.exofall.block;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.block.Block;
+import net.minecraft.block.SoundType;
+import net.minecraft.block.material.MapColor;
+import net.minecraft.block.material.Material;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.init.Items;
+import net.minecraft.item.Item;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
+
+import java.util.Random;
 
 /** A Mortar Mason's quick wall: soft enough to dig through, and it crumbles by itself after a minute. */
 public class MortarBlock extends Block {
     private static final int LIFE = 1200;
 
-    public MortarBlock(Properties props) {
-        super(props);
-    }
-
-
-    @Override
-    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
-        if (!level.isClientSide) level.scheduleTick(pos, this, LIFE + level.random.nextInt(100));
+    public MortarBlock() {
+        super(Material.GROUND, MapColor.BROWN);
+        setHardness(0.6F);
+        setSoundType(SoundType.GROUND);
     }
 
     @Override
-    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        level.destroyBlock(pos, false);
+    public void onBlockAdded(World world, BlockPos pos, IBlockState state) {
+        if (!world.isRemote) world.scheduleUpdate(pos, this, LIFE + world.rand.nextInt(100));
+    }
+
+    @Override
+    public void updateTick(World world, BlockPos pos, IBlockState state, Random random) {
+        world.destroyBlock(pos, false);
+    }
+
+    @Override
+    public Item getItemDropped(IBlockState state, Random rand, int fortune) {
+        return Items.AIR;
     }
 }

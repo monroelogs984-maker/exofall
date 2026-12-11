@@ -2,6 +2,5 @@
   "parent": "minecraft:block/cross",
   "textures": {
     "cross": "exofall:block/capwood_sapling"
-  },
-  "render_type": "minecraft:cutout"
+  }
 }

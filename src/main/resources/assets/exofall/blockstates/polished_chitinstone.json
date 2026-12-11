@@ -1,7 +1,7 @@
 {
   "variants": {
-    "": {
-      "model": "exofall:block/polished_chitinstone"
+    "normal": {
+      "model": "exofall:polished_chitinstone"
     }
   }
 }

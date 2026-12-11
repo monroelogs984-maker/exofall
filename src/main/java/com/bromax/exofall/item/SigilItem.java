@@ -2,11 +2,16 @@ package com.bromax.exofall.item;
 
 import com.bromax.exofall.registry.ModItems;
 import com.bromax.exofall.world.MeteorStyle;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.client.util.ITooltipFlag;
+import net.minecraft.item.EnumRarity;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentTranslation;
+import net.minecraft.util.text.TextFormatting;
+import net.minecraft.world.World;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
 
 import java.util.List;
 
@@ -14,26 +19,32 @@ import java.util.List;
 public class SigilItem extends Item {
     private final MeteorStyle style;
 
-    public SigilItem(MeteorStyle style, Properties props) {
-        super(props);
+    public SigilItem(MeteorStyle style) {
         this.style = style;
+        setMaxStackSize(1);
     }
 
     public MeteorStyle style() {
         return style;
     }
 
-    public static Component nameFor(MeteorStyle style) {
-        return ModItems.SIGILS.get(style).get().getDescription();
+    public static ITextComponent nameFor(MeteorStyle style) {
+        return new TextComponentTranslation(ModItems.SIGILS.get(style).get().getUnlocalizedName() + ".name");
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @org.jetbrains.annotations.Nullable net.minecraft.world.level.Level level, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable("item.exofall.sigil.tooltip").withStyle(ChatFormatting.GRAY));
+    @SideOnly(Side.CLIENT)
+    public void addInformation(ItemStack stack, World world, List<String> lines, ITooltipFlag flag) {
+        lines.add(TextFormatting.GRAY + net.minecraft.client.resources.I18n.format("item.exofall.sigil.tooltip"));
     }
 
     @Override
-    public boolean isFoil(ItemStack stack) {
+    public boolean hasEffect(ItemStack stack) {
         return true;
+    }
+
+    @Override
+    public EnumRarity getRarity(ItemStack stack) {
+        return EnumRarity.RARE;
     }
 }
