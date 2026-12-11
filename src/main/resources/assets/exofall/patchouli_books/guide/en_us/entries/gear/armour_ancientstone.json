@@ -5,8 +5,8 @@
   "sortnum": 5,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Carved desert stone: the tank set. The most armour and toughness, strong knockback resistance and twice Netherite's durability.$(br2)$(thing)Each piece$() makes you 2.5% slower.",
+      "type": "text",
+      "text": "Carved desert stone: the tank set. The most armour and toughness, strong knockback resistance and over twice diamond's durability.$(br2)$(thing)Each piece$() makes you 2.5% slower.",
       "title": "Ancientstone"
     },
     {

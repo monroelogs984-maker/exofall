@@ -5,13 +5,13 @@
   "sortnum": 2,
   "pages": [
     {
-      "type": "patchouli:entity",
+      "type": "entity",
       "entity": "exofall:mortar_mason",
       "scale": 0.7,
       "text": "A neutral builder."
     },
     {
-      "type": "patchouli:text",
+      "type": "text",
       "text": "Leaves you alone until hurt, then throws up a mortar wall between you. Dig through it or go round. The walls crumble after a minute.",
       "title": "Mortar Mason"
     }

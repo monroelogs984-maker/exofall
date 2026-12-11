@@ -5,13 +5,13 @@
   "sortnum": 1,
   "pages": [
     {
-      "type": "patchouli:entity",
+      "type": "entity",
       "entity": "exofall:bloommantis",
       "scale": 0.6,
       "text": "Flower-mimic mantis."
     },
     {
-      "type": "patchouli:text",
+      "type": "text",
       "text": "Looks like a flower. $(thing)Tell:$() petals shiver loose and it chimes before it strikes. Eats Lantern Moths.$(br2)Drops a $(l:bosses/arenas)Rainforest Sigil Fragment$(/l). A $(l:pets/pets)pet parent$(/l), paired with the Reedmantis.",
       "title": "Bloommantis"
     }

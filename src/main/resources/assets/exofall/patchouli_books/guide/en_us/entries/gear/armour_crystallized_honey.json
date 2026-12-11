@@ -5,8 +5,8 @@
   "sortnum": 3,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Amber glass from the hive. Protects like diamond, lasts like Netherite.$(br2)$(thing)Full set$(): +15% speed and a Regeneration that never runs out.",
+      "type": "text",
+      "text": "Amber glass from the hive. Protects like diamond, lasts a little longer than diamond.$(br2)$(thing)Full set$(): +15% speed and a Regeneration that never runs out.",
       "title": "Crystallized Honey"
     },
     {

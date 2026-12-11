@@ -5,13 +5,13 @@
   "sortnum": 6,
   "pages": [
     {
-      "type": "patchouli:entity",
+      "type": "entity",
       "entity": "exofall:propolis_spitter",
       "scale": 0.6,
       "text": "Flying wasp that spits sticky resin."
     },
     {
-      "type": "patchouli:text",
+      "type": "text",
       "text": "Keeps its distance. $(thing)Tell:$() its belly glows and pumps, dripping honey. The spit slows you and leaves sticky puddles that last 10 s.$(br2)Drops $(item)Propolis Gland$().",
       "title": "Propolis Spitter"
     }

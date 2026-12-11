@@ -5,37 +5,37 @@
   "sortnum": 0,
   "pages": [
     {
-      "type": "patchouli:text",
+      "type": "text",
       "text": "Ten bugs can be tamed, in five pairs. Each pair shares a $(thing)treat$().$(br2)Feed a wild one its treat: each treat has a 1 in 3 chance to tame it (hearts) or not (smoke). Tamed bugs never attack you or other tamed bugs, and they never despawn.",
       "title": "Taming"
     },
     {
-      "type": "patchouli:text",
+      "type": "text",
       "text": "Feed two tamed adults of the same kind and they'll find each other and have a tamed baby. Babies are half size and grow up in one day (treats speed that up). Parents rest for 5 minutes before breeding again.",
       "title": "Breeding"
     },
     {
-      "type": "patchouli:crafting",
+      "type": "crafting",
       "recipe": "exofall:sapcane_candy",
       "text": "Swamp: Glasswing and Mudgrub."
     },
     {
-      "type": "patchouli:crafting",
+      "type": "crafting",
       "recipe": "exofall:nectar_drop",
       "text": "Hive: Combwasp and Nursemaid."
     },
     {
-      "type": "patchouli:crafting",
+      "type": "crafting",
       "recipe": "exofall:dune_pellet",
       "text": "Desert: Gold-Encrusted Scarab and Shieldback."
     },
     {
-      "type": "patchouli:crafting",
+      "type": "crafting",
       "recipe": "exofall:mistcap_morsel",
       "text": "Rainforest: Bloommantis and Reedmantis."
     },
     {
-      "type": "patchouli:crafting",
+      "type": "crafting",
       "recipe": "exofall:fungus_cake",
       "text": "Colony: Cask Ant and Gatehead."
     }

@@ -5,8 +5,8 @@
   "sortnum": 1,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Five sets, one per meteor. They aren't steps on a ladder: each suits a different way to play. All of them are around Netherite or better, can't burn, take enchantments and trims, and repair with their meteor's main crafting drop.",
+      "type": "text",
+      "text": "Five sets, one per meteor. They aren't steps on a ladder: each suits a different way to play. All of them are around diamond or better, take enchantments, and repair with their meteor's main crafting drop.",
       "title": "Armour Sets"
     }
   ]

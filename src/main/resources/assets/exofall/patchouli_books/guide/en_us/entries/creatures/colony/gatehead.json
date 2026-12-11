@@ -5,13 +5,13 @@
   "sortnum": 1,
   "pages": [
     {
-      "type": "patchouli:entity",
+      "type": "entity",
       "entity": "exofall:gatehead",
       "scale": 0.6,
       "text": "Soldier with a head like a gate."
     },
     {
-      "type": "patchouli:text",
+      "type": "text",
       "text": "Its head blocks hits from the front. $(thing)Tell:$() it lowers its head, then charges in a line. Sidestep; if it hits a wall it's stunned.$(br2)Drops a $(l:bosses/arenas)Colony Sigil Fragment$(/l). A $(l:pets/pets)pet parent$(/l).",
       "title": "Gatehead"
     }

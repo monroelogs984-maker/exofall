@@ -104,7 +104,8 @@ public final class ShellrockRecipe {
         CraftingHelper.findFiles(mod, "assets/" + Exofall.MOD_ID + "/shellrock_recipes", null, (root, file) -> {
             String name = root.relativize(file).toString();
             if (!name.endsWith(".json")) return true;
-            ResourceLocation id = new ResourceLocation(Exofall.MOD_ID, name.substring(0, name.length() - 5).replace('\\', '/'));
+            // same ids as 1.20.1 (exofall:shellrock/<name>), which the guide's pages use
+            ResourceLocation id = new ResourceLocation(Exofall.MOD_ID, "shellrock/" + name.substring(0, name.length() - 5).replace('\\', '/'));
             try (BufferedReader reader = Files.newBufferedReader(file)) {
                 ALL.add(parse(id, JsonUtils.fromJson(CraftingHelper.GSON, reader, JsonObject.class), ctx));
             } catch (Exception e) {

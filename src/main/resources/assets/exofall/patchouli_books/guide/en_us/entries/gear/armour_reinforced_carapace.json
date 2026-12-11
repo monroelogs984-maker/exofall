@@ -5,8 +5,8 @@
   "sortnum": 4,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Mantis-green chitin. A little tougher than Netherite, with some knockback resistance.$(br2)$(thing)Each piece$() blocks 10% of projectile damage, so a full set blocks 40%.",
+      "type": "text",
+      "text": "Mantis-green chitin. Tougher than diamond, with some knockback resistance.$(br2)$(thing)Each piece$() blocks 10% of projectile damage, so a full set blocks 40%.",
       "title": "Reinforced Carapace"
     },
     {

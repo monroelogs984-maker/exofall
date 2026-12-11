@@ -5,13 +5,13 @@
   "sortnum": 0,
   "pages": [
     {
-      "type": "patchouli:entity",
+      "type": "entity",
       "entity": "exofall:combwasp",
       "scale": 0.7,
       "text": "Swarming worker wasp."
     },
     {
-      "type": "patchouli:text",
+      "type": "text",
       "text": "Comes in swarms. Its sting poisons briefly. Hurt one hive fighter and every fighter within 16 blocks comes for you.$(br2)A $(l:pets/pets)pet parent$(/l), paired with the Nursemaid.",
       "title": "Combwasp"
     }

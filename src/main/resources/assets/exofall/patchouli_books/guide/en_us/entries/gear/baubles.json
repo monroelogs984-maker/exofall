@@ -5,12 +5,12 @@
   "sortnum": 8,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Trinkets worn in Curios slots (necklace, body, charm, ring). The two necklaces share one slot, and so do the two charms, so pick.",
+      "type": "text",
+      "text": "Trinkets worn in Baubles slots (amulet, body, charm, ring). The two necklaces share one slot, and so do the two charms, so pick.",
       "title": "Baubles"
     },
     {
-      "type": "patchouli:spotlight",
+      "type": "spotlight",
       "item": "exofall:divebell_locket",
       "text": "Necklace. Breathe underwater and mine at normal speed underwater.",
       "title": "Divebell Locket"
@@ -20,7 +20,7 @@
       "recipe": "exofall:shellrock/divebell_locket"
     },
     {
-      "type": "patchouli:spotlight",
+      "type": "spotlight",
       "item": "exofall:lantern_moth_pendant",
       "text": "Necklace. In the dark, hostile mobs within 8 blocks get outlined.",
       "title": "Lantern Moth Pendant"
@@ -30,7 +30,7 @@
       "recipe": "exofall:shellrock/lantern_moth_pendant"
     },
     {
-      "type": "patchouli:spotlight",
+      "type": "spotlight",
       "item": "exofall:ember_beetle_brooch",
       "text": "Body. Fire damage is halved.",
       "title": "Ember Beetle Brooch"
@@ -40,7 +40,7 @@
       "recipe": "exofall:shellrock/ember_beetle_brooch"
     },
     {
-      "type": "patchouli:spotlight",
+      "type": "spotlight",
       "item": "exofall:leafcutter_charm",
       "text": "Charm. Cobwebs and berry bushes don't slow or hurt you; leaves, vines and webs break instantly.",
       "title": "Leafcutter Charm"
@@ -50,7 +50,7 @@
       "recipe": "exofall:shellrock/leafcutter_charm"
     },
     {
-      "type": "patchouli:spotlight",
+      "type": "spotlight",
       "item": "exofall:nursemaids_wax_charm",
       "text": "Charm. Food fills 50% more, and you heal while standing on honey or honeycomb.",
       "title": "Nursemaid's Wax Charm"
@@ -60,7 +60,7 @@
       "recipe": "exofall:shellrock/nursemaids_wax_charm"
     },
     {
-      "type": "patchouli:spotlight",
+      "type": "spotlight",
       "item": "exofall:stinger_fang_ring",
       "text": "Ring. Fully charged hits poison for 2 s.",
       "title": "Stinger Fang Ring"
@@ -70,7 +70,7 @@
       "recipe": "exofall:shellrock/stinger_fang_ring"
     },
     {
-      "type": "patchouli:spotlight",
+      "type": "spotlight",
       "item": "exofall:mute_gland",
       "text": "Necklace. Colony scent fades far faster, and mobs notice you from less far.",
       "title": "Mute Gland"

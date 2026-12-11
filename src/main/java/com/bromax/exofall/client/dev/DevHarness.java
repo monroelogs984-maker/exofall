@@ -77,6 +77,17 @@ public final class DevHarness {
         int c = step.indexOf(':');
         String kind = c < 0 ? step : step.substring(0, c), arg = c < 0 ? "" : step.substring(c + 1);
         switch (kind) {
+            case "book":
+                // dev: open the Patchouli guide (client side)
+                vazkii.patchouli.api.PatchouliAPI.instance.openBookGUI(new net.minecraft.util.ResourceLocation("exofall", "guide"));
+                if (!arg.isEmpty()) {   // book:<entry>@<spread>, e.g. book:gear/baubles@1 (Patchouli 1.0 internals, dev only)
+                    String[] ep = arg.split("@");
+                    vazkii.patchouli.common.book.Book b = vazkii.patchouli.common.book.BookRegistry.INSTANCE.books.get(new net.minecraft.util.ResourceLocation("exofall", "guide"));
+                    vazkii.patchouli.client.book.BookEntry e = b.contents.entries.get(new net.minecraft.util.ResourceLocation("exofall", ep[0]));
+                    if (e != null) b.contents.openLexiconGui(new vazkii.patchouli.client.book.gui.GuiBookEntry(b, e, ep.length > 1 ? Integer.parseInt(ep[1]) : 0), false);
+                    else com.bromax.exofall.Exofall.LOGGER.error("dev: no guide entry {}; have {}", ep[0], b.contents.entries.keySet());
+                }
+                break;
             case "cmd":
                 player.sendChatMessage(arg);
                 wait = 2;

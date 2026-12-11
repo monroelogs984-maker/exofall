@@ -5,13 +5,13 @@
   "sortnum": 5,
   "pages": [
     {
-      "type": "patchouli:entity",
+      "type": "entity",
       "entity": "exofall:burstling",
       "scale": 0.9,
       "text": "Dungeon defender."
     },
     {
-      "type": "patchouli:text",
+      "type": "text",
       "text": "$(thing)Tell:$() it stops and swells, then bursts into sticky resin. Back away, or kill it first.$(br2)Drops $(item)Resin Sac$().",
       "title": "Burstling"
     }

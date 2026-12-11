@@ -5,13 +5,13 @@
   "sortnum": 0,
   "pages": [
     {
-      "type": "patchouli:entity",
+      "type": "entity",
       "entity": "exofall:twigwalker",
       "scale": 0.6,
       "text": "A stick insect."
     },
     {
-      "type": "patchouli:text",
+      "type": "text",
       "text": "Neutral. It freezes like a twig when you come within 8 blocks, and kicks if you bother it.",
       "title": "Twigwalker"
     }

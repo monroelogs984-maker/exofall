@@ -5,13 +5,13 @@
   "sortnum": 0,
   "pages": [
     {
-      "type": "patchouli:entity",
+      "type": "entity",
       "entity": "exofall:mudgrub",
       "scale": 0.8,
       "text": "A slow, harmless larva."
     },
     {
-      "type": "patchouli:text",
+      "type": "text",
       "text": "Pale, slow and harmless. It panics when hurt. Everything in the swamp eats Mudgrubs.$(br2)Breed them with $(item)Sapcane$(). It's also a $(l:pets/pets)pet parent$(/l), paired with the Glasswing.",
       "title": "Mudgrub"
     }

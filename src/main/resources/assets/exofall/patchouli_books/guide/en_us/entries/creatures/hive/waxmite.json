@@ -5,13 +5,13 @@
   "sortnum": 3,
   "pages": [
     {
-      "type": "patchouli:entity",
+      "type": "entity",
       "entity": "exofall:waxmite",
       "scale": 0.9,
       "text": "Scavenger that eats dropped food."
     },
     {
-      "type": "patchouli:text",
+      "type": "text",
       "text": "Scuttles around eating food items you drop. It leaves you alone, unless you fall below half health.",
       "title": "Waxmite"
     }

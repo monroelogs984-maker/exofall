@@ -53,8 +53,8 @@ public class BugArmorItem extends Item {
     public Multimap<String, AttributeModifier> getAttributeModifiers(EntityEquipmentSlot slot, ItemStack stack) {
         Multimap<String, AttributeModifier> m = HashMultimap.create();
         if (slot != EntityEquipmentSlot.CHEST) return m;
-        m.put(SharedMonsterAttributes.ARMOR.getName(), new AttributeModifier(ARMOR, "Bug armour", set.getDefenseForSlot(EntityEquipmentSlot.CHEST), 0));
-        m.put(SharedMonsterAttributes.ARMOR_TOUGHNESS.getName(), new AttributeModifier(TOUGHNESS, "Bug armour toughness", set.getToughness(), 0));
+        m.put(SharedMonsterAttributes.ARMOR.getName(), new AttributeModifier(ARMOR, "Bug armour", set.getDefenseForSlot(EntityEquipmentSlot.CHEST) * com.bromax.exofall.config.ExofallConfig.GEAR_ARMOR_MULTIPLIER, 0));
+        m.put(SharedMonsterAttributes.ARMOR_TOUGHNESS.getName(), new AttributeModifier(TOUGHNESS, "Bug armour toughness", set.getToughness() * com.bromax.exofall.config.ExofallConfig.GEAR_ARMOR_MULTIPLIER, 0));
         if (set.getKnockbackResistance() > 0) {
             m.put(SharedMonsterAttributes.KNOCKBACK_RESISTANCE.getName(), new AttributeModifier(KNOCKBACK, "Bug armour knockback", set.getKnockbackResistance(), 0));
         }

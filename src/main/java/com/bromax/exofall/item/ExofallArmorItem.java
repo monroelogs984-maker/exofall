@@ -45,6 +45,15 @@ public class ExofallArmorItem extends ItemArmor {
     public Multimap<String, AttributeModifier> getAttributeModifiers(EntityEquipmentSlot slot, ItemStack stack) {
         Multimap<String, AttributeModifier> m = super.getAttributeModifiers(slot, stack);
         if (slot != armorType) return m;
+        double mult = ExofallConfig.GEAR_ARMOR_MULTIPLIER;
+        if (mult != 1.0) {   // config: scale armour and toughness
+            for (String key : new String[]{SharedMonsterAttributes.ARMOR.getName(), SharedMonsterAttributes.ARMOR_TOUGHNESS.getName()}) {
+                java.util.List<AttributeModifier> scaled = new java.util.ArrayList<>();
+                for (AttributeModifier a : m.get(key)) scaled.add(new AttributeModifier(a.getID(), a.getName(), a.getAmount() * mult, a.getOperation()));
+                m.removeAll(key);
+                m.putAll(key, scaled);
+            }
+        }
         int i = slot.getIndex();
         if (set.getKnockbackResistance() > 0) {
             m.put(SharedMonsterAttributes.KNOCKBACK_RESISTANCE.getName(), new AttributeModifier(KNOCKBACK[i], "Armor knockback resistance", set.getKnockbackResistance(), 0));

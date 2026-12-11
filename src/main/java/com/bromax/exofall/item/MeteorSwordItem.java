@@ -30,7 +30,8 @@ public class MeteorSwordItem extends ItemSword {
     public Multimap<String, AttributeModifier> getItemAttributeModifiers(EntityEquipmentSlot slot) {
         Multimap<String, AttributeModifier> m = HashMultimap.create();
         if (slot == EntityEquipmentSlot.MAINHAND) {
-            m.put(SharedMonsterAttributes.ATTACK_DAMAGE.getName(), new AttributeModifier(ATTACK_DAMAGE_MODIFIER, "Weapon modifier", damage - 1.0, 0));
+            m.put(SharedMonsterAttributes.ATTACK_DAMAGE.getName(), new AttributeModifier(ATTACK_DAMAGE_MODIFIER, "Weapon modifier",
+                    damage * com.bromax.exofall.config.ExofallConfig.GEAR_DAMAGE_MULTIPLIER - 1.0, 0));   // the base 1 (fist) is part of the hit, so scale the whole hit
             m.put(SharedMonsterAttributes.ATTACK_SPEED.getName(), new AttributeModifier(ATTACK_SPEED_MODIFIER, "Weapon modifier", speed - 4.0, 0));
         }
         return m;

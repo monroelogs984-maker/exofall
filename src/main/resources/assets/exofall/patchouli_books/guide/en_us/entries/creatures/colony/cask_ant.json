@@ -5,13 +5,13 @@
   "sortnum": 3,
   "pages": [
     {
-      "type": "patchouli:entity",
+      "type": "entity",
       "entity": "exofall:cask_ant",
       "scale": 0.8,
       "text": "A living larder."
     },
     {
-      "type": "patchouli:text",
+      "type": "text",
       "text": "Harmless, hangs from ceilings. Use a glass bottle on it for $(item)Cask Nectar$(); it refills in 5 minutes.$(br2)A $(l:pets/pets)pet parent$(/l).",
       "title": "Cask Ant"
     }

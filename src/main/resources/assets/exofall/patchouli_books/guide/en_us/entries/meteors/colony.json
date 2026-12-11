@@ -5,24 +5,24 @@
   "sortnum": 4,
   "pages": [
     {
-      "type": "patchouli:text",
+      "type": "text",
       "text": "An ant colony: hollow red-clay spires, giant fungi that are cut as $(item)Capwood$(), glowing fungus gardens and roots hanging from the ceiling.$(br2)The ants here hunt by $(l:warrens/scent)scent$(/l).",
       "title": "Colony Meteor"
     },
     {
-      "type": "patchouli:spotlight",
+      "type": "spotlight",
       "item": "exofall:rootlace",
       "text": "Hanging roots. You can climb them.",
       "title": "Rootlace"
     },
     {
-      "type": "patchouli:spotlight",
+      "type": "spotlight",
       "item": "exofall:sporepuff",
       "text": "Slows you for a moment if you walk into it without sneaking.",
       "title": "Sporepuff"
     },
     {
-      "type": "patchouli:spotlight",
+      "type": "spotlight",
       "item": "exofall:threadcap",
       "text": "A glowing fungus.",
       "title": "Threadcap"

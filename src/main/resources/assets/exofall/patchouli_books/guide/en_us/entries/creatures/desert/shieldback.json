@@ -5,13 +5,13 @@
   "sortnum": 1,
   "pages": [
     {
-      "type": "patchouli:entity",
+      "type": "entity",
       "entity": "exofall:shieldback",
       "scale": 0.6,
       "text": "Armoured from the front."
     },
     {
-      "type": "patchouli:text",
+      "type": "text",
       "text": "Its front takes only a fifth of the damage, with a clang. It turns slowly, so get behind it.$(br2)A $(l:pets/pets)pet parent$(/l), paired with the Gold-Encrusted Scarab.",
       "title": "Shieldback"
     }

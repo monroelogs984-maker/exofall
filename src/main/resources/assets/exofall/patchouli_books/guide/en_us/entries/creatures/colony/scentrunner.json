@@ -5,13 +5,13 @@
   "sortnum": 0,
   "pages": [
     {
-      "type": "patchouli:entity",
+      "type": "entity",
       "entity": "exofall:scentrunner",
       "scale": 0.8,
       "text": "The scout."
     },
     {
-      "type": "patchouli:text",
+      "type": "text",
       "text": "$(thing)Tell:$() it stops and raises its antennae. If it still sees you 1.5 s later you are $(l:warrens/scent)scented$(), and it runs. Kill it within 6 s: the scent fades and no soldiers come.",
       "title": "Scentrunner"
     }

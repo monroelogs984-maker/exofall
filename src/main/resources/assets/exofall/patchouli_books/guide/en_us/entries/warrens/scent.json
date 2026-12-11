@@ -5,7 +5,7 @@
   "sortnum": 2,
   "pages": [
     {
-      "type": "patchouli:text",
+      "type": "text",
       "text": "A Scentrunner can mark you. While you're $(thing)Scented$() you leave an orange trail, and soldier ants come for you from far off.$(br2)$(li)Kill the scout before it gets away.$(li)Step into water to wash it off.$(li)Or let the soldiers follow you into a fight you chose.$(li)The Mute Gland makes it fade fast.",
       "title": "Scent"
     }

@@ -5,7 +5,7 @@
   "sortnum": 6,
   "pages": [
     {
-      "type": "patchouli:text",
+      "type": "text",
       "text": "Army-ant war plate.$(br2)$(thing)Each piece$(): +2% damage for each other player or pet of yours within 12 blocks, up to 3. A full set with company: +24%.",
       "title": "Marchplate"
     },
