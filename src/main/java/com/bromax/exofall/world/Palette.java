@@ -55,6 +55,8 @@ public final class Palette {
     public static final IBlockState COBBLED_DEEPSLATE = Blocks.COBBLESTONE.getDefaultState();
     /** calcite */
     public static final IBlockState CALCITE = Blocks.STONE.getDefaultState().withProperty(BlockStone.VARIANT, BlockStone.EnumType.DIORITE);
+    /** bee nest (a rare lump in the hive comb) */
+    public static final IBlockState BEE_NEST = Blocks.HAY_BLOCK.getDefaultState();
     /** lantern (hanging light) */
     public static final IBlockState LANTERN = Blocks.GLOWSTONE.getDefaultState();
 

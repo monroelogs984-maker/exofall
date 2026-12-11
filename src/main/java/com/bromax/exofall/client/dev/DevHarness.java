@@ -91,6 +91,8 @@ public final class DevHarness {
                 String[] p = arg.split(",");
                 double x = coord(p[0], sx), y = coord(p[1], sy), z = coord(p[2], sz);
                 float yaw = Float.parseFloat(p[3]), pitch = Float.parseFloat(p[4]);
+                player.capabilities.isFlying = true;
+                player.sendPlayerAbilities();
                 player.sendChatMessage(String.format(java.util.Locale.ROOT, "/tp @p %.2f %.2f %.2f %.1f %.1f", x, y, z, yaw, pitch));
                 wait = 10;
                 break;

@@ -35,6 +35,7 @@ public final class Exofall {
     public void preInit(FMLPreInitializationEvent event) {
         ExofallConfig.load(new File(event.getModConfigurationDirectory(), "exofall.cfg"));
         MinecraftForge.EVENT_BUS.register(new Registration());
+        MinecraftForge.EVENT_BUS.register(new com.bromax.exofall.registry.ModBiomes());
         MinecraftForge.EVENT_BUS.register(new Stripping());
         MinecraftForge.EVENT_BUS.register(this);
         proxy.preInit(event);
@@ -43,6 +44,9 @@ public final class Exofall {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
+        com.bromax.exofall.world.MeteorGen meteors = new com.bromax.exofall.world.MeteorGen();
+        net.minecraftforge.fml.common.registry.GameRegistry.registerWorldGenerator(meteors, 100);
+        MinecraftForge.TERRAIN_GEN_BUS.register(meteors);
         proxy.init(event);
     }
 

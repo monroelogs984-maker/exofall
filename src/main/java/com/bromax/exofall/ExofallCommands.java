@@ -27,7 +27,7 @@ public class ExofallCommands extends CommandBase {
 
     @Override
     public String getUsage(ICommandSender sender) {
-        return "/exofall <blocks>";
+        return "/exofall <blocks|locate [style|any] [tp|side|in]|meteors|dungeon>";
     }
 
     @Override
@@ -42,8 +42,73 @@ public class ExofallCommands extends CommandBase {
             case "blocks":
                 blocks(getCommandSenderAsPlayer(sender));
                 break;
+            case "locate":
+                locate(sender, args.length > 1 && !args[1].equals("any") ? args[1] : null, args.length > 2 ? args[2] : "");
+                break;
+            case "dungeon": {
+                com.bromax.exofall.world.MeteorPiece m = nearest(sender);
+                if (m == null) { sender.sendMessage(new TextComponentString("Not near a meteor")); break; }
+                for (String line : com.bromax.exofall.world.dungeon.DungeonCheck.run(sender.getEntityWorld(), m)) {
+                    sender.sendMessage(new TextComponentString(line));
+                }
+                break;
+            }
+            case "meteors":
+                sender.sendMessage(new TextComponentString(com.bromax.exofall.world.MeteorGen.carves + " region carves, avg "
+                        + (com.bromax.exofall.world.MeteorGen.carves == 0 ? 0 : com.bromax.exofall.world.MeteorGen.carveNanos / com.bromax.exofall.world.MeteorGen.carves / 1000000) + " ms"));
+                for (com.bromax.exofall.world.MeteorPiece m : com.bromax.exofall.world.MeteorStore.get(sender.getEntityWorld()).all()) {
+                    sender.sendMessage(new TextComponentString(m.style().getSerializedName() + " r=" + m.radius() + " at " + m.centre().getX() + " " + m.centre().getY() + " " + m.centre().getZ()));
+                }
+                break;
             default:
                 throw new WrongUsageException(getUsage(sender));
+        }
+    }
+
+    /** The meteor whose box holds the sender, or null. */
+    private static com.bromax.exofall.world.MeteorPiece nearest(ICommandSender sender) {
+        BlockPos p = sender.getPosition();
+        for (com.bromax.exofall.world.MeteorPiece m : com.bromax.exofall.world.MeteorGen.near(sender.getEntityWorld(), p.getX(), p.getZ(), 200)) {
+            if (m.box().isInside(p.getX(), m.centre().getY(), p.getZ())) return m;
+        }
+        return null;
+    }
+
+    /**
+     * Nearest meteor (of a style, if given), searching grid cells outward from the sender. Deciding a new cell
+     * generates throwaway terrain, so the search stops 12 cells out.
+     */
+    private static void locate(ICommandSender sender, String style, String mode) {
+        World world = sender.getEntityWorld();
+        BlockPos at = sender.getPosition();
+        int span = com.bromax.exofall.world.MeteorGen.SPACING * 16;
+        int ccx = Math.floorDiv(at.getX(), span), ccz = Math.floorDiv(at.getZ(), span);
+        com.bromax.exofall.world.MeteorPiece best = null;
+        double bestD = Double.MAX_VALUE;
+        for (int ring = 0; ring <= 12 && best == null; ring++) {
+            for (int dx = -ring; dx <= ring; dx++) for (int dz = -ring; dz <= ring; dz++) {
+                if (Math.max(Math.abs(dx), Math.abs(dz)) != ring) continue;
+                com.bromax.exofall.world.MeteorPiece m = com.bromax.exofall.world.MeteorGen.meteorInCell(world, ccx + dx, ccz + dz);
+                if (m == null || style != null && !m.style().getSerializedName().equals(style)) continue;
+                double d = m.centre().distanceSq(at);
+                if (d < bestD) { bestD = d; best = m; }
+            }
+        }
+        if (best == null) {
+            sender.sendMessage(new TextComponentString("[Exofall] no meteor found within 12 cells"));
+            return;
+        }
+        BlockPos c = best.centre();
+        sender.sendMessage(new TextComponentString("[Exofall] " + best.style().getSerializedName() + " meteor r=" + best.radius()
+                + " at " + c.getX() + " " + c.getY() + " " + c.getZ() + " (" + (int) Math.sqrt(bestD) + " blocks)"));
+        if (!mode.isEmpty() && sender.getCommandSenderEntity() instanceof net.minecraft.entity.player.EntityPlayerMP) {
+            net.minecraft.entity.player.EntityPlayerMP p = (net.minecraft.entity.player.EntityPlayerMP) sender.getCommandSenderEntity();
+            p.capabilities.isFlying = true;
+            p.sendPlayerAbilities();
+            int r = best.radius();
+            if (mode.equals("side")) p.connection.setPlayerLocation(c.getX() - 2.6 * r, c.getY() + 0.7 * r, c.getZ() + 0.5, -90, 15);
+            else if (mode.equals("in")) p.connection.setPlayerLocation(c.getX() + 0.5, best.baseFloor() + 10, c.getZ() - 0.5 * r, 0, 12);
+            else p.connection.setPlayerLocation(c.getX() + 0.5, c.getY() + r + 30, c.getZ() + 0.5, 0, 90);
         }
     }
 
