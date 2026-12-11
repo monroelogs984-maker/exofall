@@ -36,6 +36,17 @@ public final class Exofall {
         ExofallConfig.load(new File(event.getModConfigurationDirectory(), "exofall.cfg"));
         MinecraftForge.EVENT_BUS.register(new Registration());
         MinecraftForge.EVENT_BUS.register(new com.bromax.exofall.registry.ModBiomes());
+        MinecraftForge.EVENT_BUS.register(new com.bromax.exofall.registry.ModEntities());
+        MinecraftForge.EVENT_BUS.register(new com.bromax.exofall.registry.ModEffects());
+        MinecraftForge.EVENT_BUS.register(new com.bromax.exofall.item.ArmorEvents());
+        MinecraftForge.EVENT_BUS.register(new com.bromax.exofall.item.BaubleEvents());
+        MinecraftForge.EVENT_BUS.register(new com.bromax.exofall.item.ExofallWeaponItem.Events());
+        com.bromax.exofall.network.ExoNet.init();
+        com.bromax.exofall.entity.mob.MobSetup.attributes();
+        MinecraftForge.EVENT_BUS.register(com.bromax.exofall.entity.boss.BossCinematics.class);
+        MinecraftForge.EVENT_BUS.register(com.bromax.exofall.entity.mob.colony.Scent.class);
+        MinecraftForge.EVENT_BUS.register(com.bromax.exofall.entity.mob.pet.PetEvents.class);
+        MinecraftForge.EVENT_BUS.register(com.bromax.exofall.entity.mob.pet.PetGoals.class);
         MinecraftForge.EVENT_BUS.register(new Stripping());
         MinecraftForge.EVENT_BUS.register(this);
         proxy.preInit(event);
@@ -46,6 +57,7 @@ public final class Exofall {
     public void init(FMLInitializationEvent event) {
         com.bromax.exofall.world.MeteorGen meteors = new com.bromax.exofall.world.MeteorGen();
         net.minecraftforge.fml.common.registry.GameRegistry.registerWorldGenerator(meteors, 100);
+        com.bromax.exofall.entity.mob.MobSetup.spawns();
         MinecraftForge.TERRAIN_GEN_BUS.register(meteors);
         proxy.init(event);
     }

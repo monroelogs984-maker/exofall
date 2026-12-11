@@ -10,7 +10,7 @@ public class DeferredHolder<R, T extends R> implements Supplier<T> {
     private final ResourceLocation id;
     private final T value;
 
-    DeferredHolder(String id, T value) {
+    public DeferredHolder(String id, T value) {
         this.id = new ResourceLocation(Exofall.MOD_ID, id);
         this.value = value;
     }

@@ -112,5 +112,40 @@ public final class ModItems {
     public static final DeferredItem<Item> MISTCAP_MORSEL = ITEMS.register("mistcap_morsel", TreatItem::new); // Bloommantis + Reedmantis
     public static final DeferredItem<Item> FUNGUS_CAKE = ITEMS.register("fungus_cake", TreatItem::new);       // Cask Ant + Gatehead
 
+    // ---- Legendary boss weapons (3D models; Shellrock Crafting Table recipes)
+    private static DeferredItem<com.bromax.exofall.item.ExofallWeaponItem> legendary(String id,
+            com.bromax.exofall.item.ExofallWeaponItem.Kind kind, double damage, double speed) {
+        return ITEMS.register(id, () -> new com.bromax.exofall.item.ExofallWeaponItem(kind, damage, speed));
+    }
+
+    public static final DeferredItem<com.bromax.exofall.item.ExofallWeaponItem> QUADBLADE_OF_THE_SANDS =
+            legendary("quadblade_of_the_sands", com.bromax.exofall.item.ExofallWeaponItem.Kind.QUADBLADE, 25.0, 0.7);
+    public static final DeferredItem<com.bromax.exofall.item.ExofallWeaponItem> ROYAL_GRANDHAMMER =
+            legendary("royal_grandhammer", com.bromax.exofall.item.ExofallWeaponItem.Kind.GRANDHAMMER, 32.0, 0.5);
+    public static final DeferredItem<com.bromax.exofall.item.ExofallWeaponItem> GLASSWING_SCYTHE =
+            legendary("glasswing_scythe", com.bromax.exofall.item.ExofallWeaponItem.Kind.SCYTHE, 14.5, 1.2);
+    public static final DeferredItem<com.bromax.exofall.item.ExofallWeaponItem> SERRATED_LONGSWORD =
+            legendary("serrated_longsword", com.bromax.exofall.item.ExofallWeaponItem.Kind.LONGSWORD, 9.5, 1.7);
+    public static final DeferredItem<com.bromax.exofall.item.ExofallWeaponItem> TRAPJAW_PINCER =
+            legendary("trapjaw_pincer", com.bromax.exofall.item.ExofallWeaponItem.Kind.PINCER, 26.5, 0.6);
+
+    // ---- Baubles
+    private static DeferredItem<com.bromax.exofall.item.BaubleItem> bauble(com.bromax.exofall.item.BaubleItem.Kind kind) {
+        return ITEMS.register(kind.name().toLowerCase(java.util.Locale.ROOT), () -> new com.bromax.exofall.item.BaubleItem(kind));
+    }
+
+    public static final DeferredItem<com.bromax.exofall.item.BaubleItem> DIVEBELL_LOCKET = bauble(com.bromax.exofall.item.BaubleItem.Kind.DIVEBELL_LOCKET);
+    public static final DeferredItem<com.bromax.exofall.item.BaubleItem> EMBER_BEETLE_BROOCH = bauble(com.bromax.exofall.item.BaubleItem.Kind.EMBER_BEETLE_BROOCH);
+    public static final DeferredItem<com.bromax.exofall.item.BaubleItem> LEAFCUTTER_CHARM = bauble(com.bromax.exofall.item.BaubleItem.Kind.LEAFCUTTER_CHARM);
+    public static final DeferredItem<com.bromax.exofall.item.BaubleItem> STINGER_FANG_RING = bauble(com.bromax.exofall.item.BaubleItem.Kind.STINGER_FANG_RING);
+    public static final DeferredItem<com.bromax.exofall.item.BaubleItem> NURSEMAIDS_WAX_CHARM = bauble(com.bromax.exofall.item.BaubleItem.Kind.NURSEMAIDS_WAX_CHARM);
+    public static final DeferredItem<com.bromax.exofall.item.BaubleItem> LANTERN_MOTH_PENDANT = bauble(com.bromax.exofall.item.BaubleItem.Kind.LANTERN_MOTH_PENDANT);
+    public static final DeferredItem<com.bromax.exofall.item.BaubleItem> MUTE_GLAND = bauble(com.bromax.exofall.item.BaubleItem.Kind.MUTE_GLAND);
+
+    // ---- Armour sets and bug armour
+    static {
+        com.bromax.exofall.item.ArmorSet.registerItems();
+    }
+
     private ModItems() {}
 }

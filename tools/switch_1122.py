@@ -30,7 +30,7 @@ def split_cases(body):
     """Top-level 'case X ->' / 'default ->' arms: list of (labels, code, is_block)."""
     arms = []
     i = 0
-    pat = re.compile(r'\s*(case\s+(.+?)|default)\s*->\s*', re.S)
+    pat = re.compile(r'\s*(case\s+([^:\n]+?)|default)\s*->\s*')
     while True:
         m = pat.match(body, i)
         if not m:
@@ -91,7 +91,7 @@ def convert_one(s):
         b = s.index('{', k)
         e = match_brace(s, b)
         body = s[b + 1:e]
-        if not re.match(r'\s*(case\s+.+?|default)\s*->', body, re.S):
+        if not re.match(r'\s*(case\s+[^:\n]+?|default)\s*->', body):
             continue
         arms = split_cases(body)
         line_start = s.rfind('\n', 0, m.start()) + 1
@@ -112,6 +112,15 @@ def convert_one(s):
             if s[end] == ';':
                 end += 1
             return s[:start] + new + s[end:], True
+        if re.search(r'->\s*$', before):
+            # lambda whose body is a switch expression
+            out = ['{ switch ' + sel + ' {']
+            for labels, code, blk in arms:
+                out.append(f'{ind2}{label(labels)} ' + (code if blk else f'return {code};'))
+            if not has_default:
+                out.append(f'{ind2}default: throw new IllegalStateException();')
+            out.append(f'{indent}}} }}')
+            return s[:m.start()] + '\n'.join(out) + s[e + 1:], True
         am = re.search(r'(?:(?:final\s+)?([\w.<>\[\]]+)\s+)?(\w+)\s*=\s*$', before)
         if am:
             typ, var = am.group(1), am.group(2)
@@ -147,7 +156,11 @@ for path in sys.argv[1:]:
         s = f.read()
     n = 0
     while True:
-        s, changed = convert_one(s)
+        try:
+            s, changed = convert_one(s)
+        except ValueError as ex:
+            print('  ' + path.split('/')[-1] + ':', ex, file=sys.stderr)
+            break
         if not changed:
             break
         n += 1
