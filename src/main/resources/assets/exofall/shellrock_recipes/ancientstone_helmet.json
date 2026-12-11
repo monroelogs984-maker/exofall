@@ -1,0 +1,25 @@
+{
+  "pattern": [
+    "KPPPK",
+    "PSBSP",
+    "K   K"
+  ],
+  "key": {
+    "B": {
+      "item": "exofall:terror_leg"
+    },
+    "K": {
+      "item": "exofall:polished_chitinstone"
+    },
+    "P": {
+      "item": "exofall:tomb_stinger"
+    },
+    "S": {
+      "item": "exofall:antlion_mandible"
+    }
+  },
+  "result": {
+    "item": "exofall:ancientstone_helmet"
+  },
+  "group": "ancientstone"
+}

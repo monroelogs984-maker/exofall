@@ -1,0 +1,27 @@
+{
+  "pattern": [
+    "C C",
+    " C ",
+    "GLG",
+    "LML",
+    " G "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:iron_bars"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "L": {
+      "item": "exofall:lanternpod"
+    },
+    "M": {
+      "item": "exofall:glowmarl"
+    }
+  },
+  "result": {
+    "item": "exofall:lantern_moth_pendant"
+  },
+  "group": "meteor_gear"
+}

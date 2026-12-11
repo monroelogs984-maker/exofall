@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exofall:polished_chitinstone"
+    }
+  },
+  "result": {
+    "item": "exofall:polished_chitinstone_stairs",
+    "count": 4
+  }
+}

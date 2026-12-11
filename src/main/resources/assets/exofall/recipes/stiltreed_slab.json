@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exofall:stiltreed_planks"
+    }
+  },
+  "result": {
+    "item": "exofall:stiltreed_slab",
+    "count": 6
+  },
+  "group": "exofall:wooden_slab"
+}

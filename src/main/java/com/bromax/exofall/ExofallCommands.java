@@ -60,6 +60,61 @@ public class ExofallCommands extends CommandBase {
                     sender.sendMessage(new TextComponentString(m.style().getSerializedName() + " r=" + m.radius() + " at " + m.centre().getX() + " " + m.centre().getY() + " " + m.centre().getZ()));
                 }
                 break;
+            case "loottest": {
+                // dev: loads and rolls every Exofall loot table, and counts recipes and advancements
+                net.minecraft.world.WorldServer ws = (net.minecraft.world.WorldServer) sender.getEntityWorld();
+                net.minecraftforge.fml.common.ModContainer mod = net.minecraftforge.fml.common.Loader.instance().getIndexedModList().get(Exofall.MOD_ID);
+                java.util.List<String> bad = new java.util.ArrayList<>();
+                int[] n = {0};
+                net.minecraftforge.common.crafting.CraftingHelper.findFiles(mod, "assets/exofall/loot_tables", null, (root, file) -> {
+                    String name = root.relativize(file).toString();
+                    if (!name.endsWith(".json")) return true;
+                    net.minecraft.util.ResourceLocation id = new net.minecraft.util.ResourceLocation(Exofall.MOD_ID, name.substring(0, name.length() - 5));
+                    net.minecraft.world.storage.loot.LootTable t = ws.getLootTableManager().getLootTableFromLocation(id);
+                    int items = 0;
+                    if (t != net.minecraft.world.storage.loot.LootTable.EMPTY_LOOT_TABLE) {
+                        net.minecraft.world.storage.loot.LootContext ctx = new net.minecraft.world.storage.loot.LootContext.Builder(ws)
+                                .withPlayer((sender instanceof net.minecraft.entity.player.EntityPlayer ? (net.minecraft.entity.player.EntityPlayer) sender : null)).withLuck(100).build();
+                        for (int i = 0; i < 20; i++) items += t.generateLootForPools(ws.rand, ctx).size();
+                    }
+                    if (t == net.minecraft.world.storage.loot.LootTable.EMPTY_LOOT_TABLE) bad.add(id + " (failed to load)");
+                    n[0]++;
+                    Exofall.LOGGER.info("loottest {} -> {} items in 20 rolls", id, items);
+                    return true;
+                }, true, true);
+                int adv = 0;
+                for (net.minecraft.advancements.Advancement a : ws.getAdvancementManager().getAdvancements()) if (a.getId().getResourceDomain().equals(Exofall.MOD_ID)) adv++;
+                int recipes = 0;
+                for (net.minecraft.item.crafting.IRecipe r : net.minecraftforge.fml.common.registry.ForgeRegistries.RECIPES) if (r.getRegistryName().getResourceDomain().equals(Exofall.MOD_ID)) recipes++;
+                for (String b : com.bromax.exofall.crafting.ShellrockRecipe.selfTest(ws)) sender.sendMessage(new TextComponentString("shellrock FAIL " + b));
+                sender.sendMessage(new TextComponentString("loot tables " + n[0] + ", failed " + bad + "; advancements " + adv
+                        + "; recipes " + recipes + "; shellrock " + com.bromax.exofall.crafting.ShellrockRecipe.all().size()));
+                break;
+            }
+            case "table": {
+                // dev: places a Shellrock table under the player and opens it
+                EntityPlayerMP p = getCommandSenderAsPlayer(sender);
+                net.minecraft.util.math.BlockPos at = new net.minecraft.util.math.BlockPos(p).down();
+                p.world.setBlockState(at, com.bromax.exofall.registry.ModBlocks.SHELLROCK_CRAFTING_TABLE.get().getDefaultState());
+                p.openGui(Exofall.instance, 0, p.world, at.getX(), at.getY(), at.getZ());
+                break;
+            }
+            case "dump": {
+                // dev: registry names, for checking converted data files (tools/data_1122.py)
+                java.util.List<String> out = new java.util.ArrayList<>();
+                for (net.minecraft.item.Item i : net.minecraftforge.fml.common.registry.ForgeRegistries.ITEMS) out.add("item " + i.getRegistryName() + (i.getHasSubtypes() ? " subtypes" : ""));
+                for (net.minecraft.block.Block b : net.minecraftforge.fml.common.registry.ForgeRegistries.BLOCKS) out.add("block " + b.getRegistryName());
+                for (net.minecraft.enchantment.Enchantment e : net.minecraftforge.fml.common.registry.ForgeRegistries.ENCHANTMENTS) out.add("enchant " + e.getRegistryName());
+                for (net.minecraft.potion.Potion e : net.minecraftforge.fml.common.registry.ForgeRegistries.POTIONS) out.add("potion " + e.getRegistryName());
+                for (net.minecraftforge.fml.common.registry.EntityEntry e : net.minecraftforge.fml.common.registry.ForgeRegistries.ENTITIES) out.add("entity " + e.getRegistryName());
+                try {
+                    java.nio.file.Files.write(java.nio.file.Paths.get("exofall_registry.txt"), out);
+                } catch (java.io.IOException e) {
+                    throw new net.minecraft.command.CommandException(e.toString());
+                }
+                sender.sendMessage(new TextComponentString("dumped " + out.size() + " names"));
+                break;
+            }
             default:
                 throw new WrongUsageException(getUsage(sender));
         }

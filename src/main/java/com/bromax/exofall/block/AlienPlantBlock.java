@@ -33,4 +33,22 @@ public class AlienPlantBlock extends BlockBush {
     public boolean isReplaceable(IBlockAccess world, BlockPos pos) {
         return false;
     }
+
+    /** Nectar Bells and Rattlegrass also drop their tree's sapling (8%), unless cut with shears or Silk Touch. */
+    @Override
+    public void getDrops(net.minecraft.util.NonNullList<net.minecraft.item.ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
+        super.getDrops(drops, world, pos, state, fortune);
+        String sapling = "nectar_bell".equals(getRegistryName().getResourcePath()) ? "combwood_sapling"
+                : "rattlegrass".equals(getRegistryName().getResourcePath()) ? "ribwood_sapling" : null;
+        if (sapling == null) return;
+        net.minecraft.entity.player.EntityPlayer p = harvesters.get();
+        if (p != null) {
+            net.minecraft.item.ItemStack tool = p.getHeldItemMainhand();
+            if (tool.getItem() instanceof net.minecraft.item.ItemShears
+                    || net.minecraft.enchantment.EnchantmentHelper.getEnchantmentLevel(net.minecraft.init.Enchantments.SILK_TOUCH, tool) > 0) return;
+        }
+        java.util.Random r = world instanceof net.minecraft.world.World ? ((net.minecraft.world.World) world).rand : RANDOM;
+        net.minecraft.block.Block b = net.minecraft.block.Block.getBlockFromName("exofall:" + sapling);
+        if (b != null && r.nextFloat() < 0.08f) drops.add(new net.minecraft.item.ItemStack(b));
+    }
 }

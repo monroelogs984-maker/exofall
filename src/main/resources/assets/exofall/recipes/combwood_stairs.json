@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exofall:combwood_planks"
+    }
+  },
+  "result": {
+    "item": "exofall:combwood_stairs",
+    "count": 4
+  },
+  "group": "exofall:wooden_stairs"
+}

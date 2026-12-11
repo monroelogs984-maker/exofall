@@ -1,0 +1,26 @@
+{
+  "pattern": [
+    "PKBKP",
+    "PS SP",
+    "K   K",
+    "K   K"
+  ],
+  "key": {
+    "B": {
+      "item": "exofall:mantis_eye"
+    },
+    "K": {
+      "item": "exofall:shellrock"
+    },
+    "P": {
+      "item": "exofall:pouncer_shell"
+    },
+    "S": {
+      "item": "exofall:assassin_hook"
+    }
+  },
+  "result": {
+    "item": "exofall:reinforced_carapace_leggings"
+  },
+  "group": "reinforced_carapace"
+}

@@ -1,0 +1,21 @@
+{
+  "pattern": [
+    "K   K",
+    "PS SP"
+  ],
+  "key": {
+    "K": {
+      "item": "exofall:shellrock"
+    },
+    "P": {
+      "item": "exofall:pouncer_shell"
+    },
+    "S": {
+      "item": "exofall:assassin_hook"
+    }
+  },
+  "result": {
+    "item": "exofall:reinforced_carapace_boots"
+  },
+  "group": "reinforced_carapace"
+}

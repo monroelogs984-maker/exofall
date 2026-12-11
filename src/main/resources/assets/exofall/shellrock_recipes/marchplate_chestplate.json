@@ -1,0 +1,27 @@
+{
+  "pattern": [
+    "K   K",
+    "PKBKP",
+    "SPKPS",
+    "KPSPK",
+    " KPK "
+  ],
+  "key": {
+    "B": {
+      "item": "exofall:marshal_crest"
+    },
+    "K": {
+      "item": "exofall:capwood_planks"
+    },
+    "P": {
+      "item": "exofall:trapjaw_spring"
+    },
+    "S": {
+      "item": "exofall:resin_sac"
+    }
+  },
+  "result": {
+    "item": "exofall:marchplate_chestplate"
+  },
+  "group": "marchplate"
+}

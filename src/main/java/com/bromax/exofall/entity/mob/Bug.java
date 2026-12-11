@@ -145,6 +145,13 @@ public abstract class Bug extends EntityCreature implements GeoEntity, Pet, Pets
         }
     }
 
+    /** Drops: assets/exofall/loot_tables/entities/&lt;id&gt;.json (a missing table drops nothing). */
+    @Override
+    @Nullable
+    protected net.minecraft.util.ResourceLocation getLootTable() {
+        return new net.minecraft.util.ResourceLocation(com.bromax.exofall.Exofall.MOD_ID, "entities/" + info.id);
+    }
+
     // ------------------------------------------------------------------ amphibious movement (1.20 AmphibiousPathNavigation)
 
     @Nullable private net.minecraft.pathfinding.PathNavigate landNav, waterNav;

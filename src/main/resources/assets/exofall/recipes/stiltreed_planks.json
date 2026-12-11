@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    [
+      {
+        "item": "exofall:stiltreed_log"
+      },
+      {
+        "item": "exofall:stiltreed_wood"
+      },
+      {
+        "item": "exofall:stripped_stiltreed_log"
+      },
+      {
+        "item": "exofall:stripped_stiltreed_wood"
+      }
+    ]
+  ],
+  "result": {
+    "item": "exofall:stiltreed_planks",
+    "count": 4
+  },
+  "group": "exofall:planks"
+}

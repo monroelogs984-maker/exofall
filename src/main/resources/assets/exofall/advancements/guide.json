@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.exofall.guide"
+    },
+    "description": {
+      "translate": "advancement.exofall.guide.desc"
+    },
+    "frame": "task",
+    "hidden": false
+  },
+  "parent": "exofall:root",
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{\"patchouli:book\":\"exofall:guide\"}"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get"
+    ]
+  ]
+}

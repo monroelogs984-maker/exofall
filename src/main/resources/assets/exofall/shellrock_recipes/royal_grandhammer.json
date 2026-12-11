@@ -1,0 +1,30 @@
+{
+  "pattern": [
+    "GWRWG",
+    "GGPGG",
+    "  L  ",
+    "  L  ",
+    "  L  "
+  ],
+  "key": {
+    "G": {
+      "item": "exofall:honeyguard_plate"
+    },
+    "L": {
+      "item": "exofall:combwood_log"
+    },
+    "P": {
+      "item": "exofall:propolis_gland"
+    },
+    "R": {
+      "item": "exofall:royal_honey_drop"
+    },
+    "W": {
+      "item": "exofall:crystallized_wing"
+    }
+  },
+  "result": {
+    "item": "exofall:royal_grandhammer"
+  },
+  "group": "meteor_gear"
+}

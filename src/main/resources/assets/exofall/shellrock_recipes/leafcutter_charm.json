@@ -1,0 +1,25 @@
+{
+  "pattern": [
+    " LHL ",
+    "LGEGL",
+    " LHL "
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:emerald"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "H": {
+      "item": "exofall:assassin_hook"
+    },
+    "L": {
+      "item": "exofall:veilpine_leaves"
+    }
+  },
+  "result": {
+    "item": "exofall:leafcutter_charm"
+  },
+  "group": "meteor_gear"
+}

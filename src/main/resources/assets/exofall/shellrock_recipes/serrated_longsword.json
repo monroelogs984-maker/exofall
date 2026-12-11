@@ -1,0 +1,30 @@
+{
+  "pattern": [
+    "   HH",
+    "  HCH",
+    " SEH ",
+    " LS  ",
+    "L    "
+  ],
+  "key": {
+    "C": {
+      "item": "exofall:mantis_greatclaw"
+    },
+    "E": {
+      "item": "exofall:mantis_eye"
+    },
+    "H": {
+      "item": "exofall:assassin_hook"
+    },
+    "L": {
+      "item": "exofall:veilpine_log"
+    },
+    "S": {
+      "item": "exofall:pouncer_shell"
+    }
+  },
+  "result": {
+    "item": "exofall:serrated_longsword"
+  },
+  "group": "meteor_gear"
+}

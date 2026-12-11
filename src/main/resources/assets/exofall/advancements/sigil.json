@@ -1,0 +1,77 @@
+{
+  "display": {
+    "icon": {
+      "item": "exofall:swamp_sigil"
+    },
+    "title": {
+      "translate": "advancement.exofall.sigil"
+    },
+    "description": {
+      "translate": "advancement.exofall.sigil.desc"
+    },
+    "frame": "task",
+    "hidden": false
+  },
+  "parent": "exofall:drop",
+  "criteria": {
+    "get_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:swamp_sigil"
+          }
+        ]
+      }
+    },
+    "get_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:hive_sigil"
+          }
+        ]
+      }
+    },
+    "get_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:desert_sigil"
+          }
+        ]
+      }
+    },
+    "get_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:rainforest_sigil"
+          }
+        ]
+      }
+    },
+    "get_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:colony_sigil"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_0",
+      "get_1",
+      "get_2",
+      "get_3",
+      "get_4"
+    ]
+  ]
+}

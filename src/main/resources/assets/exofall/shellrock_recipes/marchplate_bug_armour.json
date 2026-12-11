@@ -1,0 +1,23 @@
+{
+  "pattern": [
+    "K   K",
+    "PSPSP",
+    "PPKPP",
+    " P P "
+  ],
+  "key": {
+    "K": {
+      "item": "exofall:capwood_planks"
+    },
+    "P": {
+      "item": "exofall:trapjaw_spring"
+    },
+    "S": {
+      "item": "exofall:resin_sac"
+    }
+  },
+  "result": {
+    "item": "exofall:marchplate_bug_armour"
+  },
+  "group": "bug_armour"
+}

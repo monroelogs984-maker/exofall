@@ -1,0 +1,22 @@
+{
+  "pattern": [
+    " AGA ",
+    "GMMMG",
+    " AGA "
+  ],
+  "key": {
+    "A": {
+      "item": "exofall:antlion_mandible"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "M": {
+      "item": "minecraft:magma_cream"
+    }
+  },
+  "result": {
+    "item": "exofall:ember_beetle_brooch"
+  },
+  "group": "meteor_gear"
+}

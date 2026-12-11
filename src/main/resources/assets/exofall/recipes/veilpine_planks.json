@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    [
+      {
+        "item": "exofall:veilpine_log"
+      },
+      {
+        "item": "exofall:veilpine_wood"
+      },
+      {
+        "item": "exofall:stripped_veilpine_log"
+      },
+      {
+        "item": "exofall:stripped_veilpine_wood"
+      }
+    ]
+  ],
+  "result": {
+    "item": "exofall:veilpine_planks",
+    "count": 4
+  },
+  "group": "exofall:planks"
+}

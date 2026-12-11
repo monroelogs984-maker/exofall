@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "item": "exofall:venomjaw"
+    },
+    "title": {
+      "translate": "advancement.exofall.kill_dozen_legged_wrath"
+    },
+    "description": {
+      "translate": "advancement.exofall.kill_dozen_legged_wrath.desc"
+    },
+    "frame": "goal",
+    "hidden": false
+  },
+  "parent": "exofall:sigil",
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "exofall:dozen_legged_wrath"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "kill"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

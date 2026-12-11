@@ -1,0 +1,99 @@
+{
+  "display": {
+    "icon": {
+      "item": "exofall:divebell_locket"
+    },
+    "title": {
+      "translate": "advancement.exofall.bauble"
+    },
+    "description": {
+      "translate": "advancement.exofall.bauble.desc"
+    },
+    "frame": "task",
+    "hidden": false
+  },
+  "parent": "exofall:table",
+  "criteria": {
+    "get_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:divebell_locket"
+          }
+        ]
+      }
+    },
+    "get_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:ember_beetle_brooch"
+          }
+        ]
+      }
+    },
+    "get_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:leafcutter_charm"
+          }
+        ]
+      }
+    },
+    "get_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:stinger_fang_ring"
+          }
+        ]
+      }
+    },
+    "get_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:nursemaids_wax_charm"
+          }
+        ]
+      }
+    },
+    "get_5": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:lantern_moth_pendant"
+          }
+        ]
+      }
+    },
+    "get_6": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:mute_gland"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_0",
+      "get_1",
+      "get_2",
+      "get_3",
+      "get_4",
+      "get_5",
+      "get_6"
+    ]
+  ]
+}

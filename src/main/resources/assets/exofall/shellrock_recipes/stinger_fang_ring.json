@@ -1,0 +1,23 @@
+{
+  "pattern": [
+    " GGG ",
+    "G   G",
+    "G R G",
+    " GPG "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "P": {
+      "item": "exofall:honeyguard_plate"
+    },
+    "R": {
+      "item": "exofall:propolis_gland"
+    }
+  },
+  "result": {
+    "item": "exofall:stinger_fang_ring"
+  },
+  "group": "meteor_gear"
+}

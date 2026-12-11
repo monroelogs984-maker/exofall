@@ -1,0 +1,27 @@
+{
+  "pattern": [
+    "M   M",
+    " TVT ",
+    "  L  ",
+    " TLT ",
+    "M   M"
+  ],
+  "key": {
+    "L": {
+      "item": "exofall:ribwood_log"
+    },
+    "M": {
+      "item": "exofall:antlion_mandible"
+    },
+    "T": {
+      "item": "exofall:terror_leg"
+    },
+    "V": {
+      "item": "exofall:venomjaw"
+    }
+  },
+  "result": {
+    "item": "exofall:quadblade_of_the_sands"
+  },
+  "group": "meteor_gear"
+}

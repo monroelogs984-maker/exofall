@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "exofall:stiltreed_planks"
+    }
+  ],
+  "result": {
+    "item": "exofall:stiltreed_button"
+  },
+  "group": "exofall:wooden_button"
+}

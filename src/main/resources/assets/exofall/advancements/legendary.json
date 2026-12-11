@@ -1,0 +1,77 @@
+{
+  "display": {
+    "icon": {
+      "item": "exofall:serrated_longsword"
+    },
+    "title": {
+      "translate": "advancement.exofall.legendary"
+    },
+    "description": {
+      "translate": "advancement.exofall.legendary.desc"
+    },
+    "frame": "goal",
+    "hidden": false
+  },
+  "parent": "exofall:table",
+  "criteria": {
+    "get_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:glasswing_scythe"
+          }
+        ]
+      }
+    },
+    "get_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:royal_grandhammer"
+          }
+        ]
+      }
+    },
+    "get_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:quadblade_of_the_sands"
+          }
+        ]
+      }
+    },
+    "get_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:serrated_longsword"
+          }
+        ]
+      }
+    },
+    "get_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:trapjaw_pincer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_0",
+      "get_1",
+      "get_2",
+      "get_3",
+      "get_4"
+    ]
+  ]
+}

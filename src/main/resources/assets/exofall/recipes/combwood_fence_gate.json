@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#W#",
+    "#W#"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "W": {
+      "item": "exofall:combwood_planks"
+    }
+  },
+  "result": {
+    "item": "exofall:combwood_fence_gate"
+  },
+  "group": "exofall:wooden_fence_gate"
+}

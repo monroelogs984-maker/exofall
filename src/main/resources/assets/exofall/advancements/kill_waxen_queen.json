@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "item": "exofall:royal_honey_drop"
+    },
+    "title": {
+      "translate": "advancement.exofall.kill_waxen_queen"
+    },
+    "description": {
+      "translate": "advancement.exofall.kill_waxen_queen.desc"
+    },
+    "frame": "goal",
+    "hidden": false
+  },
+  "parent": "exofall:sigil",
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "exofall:waxen_queen"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "kill"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

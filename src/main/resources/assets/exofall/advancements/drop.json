@@ -1,0 +1,132 @@
+{
+  "display": {
+    "icon": {
+      "item": "exofall:bogsilk_spool"
+    },
+    "title": {
+      "translate": "advancement.exofall.drop"
+    },
+    "description": {
+      "translate": "advancement.exofall.drop.desc"
+    },
+    "frame": "task",
+    "hidden": false
+  },
+  "parent": "exofall:crustbreaker",
+  "criteria": {
+    "get_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:bogsilk_spool"
+          }
+        ]
+      }
+    },
+    "get_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:leech_fang"
+          }
+        ]
+      }
+    },
+    "get_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:honeyguard_plate"
+          }
+        ]
+      }
+    },
+    "get_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:propolis_gland"
+          }
+        ]
+      }
+    },
+    "get_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:antlion_mandible"
+          }
+        ]
+      }
+    },
+    "get_5": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:tomb_stinger"
+          }
+        ]
+      }
+    },
+    "get_6": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:assassin_hook"
+          }
+        ]
+      }
+    },
+    "get_7": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:pouncer_shell"
+          }
+        ]
+      }
+    },
+    "get_8": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:trapjaw_spring"
+          }
+        ]
+      }
+    },
+    "get_9": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:resin_sac"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_0",
+      "get_1",
+      "get_2",
+      "get_3",
+      "get_4",
+      "get_5",
+      "get_6",
+      "get_7",
+      "get_8",
+      "get_9"
+    ]
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "pattern": [
+    " HHH ",
+    "HRDRH",
+    " HHH "
+  ],
+  "key": {
+    "D": {
+      "item": "exofall:royal_honey_drop"
+    },
+    "H": {
+      "item": "exofall:warded_honeycomb_block"
+    },
+    "R": {
+      "item": "exofall:propolis_gland"
+    }
+  },
+  "result": {
+    "item": "exofall:nursemaids_wax_charm"
+  },
+  "group": "meteor_gear"
+}

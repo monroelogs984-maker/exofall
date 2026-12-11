@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "exofall:stripped_combwood_log"
+    }
+  },
+  "result": {
+    "item": "exofall:stripped_combwood_wood",
+    "count": 3
+  },
+  "group": "exofall:bark"
+}

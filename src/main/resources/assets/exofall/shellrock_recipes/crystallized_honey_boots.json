@@ -1,0 +1,21 @@
+{
+  "pattern": [
+    "K   K",
+    "PS SP"
+  ],
+  "key": {
+    "K": {
+      "item": "exofall:royal_amber"
+    },
+    "P": {
+      "item": "exofall:propolis_gland"
+    },
+    "S": {
+      "item": "exofall:honeyguard_plate"
+    }
+  },
+  "result": {
+    "item": "exofall:crystallized_honey_boots"
+  },
+  "group": "crystallized_honey"
+}

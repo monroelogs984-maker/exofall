@@ -1,0 +1,24 @@
+{
+  "pattern": [
+    " C C ",
+    "C   C",
+    " GBG ",
+    " BBB ",
+    "  G  "
+  ],
+  "key": {
+    "B": {
+      "item": "exofall:bubble_sac"
+    },
+    "C": {
+      "item": "exofall:bogsilk_spool"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "item": "exofall:divebell_locket"
+  },
+  "group": "meteor_gear"
+}

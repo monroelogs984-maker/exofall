@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "exofall:stiltreed_planks"
+    }
+  },
+  "result": {
+    "item": "exofall:stiltreed_pressure_plate"
+  },
+  "group": "exofall:wooden_pressure_plate"
+}

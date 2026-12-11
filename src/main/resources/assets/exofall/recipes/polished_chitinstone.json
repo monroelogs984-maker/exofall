@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "exofall:chitinstone"
+    }
+  },
+  "result": {
+    "item": "exofall:polished_chitinstone",
+    "count": 4
+  }
+}

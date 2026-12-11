@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "exofall:rainforest_sigil_fragment"
+    },
+    {
+      "item": "exofall:rainforest_sigil_fragment"
+    },
+    {
+      "item": "exofall:rainforest_sigil_fragment"
+    },
+    {
+      "item": "exofall:rainforest_sigil_fragment"
+    }
+  ],
+  "result": {
+    "item": "exofall:rainforest_sigil"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exofall:veilpine_planks"
+    }
+  },
+  "result": {
+    "item": "exofall:veilpine_trapdoor",
+    "count": 2
+  },
+  "group": "exofall:wooden_trapdoor"
+}

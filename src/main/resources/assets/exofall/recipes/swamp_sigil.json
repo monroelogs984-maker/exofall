@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "exofall:swamp_sigil_fragment"
+    },
+    {
+      "item": "exofall:swamp_sigil_fragment"
+    },
+    {
+      "item": "exofall:swamp_sigil_fragment"
+    },
+    {
+      "item": "exofall:swamp_sigil_fragment"
+    }
+  ],
+  "result": {
+    "item": "exofall:swamp_sigil"
+  }
+}

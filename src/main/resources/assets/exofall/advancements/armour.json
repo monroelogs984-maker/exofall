@@ -1,0 +1,242 @@
+{
+  "display": {
+    "icon": {
+      "item": "exofall:mireweave_chestplate"
+    },
+    "title": {
+      "translate": "advancement.exofall.armour"
+    },
+    "description": {
+      "translate": "advancement.exofall.armour.desc"
+    },
+    "frame": "task",
+    "hidden": false
+  },
+  "parent": "exofall:table",
+  "criteria": {
+    "get_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:mireweave_helmet"
+          }
+        ]
+      }
+    },
+    "get_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:mireweave_chestplate"
+          }
+        ]
+      }
+    },
+    "get_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:mireweave_leggings"
+          }
+        ]
+      }
+    },
+    "get_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:mireweave_boots"
+          }
+        ]
+      }
+    },
+    "get_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:crystallized_honey_helmet"
+          }
+        ]
+      }
+    },
+    "get_5": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:crystallized_honey_chestplate"
+          }
+        ]
+      }
+    },
+    "get_6": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:crystallized_honey_leggings"
+          }
+        ]
+      }
+    },
+    "get_7": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:crystallized_honey_boots"
+          }
+        ]
+      }
+    },
+    "get_8": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:reinforced_carapace_helmet"
+          }
+        ]
+      }
+    },
+    "get_9": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:reinforced_carapace_chestplate"
+          }
+        ]
+      }
+    },
+    "get_10": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:reinforced_carapace_leggings"
+          }
+        ]
+      }
+    },
+    "get_11": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:reinforced_carapace_boots"
+          }
+        ]
+      }
+    },
+    "get_12": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:ancientstone_helmet"
+          }
+        ]
+      }
+    },
+    "get_13": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:ancientstone_chestplate"
+          }
+        ]
+      }
+    },
+    "get_14": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:ancientstone_leggings"
+          }
+        ]
+      }
+    },
+    "get_15": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:ancientstone_boots"
+          }
+        ]
+      }
+    },
+    "get_16": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:marchplate_helmet"
+          }
+        ]
+      }
+    },
+    "get_17": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:marchplate_chestplate"
+          }
+        ]
+      }
+    },
+    "get_18": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:marchplate_leggings"
+          }
+        ]
+      }
+    },
+    "get_19": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "exofall:marchplate_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_0",
+      "get_1",
+      "get_2",
+      "get_3",
+      "get_4",
+      "get_5",
+      "get_6",
+      "get_7",
+      "get_8",
+      "get_9",
+      "get_10",
+      "get_11",
+      "get_12",
+      "get_13",
+      "get_14",
+      "get_15",
+      "get_16",
+      "get_17",
+      "get_18",
+      "get_19"
+    ]
+  ]
+}

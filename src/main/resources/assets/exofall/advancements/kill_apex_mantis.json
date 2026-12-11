@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "item": "exofall:mantis_eye"
+    },
+    "title": {
+      "translate": "advancement.exofall.kill_apex_mantis"
+    },
+    "description": {
+      "translate": "advancement.exofall.kill_apex_mantis.desc"
+    },
+    "frame": "goal",
+    "hidden": false
+  },
+  "parent": "exofall:sigil",
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "exofall:apex_mantis"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "kill"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

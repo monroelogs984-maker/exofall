@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "item": "exofall:shellrock"
+    },
+    "title": {
+      "translate": "advancement.exofall.root"
+    },
+    "description": {
+      "translate": "advancement.exofall.root.desc"
+    },
+    "frame": "task",
+    "background": "exofall:textures/block/chitinstone_bricks.png",
+    "hidden": false
+  },
+  "criteria": {
+    "swamp": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "biome": "exofall:swamp_meteor"
+      }
+    },
+    "hive": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "biome": "exofall:hive_meteor"
+      }
+    },
+    "desert": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "biome": "exofall:desert_meteor"
+      }
+    },
+    "rainforest": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "biome": "exofall:rainforest_meteor"
+      }
+    },
+    "colony": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "biome": "exofall:colony_meteor"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "swamp",
+      "hive",
+      "desert",
+      "rainforest",
+      "colony"
+    ]
+  ]
+}

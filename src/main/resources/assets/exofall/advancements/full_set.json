@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "item": "exofall:ancientstone_chestplate"
+    },
+    "title": {
+      "translate": "advancement.exofall.full_set"
+    },
+    "description": {
+      "translate": "advancement.exofall.full_set.desc"
+    },
+    "frame": "goal",
+    "hidden": false
+  },
+  "parent": "exofall:armour",
+  "criteria": {
+    "mireweave": {
+      "trigger": "minecraft:impossible"
+    },
+    "crystallized_honey": {
+      "trigger": "minecraft:impossible"
+    },
+    "reinforced_carapace": {
+      "trigger": "minecraft:impossible"
+    },
+    "ancientstone": {
+      "trigger": "minecraft:impossible"
+    },
+    "marchplate": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "mireweave",
+      "crystallized_honey",
+      "reinforced_carapace",
+      "ancientstone",
+      "marchplate"
+    ]
+  ]
+}

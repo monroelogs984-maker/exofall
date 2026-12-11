@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "exofall:stiltreed_planks"
+    }
+  },
+  "result": {
+    "item": "exofall:stiltreed_door",
+    "count": 3
+  },
+  "group": "exofall:wooden_door"
+}

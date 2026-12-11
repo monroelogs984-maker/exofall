@@ -30,6 +30,7 @@ public class ClientProxy extends CommonProxy {
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
         MinecraftForge.EVENT_BUS.register(this);
+        com.bromax.exofall.client.render.MobRenderers.register();
         com.bromax.exofall.client.dev.DevHarness.initIfRequested();
     }
 

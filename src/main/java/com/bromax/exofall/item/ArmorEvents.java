@@ -81,6 +81,12 @@ public final class ArmorEvents {
         EntityPlayer p = event.player;
         if (p.world.isRemote || p.ticksExisted % 10 != 0) return;
         honey(p);
+        // "full_set" advancement: 1.12 advancement triggers can't see worn armour, so it is awarded here
+        if (p.ticksExisted % 40 == 0) {
+            for (ArmorSet s : ArmorSet.values()) {
+                if (ExofallArmorItem.worn(p, s) == 4) com.bromax.exofall.entity.mob.pet.Pets.award(p, "full_set", s.id);
+            }
+        }
     }
 
     /** Applies or removes the Crystallized Honey full-set bonus. */

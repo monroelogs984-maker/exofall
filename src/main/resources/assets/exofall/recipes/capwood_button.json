@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "exofall:capwood_planks"
+    }
+  ],
+  "result": {
+    "item": "exofall:capwood_button"
+  },
+  "group": "exofall:wooden_button"
+}

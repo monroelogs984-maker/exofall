@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "exofall:sapcane_candy"
+    },
+    "title": {
+      "translate": "advancement.exofall.tame"
+    },
+    "description": {
+      "translate": "advancement.exofall.tame.desc"
+    },
+    "frame": "task",
+    "hidden": false
+  },
+  "parent": "exofall:root",
+  "criteria": {
+    "tamed": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "tamed"
+    ]
+  ]
+}

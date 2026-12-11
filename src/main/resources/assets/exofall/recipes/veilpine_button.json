@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "exofall:veilpine_planks"
+    }
+  ],
+  "result": {
+    "item": "exofall:veilpine_button"
+  },
+  "group": "exofall:wooden_button"
+}

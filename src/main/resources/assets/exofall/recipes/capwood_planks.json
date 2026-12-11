@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    [
+      {
+        "item": "exofall:capwood_log"
+      },
+      {
+        "item": "exofall:capwood_wood"
+      },
+      {
+        "item": "exofall:stripped_capwood_log"
+      },
+      {
+        "item": "exofall:stripped_capwood_wood"
+      }
+    ]
+  ],
+  "result": {
+    "item": "exofall:capwood_planks",
+    "count": 4
+  },
+  "group": "exofall:planks"
+}

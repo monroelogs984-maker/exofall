@@ -1,0 +1,27 @@
+{
+  "pattern": [
+    "SSS",
+    " G ",
+    "RRR",
+    "RTR",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "exofall:resin_sac"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "T": {
+      "item": "exofall:trapjaw_spring"
+    }
+  },
+  "result": {
+    "item": "exofall:mute_gland"
+  },
+  "group": "meteor_gear"
+}

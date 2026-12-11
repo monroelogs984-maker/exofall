@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exofall:ribwood_planks"
+    }
+  },
+  "result": {
+    "item": "exofall:ribwood_trapdoor",
+    "count": 2
+  },
+  "group": "exofall:wooden_trapdoor"
+}

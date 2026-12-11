@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "exofall:nectar_drop"
+    },
+    "title": {
+      "translate": "advancement.exofall.breed"
+    },
+    "description": {
+      "translate": "advancement.exofall.breed.desc"
+    },
+    "frame": "task",
+    "hidden": false
+  },
+  "parent": "exofall:tame",
+  "criteria": {
+    "bred": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "bred"
+    ]
+  ]
+}
