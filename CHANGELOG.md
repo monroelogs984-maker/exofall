@@ -1,3 +1,14 @@
+# BROMAX's Exofall 1.2.0 (Minecraft 1.12.2, Forge)
+
+First 1.12.2 Forge release: the content of 1.2.0 (all five meteors, bosses, Warrens, gear, pets, Field Guide).
+Needs GeckoLib 3.0.31+ and Baubles for 1.12.2; JEI and Patchouli 1.0 are optional.
+
+Differences from the 1.20.1/1.21.1 versions:
+- Not in 1.12.2: boats and chest boats, stonecutter recipes (every shape still has a crafting recipe), fire-proof meteor gear, the Royal Grandhammer's no-sweep rule.
+- Mobs use the vanilla spawn egg in their own colours instead of separate egg items.
+- Things 1.12.2 doesn't have are swapped for the closest it does: diamond instead of netherite in the Crustbreaker recipe, eye of ender instead of echo shard, iron bars instead of chain, Warded Honeycomb and Moss Blocks instead of honeycomb and moss.
+- The legendary weapons are 3D in hand and flat icons in inventories, the same as on 1.21.1.
+
 # BROMAX's Exofall 1.2.0 (Minecraft 1.20.1, Forge)
 
 First 1.20.1 Forge release: the full content of 1.2.0 for 1.21.1 NeoForge (all five meteors, bosses, Warrens, gear, pets, Field Guide).

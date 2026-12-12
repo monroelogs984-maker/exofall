@@ -111,6 +111,41 @@ public final class DevHarness {
             case "shot":
                 pendingShot = arg;
                 break;
+            case "view":
+                // view:0 first person, 1 behind, 2 in front
+                mc.gameSettings.thirdPersonView = Integer.parseInt(arg);
+                wait = 3;
+                break;
+            case "close":
+                mc.displayGuiScreen(null);
+                wait = 3;
+                break;
+            case "creative": {
+                // creative:<tab label>@<scroll 0..1>: the creative inventory on a tab, to look at item icons
+                String[] tp = arg.split("@");
+                net.minecraft.client.gui.inventory.GuiContainerCreative gui = new net.minecraft.client.gui.inventory.GuiContainerCreative(player);
+                mc.displayGuiScreen(gui);
+                for (net.minecraft.creativetab.CreativeTabs tab : net.minecraft.creativetab.CreativeTabs.CREATIVE_TAB_ARRAY) {
+                    if (tab != null && tab.getTabLabel().equals(tp[0])) {
+                        try {
+                            java.lang.reflect.Method m = net.minecraftforge.fml.relauncher.ReflectionHelper.findMethod(
+                                    net.minecraft.client.gui.inventory.GuiContainerCreative.class, "setCurrentCreativeTab", "func_147050_b",
+                                    net.minecraft.creativetab.CreativeTabs.class);
+                            m.invoke(gui, tab);
+                        } catch (ReflectiveOperationException e) {
+                            com.bromax.exofall.Exofall.LOGGER.error("dev: creative tab", e);
+                        }
+                    }
+                }
+                if (tp.length > 1) {
+                    float scroll = Float.parseFloat(tp[1]);
+                    net.minecraftforge.fml.common.ObfuscationReflectionHelper.setPrivateValue(
+                            net.minecraft.client.gui.inventory.GuiContainerCreative.class, gui, scroll, "field_147067_x");
+                    ((net.minecraft.client.gui.inventory.GuiContainerCreative.ContainerCreative) gui.inventorySlots).scrollTo(scroll);
+                }
+                wait = 5;
+                break;
+            }
             default:
                 System.out.println("[exofall dev] unknown step " + step);
         }

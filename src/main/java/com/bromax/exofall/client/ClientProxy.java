@@ -30,6 +30,7 @@ public class ClientProxy extends CommonProxy {
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
         MinecraftForge.EVENT_BUS.register(this);
+        MinecraftForge.EVENT_BUS.register(new com.bromax.exofall.client.render.ExoItemModels());
         com.bromax.exofall.client.render.MobRenderers.register();
         MinecraftForge.EVENT_BUS.register(BossCinematic.class);
         com.bromax.exofall.client.dev.DevHarness.initIfRequested();
@@ -57,5 +58,6 @@ public class ClientProxy extends CommonProxy {
             Item item = h.get();
             ModelLoader.setCustomModelResourceLocation(item, 0, new ModelResourceLocation(item.getRegistryName(), "inventory"));
         }
+        com.bromax.exofall.client.render.ExoItemModels.registerVariants();
     }
 }
