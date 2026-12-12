@@ -42,8 +42,10 @@ public class MeteorGen implements IWorldGenerator {
             try {
                 long t0 = System.nanoTime();
                 m.carve(world, x0, z0, random);
-                carveNanos += System.nanoTime() - t0;
+                long dt = System.nanoTime() - t0;
+                carveNanos += dt;
                 carves++;
+                if (dt > 50_000_000L) Exofall.LOGGER.warn("Slow meteor carve: {} ms, region {} {}, meteor {} r={}", dt / 1_000_000, x0, z0, m.centre(), m.radius());
             } catch (RuntimeException e) {
                 Exofall.LOGGER.error("Meteor at {} failed in region {} {}", m.centre(), x0, z0, e);
             }
@@ -113,7 +115,12 @@ public class MeteorGen implements IWorldGenerator {
     public static MeteorPiece meteorInCell(World world, int cellX, int cellZ) {
         MeteorStore store = MeteorStore.get(world);
         long key = MeteorStore.key(cellX, cellZ);
-        if (!store.isDecided(key)) store.put(key, decide(world, cellX, cellZ));
+        if (!store.isDecided(key)) {
+            long t0 = System.nanoTime();
+            store.put(key, decide(world, cellX, cellZ));
+            long dt = System.nanoTime() - t0;
+            if (dt > 50_000_000L) Exofall.LOGGER.warn("Slow meteor decide: {} ms, cell {} {}", dt / 1_000_000, cellX, cellZ);
+        }
         return store.get(key);
     }
 

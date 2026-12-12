@@ -60,6 +60,7 @@ public final class Exofall {
         net.minecraftforge.fml.common.registry.GameRegistry.registerWorldGenerator(meteors, 100);
         com.bromax.exofall.entity.mob.MobSetup.spawns();
         com.bromax.exofall.crafting.ShellrockRecipe.load();
+        com.bromax.exofall.dev.TickWatchdog.startIfRequested();
         MinecraftForge.TERRAIN_GEN_BUS.register(meteors);
         proxy.init(event);
     }
