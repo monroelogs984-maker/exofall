@@ -66,6 +66,8 @@ public class MeteorPiece extends StructurePiece {
     private final long seed;
     private final ResourceKey<Biome> interiorBiome;
     private final MeteorStyle style;
+    /** Buried meteors (no crater, impact tunnel instead) carry the highest y the tunnel may reach; -1 = surface meteor. */
+    private final int ceiling;
 
     private volatile ImprovedNoise shellNoise, noiseA, noiseB;
     /** Per-meteor cache for styles (e.g. tree layouts). Chunks generate on several threads. */
@@ -74,12 +76,17 @@ public class MeteorPiece extends StructurePiece {
     public volatile Object dungeon;
 
     public MeteorPiece(BlockPos centre, int radius, long seed, ResourceKey<Biome> interiorBiome, MeteorStyle style) {
-        super(ModWorldgen.METEOR_PIECE.get(), 0, box(centre, radius));
+        this(centre, radius, seed, interiorBiome, style, -1);
+    }
+
+    public MeteorPiece(BlockPos centre, int radius, long seed, ResourceKey<Biome> interiorBiome, MeteorStyle style, int ceiling) {
+        super(ModWorldgen.METEOR_PIECE.get(), 0, ceiling >= 0 ? buriedBox(centre, radius, ceiling) : box(centre, radius));
         this.centre = centre;
         this.radius = radius;
         this.seed = seed;
         this.interiorBiome = interiorBiome;
         this.style = style;
+        this.ceiling = ceiling;
     }
 
     public MeteorPiece(CompoundTag tag) {
@@ -89,6 +96,7 @@ public class MeteorPiece extends StructurePiece {
         this.seed = tag.getLong("Seed");
         this.interiorBiome = ResourceKey.create(Registries.BIOME, ResourceLocation.parse(tag.getString("Biome")));
         this.style = MeteorStyle.byName(tag.getString("Style"));
+        this.ceiling = tag.contains("Ceil") ? tag.getInt("Ceil") : -1;
     }
 
     @Override
@@ -98,6 +106,7 @@ public class MeteorPiece extends StructurePiece {
         tag.putInt("CZ", centre.getZ());
         tag.putInt("R", radius);
         tag.putLong("Seed", seed);
+        if (ceiling >= 0) tag.putInt("Ceil", ceiling);
         tag.putString("Biome", interiorBiome.location().toString());
         tag.putString("Style", style.getSerializedName());
     }
@@ -123,6 +132,53 @@ public class MeteorPiece extends StructurePiece {
     private static BoundingBox box(BlockPos c, int radius) {
         int h = craterReach(radius), v = verticalReach(radius);
         return new BoundingBox(c.getX() - h, c.getY() - v, c.getZ() - h, c.getX() + h, c.getY() + v, c.getZ() + h);
+    }
+
+    // ---- buried meteors: impact tunnel ----
+    private static final int TUNNEL_MAX = 48;
+
+    private static BoundingBox buriedBox(BlockPos c, int radius, int ceiling) {
+        int h = Math.min(MAX_REACH, horizontalReach(radius) + TUNNEL_MAX + 4), v = verticalReach(radius);
+        return new BoundingBox(c.getX() - h, c.getY() - v, c.getZ() - h, c.getX() + h,
+                Math.max(c.getY() + v, Math.min(ceiling, c.getY() + v + TUNNEL_MAX)), c.getZ() + h);
+    }
+
+    /** Tunnel shape from the seed: unit direction (rising 35-55 degrees), start/end distance, bore radius. */
+    private double[] tunnel() {
+        double yaw = hash(1, 2, 3, 41) * Math.PI * 2;
+        double pitch = Math.toRadians(35 + 20 * hash(4, 5, 6, 42));
+        double len = 24 + (TUNNEL_MAX - 24) * hash(7, 8, 9, 43);
+        double bore = 2.5 + hash(10, 11, 12, 44);
+        return new double[]{Math.cos(yaw) * Math.cos(pitch), Math.sin(pitch), Math.sin(yaw) * Math.cos(pitch),
+                radius * 0.85, radius + len, bore};
+    }
+
+    /**
+     * The impact tunnel of a buried meteor: a slanted bore through the rock above the shell, ringed with scorched
+     * rubble. Only rock outside the shell is touched, so the tunnel ends against the Shellrock crust.
+     */
+    private void tunnelColumn(WorldGenLevel level, int x, int z, int minY, int maxY, double[] t) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        double cx = centre.getX() + 0.5, cy = centre.getY() + 0.5, cz = centre.getZ() + 0.5;
+        int top = Math.min(maxY, ceiling);
+        for (int y = minY; y <= top; y++) {
+            double px = x + 0.5 - cx, py = y + 0.5 - cy, pz = z + 0.5 - cz;
+            double along = Math.clamp(px * t[0] + py * t[1] + pz * t[2], t[3], t[4]);
+            double qx = px - t[0] * along, qy = py - t[1] * along, qz = pz - t[2] * along;
+            double d = Math.sqrt(qx * qx + qy * qy + qz * qz);
+            double bore = t[5] * (1 + 0.25 * noiseA.noise(x * 0.2, y * 0.2, z * 0.2));
+            if (d > bore + 1.3 || classify(x, y, z) != OUTSIDE) continue;
+            pos.set(x, y, z);
+            BlockState here = level.getBlockState(pos);
+            if (here.is(Blocks.BEDROCK)) continue;
+            if (d < bore) {
+                level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+            } else if (here.isSolid()) {
+                double roll = hash(x, y, z, 45);
+                level.setBlock(pos, (roll < 0.35 ? Blocks.TUFF : roll < 0.65 ? Blocks.COBBLED_DEEPSLATE
+                        : roll < 0.85 ? Blocks.GRAVEL : roll < 0.95 ? Blocks.BLACKSTONE : Blocks.MAGMA_BLOCK).defaultBlockState(), 2);
+            }
+        }
     }
 
     public void initNoise() {
@@ -198,10 +254,12 @@ public class MeteorPiece extends StructurePiece {
         int minY = Math.max(bb.minY(), level.getMinBuildHeight()), maxY = Math.min(bb.maxY(), level.getMaxBuildHeight() - 1);
         if (minX > maxX || minZ > maxZ) return;
 
-        // Crater first, so the shell pass overwrites anything the levelling touched.
+        // Crater (or a buried meteor's impact tunnel) first, so the shell pass overwrites anything it touched.
+        double[] tun = ceiling >= 0 ? tunnel() : null;
         for (int x = minX; x <= maxX; x++) {
             for (int z = minZ; z <= maxZ; z++) {
-                craterColumn(level, x, z, chunkBox);
+                if (tun != null) tunnelColumn(level, x, z, minY, maxY, tun);
+                else craterColumn(level, x, z, chunkBox);
             }
         }
 

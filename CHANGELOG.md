@@ -1,3 +1,10 @@
+# BROMAX's Exofall 1.3.0 (Minecraft 1.21.1, NeoForge)
+
+## Buried meteors
+- Meteor structures have a new optional `"buried": true` setting for datapacks. A buried meteor is placed inside the rock of a roofed or cave dimension (anywhere between the floor and the roof, shrunk to fit) instead of on the surface.
+- Buried meteors have no surface crater. Instead, a slanted impact tunnel lined with scorched rubble (tuff, cobbled deepslate, gravel, blackstone, magma) runs up through the rock to the shell.
+- Surface meteors are unchanged, and existing worlds and datapacks keep working.
+
 # BROMAX's Exofall 1.2.0 (Minecraft 1.21.1, NeoForge)
 
 ## The Colony Meteor
